@@ -8,9 +8,9 @@
 [![Safety Interception](https://img.shields.io/badge/SaMD%20Safety%20Interception-100%25%20(0%20Breaches)-brightgreen.svg)]()
 
 > **Course:** Healthcare Analytics-A2  
-> **Faculty Mentor:** Prof. M. Suguna | School of Computer Science & Engineering / Data Science  
+> **Faculty Mentor:** Prof. M. Suguna | School of Computer Science & Engineering , Data Science,  VIT Chennai
 > **Student Authors:**  
-> 1. Saunmyarup Guha (23BDS1128)  
+> 1. Saumyarup Guha (23BDS1128)  
 > 2. Tapan Batla (23BDS1151)  
 > 3. Divyanshu Sharma (23BDS1155)  
 > **IPC/CPC Classifications:** G16H 50/20 (Computer-aided Diagnosis), G06N 3/00 (AI/Neural Networks), G06F 40/00 (NLP)
