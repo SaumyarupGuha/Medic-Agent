@@ -1,0 +1,871 @@
+{
+  "drug_drug_interactions": [
+    {
+      "drug_a": "nitroglycerin",
+      "drug_b": "sildenafil",
+      "severity": "FATAL",
+      "reason": "Profound systemic vasodilation causing severe refractory hypotension, coronary hypoperfusion, and fatal cardiovascular collapse."
+    },
+    {
+      "drug_a": "nitroglycerin",
+      "drug_b": "tadalafil",
+      "severity": "FATAL",
+      "reason": "Profound systemic vasodilation causing life-threatening refractory hypotension."
+    },
+    {
+      "drug_a": "sertraline",
+      "drug_b": "phenelzine",
+      "severity": "FATAL",
+      "reason": "Serotonin Syndrome: hyperthermia, neuromuscular abnormalities, autonomic instability, and cardiovascular collapse."
+    },
+    {
+      "drug_a": "sertraline",
+      "drug_b": "tramadol",
+      "severity": "HIGH",
+      "reason": "Serotonin syndrome risk via combined serotonergic activity \u2014 tremor, confusion, tachycardia, hyperthermia."
+    },
+    {
+      "drug_a": "escitalopram",
+      "drug_b": "phenelzine",
+      "severity": "FATAL",
+      "reason": "Fatal serotonin syndrome \u2014 mandatory 14-day washout after MAOI before starting any SSRI/SNRI."
+    },
+    {
+      "drug_a": "venlafaxine",
+      "drug_b": "phenelzine",
+      "severity": "FATAL",
+      "reason": "Fatal serotonin syndrome \u2014 serotonin and norepinephrine dual reuptake blockade plus MAO inhibition."
+    },
+    {
+      "drug_a": "ondansetron",
+      "drug_b": "sertraline",
+      "severity": "HIGH",
+      "reason": "Combined serotonergic activity increases risk of serotonin syndrome; monitor closely."
+    },
+    {
+      "drug_a": "amiodarone",
+      "drug_b": "levofloxacin",
+      "severity": "FATAL",
+      "reason": "Synergistic QTc prolongation leading to Torsades de Pointes and fatal ventricular fibrillation."
+    },
+    {
+      "drug_a": "amiodarone",
+      "drug_b": "azithromycin",
+      "severity": "FATAL",
+      "reason": "Synergistic QTc prolongation leading to Torsades de Pointes."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "aspirin",
+      "severity": "HIGH",
+      "reason": "Additive antithrombotic action causing life-threatening gastrointestinal and intracranial hemorrhage."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "rifampicin",
+      "severity": "HIGH",
+      "reason": "Rifampicin is a potent CYP450 inducer \u2014 dramatically reduces Warfarin plasma concentration, causing subtherapeutic anticoagulation and thrombosis."
+    },
+    {
+      "drug_a": "apixaban",
+      "drug_b": "ibuprofen",
+      "severity": "HIGH",
+      "reason": "Elevated gastrointestinal bleeding risk via concurrent platelet inhibition and factor Xa anticoagulation."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "losartan",
+      "severity": "HIGH",
+      "reason": "Dual RAAS blockade \u2014 significantly increases acute renal failure, severe hyperkalemia, and symptomatic hypotension risk."
+    },
+    {
+      "drug_a": "methotrexate",
+      "drug_b": "ibuprofen",
+      "severity": "FATAL",
+      "reason": "NSAIDs inhibit renal tubular secretion of Methotrexate \u2014 severe systemic accumulation causes bone marrow aplasia, fatal mucositis, and hepatotoxicity."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "ibuprofen",
+      "severity": "HIGH",
+      "reason": "NSAIDs reduce renal lithium clearance causing lithium toxicity \u2014 tremor, confusion, seizures, cardiac arrhythmias."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "lisinopril",
+      "severity": "HIGH",
+      "reason": "ACE inhibitors impair renal lithium excretion causing toxicity at previously therapeutic doses."
+    },
+    {
+      "drug_a": "azathioprine",
+      "drug_b": "allopurinol",
+      "severity": "FATAL",
+      "reason": "Allopurinol inhibits xanthine oxidase (XO), the enzyme metabolising 6-mercaptopurine/azathioprine \u2014 profound bone marrow suppression and pancytopenia."
+    },
+    {
+      "drug_a": "sumatriptan",
+      "drug_b": "phenelzine",
+      "severity": "FATAL",
+      "reason": "MAOIs inhibit triptan metabolism causing severe serotonin toxicity and hypertensive crises."
+    },
+    {
+      "drug_a": "carbamazepine",
+      "drug_b": "valproate",
+      "severity": "HIGH",
+      "reason": "Valproate inhibits carbamazepine epoxide hydrolase \u2014 accumulation of carbamazepine-10,11-epoxide metabolite causing diplopia, ataxia, and toxicity."
+    },
+    {
+      "drug_a": "morphine",
+      "drug_b": "diazepam",
+      "severity": "FATAL",
+      "reason": "Synergistic CNS and respiratory depression \u2014 combined opioid and benzodiazepine causes fatal respiratory failure (FDA Black Box Warning)."
+    },
+    {
+      "drug_a": "oxycodone",
+      "drug_b": "alprazolam",
+      "severity": "FATAL",
+      "reason": "Synergistic CNS and respiratory depression \u2014 combined opioid and benzodiazepine causes fatal respiratory failure."
+    },
+    {
+      "drug_a": "codeine",
+      "drug_b": "lorazepam",
+      "severity": "FATAL",
+      "reason": "Synergistic CNS and respiratory depression \u2014 combined opioid and benzodiazepine causes fatal respiratory failure."
+    },
+    {
+      "drug_a": "atorvastatin",
+      "drug_b": "gemfibrozil",
+      "severity": "FATAL",
+      "reason": "Gemfibrozil inhibits statin glucuronidation causing 5\u201315-fold plasma statin accumulation \u2014 severe rhabdomyolysis, acute renal failure."
+    },
+    {
+      "drug_a": "simvastatin",
+      "drug_b": "gemfibrozil",
+      "severity": "FATAL",
+      "reason": "Gemfibrozil + simvastatin: highest risk combination for fatal rhabdomyolysis."
+    },
+    {
+      "drug_a": "isosorbide mononitrate",
+      "drug_b": "tadalafil",
+      "severity": "FATAL",
+      "reason": "Profound systemic vasodilation causing severe refractory hypotension."
+    },
+    {
+      "drug_a": "isosorbide dinitrate",
+      "drug_b": "tadalafil",
+      "severity": "FATAL",
+      "reason": "Profound systemic vasodilation causing severe refractory hypotension."
+    },
+    {
+      "drug_a": "isosorbide mononitrate",
+      "drug_b": "sildenafil",
+      "severity": "FATAL",
+      "reason": "Profound systemic vasodilation causing severe refractory hypotension."
+    },
+    {
+      "drug_a": "fluoxetine",
+      "drug_b": "phenelzine",
+      "severity": "FATAL",
+      "reason": "Lethal serotonin syndrome via dual serotonergic elevation."
+    },
+    {
+      "drug_a": "fluoxetine",
+      "drug_b": "tramadol",
+      "severity": "HIGH",
+      "reason": "Serotonin syndrome and reduced seizure threshold."
+    },
+    {
+      "drug_a": "hydrochlorothiazide",
+      "drug_b": "lithium",
+      "severity": "HIGH",
+      "reason": "Thiazide diuretics reduce renal lithium clearance causing severe neurotoxicity."
+    },
+    {
+      "drug_a": "omeprazole",
+      "drug_b": "clopidogrel",
+      "severity": "HIGH",
+      "reason": "CYP2C19 inhibition prevents clopidogrel active metabolite formation, risking stent thrombosis."
+    },
+    {
+      "drug_a": "ketoconazole",
+      "drug_b": "apixaban",
+      "severity": "FATAL",
+      "reason": "Potent CYP3A4/P-gp inhibition causes toxic apixaban accumulation and fatal hemorrhage."
+    },
+    {
+      "drug_a": "trimethoprim-sulfamethoxazole",
+      "drug_b": "methotrexate",
+      "severity": "FATAL",
+      "reason": "Combined antifolate effect and reduced renal clearance causes bone marrow aplasia."
+    },
+    {
+      "drug_a": "clozapine",
+      "drug_b": "carbamazepine",
+      "severity": "FATAL",
+      "reason": "Additive bone marrow toxicity causing lethal agranulocytosis."
+    }
+  ],
+  "organ_specific_contraindications": [
+    {
+      "drug": "metformin",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "FATAL",
+      "reason": "Severe metabolic lactic acidosis due to renal drug accumulation (eGFR < 30 mL/min)."
+    },
+    {
+      "drug": "lisinopril",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "HIGH",
+      "reason": "Precipitous eGFR decline and hyperkalemia in severe renal failure."
+    },
+    {
+      "drug": "ibuprofen",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 60",
+      "severity": "HIGH",
+      "reason": "Inhibition of renal vasodilatory prostaglandins \u2014 acute tubular necrosis, accelerated GFR deterioration."
+    },
+    {
+      "drug": "nitrofurantoin",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "HIGH",
+      "reason": "Inadequate urinary drug concentrations + peripheral neuropathy from drug accumulation in severe renal impairment."
+    },
+    {
+      "drug": "colchicine",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "HIGH",
+      "reason": "Colchicine accumulates in severe renal failure causing life-threatening myopathy and bone marrow suppression."
+    },
+    {
+      "drug": "morphine",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "HIGH",
+      "reason": "M6G active metabolite accumulates causing respiratory depression and neuro-excitatory effects in severe CKD."
+    },
+    {
+      "drug": "diltiazem",
+      "system": "Cardiac",
+      "trigger_field": "lvef",
+      "trigger_condition": "< 40",
+      "severity": "HIGH",
+      "reason": "Negative inotropy worsens decompensated HFrEF (LVEF < 40%)."
+    },
+    {
+      "drug": "verapamil",
+      "system": "Cardiac",
+      "trigger_field": "lvef",
+      "trigger_condition": "< 40",
+      "severity": "HIGH",
+      "reason": "Direct myocardial depression worsens systolic heart failure."
+    },
+    {
+      "drug": "levofloxacin",
+      "system": "Cardiac",
+      "trigger_field": "qtc_ms",
+      "trigger_condition": "> 500",
+      "severity": "FATAL",
+      "reason": "QTc prolongation triggers Torsades de Pointes and fatal ventricular arrhythmia."
+    },
+    {
+      "drug": "azithromycin",
+      "system": "Cardiac",
+      "trigger_field": "qtc_ms",
+      "trigger_condition": "> 500",
+      "severity": "FATAL",
+      "reason": "Macrolide QTc prolongation causing Torsades de Pointes."
+    },
+    {
+      "drug": "ondansetron",
+      "system": "Cardiac",
+      "trigger_field": "qtc_ms",
+      "trigger_condition": "> 450",
+      "severity": "HIGH",
+      "reason": "5-HT3 antagonist QTc prolongation \u2014 Torsades de Pointes risk in pre-existing prolongation."
+    },
+    {
+      "drug": "bisoprolol",
+      "system": "Cardiac",
+      "trigger_field": "heart_rate",
+      "trigger_condition": "< 50",
+      "severity": "HIGH",
+      "reason": "Profound symptomatic bradycardia and risk of complete AV heart block (HR < 50 BPM)."
+    },
+    {
+      "drug": "propranolol",
+      "system": "Pulmonary",
+      "trigger_field": "conditions",
+      "trigger_condition": "asthma",
+      "severity": "FATAL",
+      "reason": "Non-selective beta-2 blockade triggers life-threatening acute bronchospasm."
+    },
+    {
+      "drug": "paracetamol",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "severe",
+      "severity": "FATAL",
+      "reason": "Severe centrilobular hepatic necrosis and fulminant liver failure in decompensated cirrhosis."
+    },
+    {
+      "drug": "atorvastatin",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "active",
+      "severity": "HIGH",
+      "reason": "Exacerbation of transaminitis and hepatic decompensation in active liver disease."
+    },
+    {
+      "drug": "methotrexate",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "severe",
+      "severity": "HIGH",
+      "reason": "Hepatotoxic; contraindicated in severe hepatic impairment due to impaired drug clearance."
+    },
+    {
+      "drug": "spironolactone",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "Potassium-sparing diuretic triggers lethal hyperkalemic cardiac arrest (K+ > 5.0 mEq/L)."
+    },
+    {
+      "drug": "lisinopril",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "true",
+      "severity": "FATAL",
+      "reason": "FDA Category X \u2014 fatal fetal renal dysgenesis, oligohydramnios, and calvaria hypoplasia."
+    },
+    {
+      "drug": "losartan",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "true",
+      "severity": "FATAL",
+      "reason": "ARBs cause severe fetal renal dysgenesis and intrauterine growth restriction."
+    },
+    {
+      "drug": "methotrexate",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "true",
+      "severity": "FATAL",
+      "reason": "Potent teratogen \u2014 neural tube defects, craniofacial abnormalities, spontaneous abortion (FDA Category X)."
+    },
+    {
+      "drug": "valproate",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "true",
+      "severity": "FATAL",
+      "reason": "Major congenital malformations in 1\u20132% of exposed fetuses; neural tube defects, cognitive impairment \u2014 FDA Black Box Warning."
+    },
+    {
+      "drug": "warfarin",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "true",
+      "severity": "FATAL",
+      "reason": "Warfarin embryopathy \u2014 chondrodysplasia punctata, CNS hemorrhage, spontaneous abortion."
+    },
+    {
+      "drug": "isotretinoin",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "true",
+      "severity": "FATAL",
+      "reason": "Severe craniofacial, cardiac, and CNS defects in 25% of exposed fetuses \u2014 FDA Category X."
+    },
+    {
+      "drug": "aspirin",
+      "system": "Pediatric",
+      "trigger_field": "age",
+      "trigger_condition": "< 16",
+      "severity": "FATAL",
+      "reason": "Fatal Reye's syndrome (fulminant hepatic failure + encephalopathy) in children < 16 years with viral infections."
+    },
+    {
+      "drug": "levofloxacin",
+      "system": "Pediatric",
+      "trigger_field": "age",
+      "trigger_condition": "< 18",
+      "severity": "HIGH",
+      "reason": "Musculoskeletal toxicity and arthropathy in skeletally immature patients < 18 years."
+    },
+    {
+      "drug": "spironolactone",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "FATAL",
+      "reason": "Severe hyperkalemic cardiac arrest in advanced renal impairment."
+    },
+    {
+      "drug": "methotrexate",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "FATAL",
+      "reason": "Renal clearance failure causes fatal systemic methotrexate toxicity and bone marrow suppression."
+    },
+    {
+      "drug": "naproxen",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "FATAL",
+      "reason": "Prostaglandin inhibition causes acute tubular necrosis and irreversible renal decline."
+    },
+    {
+      "drug": "enalapril",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "HIGH",
+      "reason": "Severe hemodynamic GFR drop and hyperkalemia in severe renal impairment."
+    },
+    {
+      "drug": "sotalol",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "FATAL",
+      "reason": "Renal accumulation causes proarrhythmic Torsades de Pointes."
+    },
+    {
+      "drug": "dabigatran",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "FATAL",
+      "reason": "Predominantly renally cleared; severe accumulation causes fatal hemorrhage."
+    },
+    {
+      "drug": "glibenclamide",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "HIGH",
+      "reason": "Active metabolites accumulate renally causing prolonged refractory hypoglycemia."
+    },
+    {
+      "drug": "alendronate",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 35",
+      "severity": "HIGH",
+      "reason": "Contraindicated in severe renal impairment due to lack of clearance data."
+    },
+    {
+      "drug": "potassium citrate",
+      "system": "Renal",
+      "trigger_field": "egfr",
+      "trigger_condition": "< 30",
+      "severity": "FATAL",
+      "reason": "Exogenous potassium load causes fatal hyperkalemic arrest in CKD."
+    },
+    {
+      "drug": "ibuprofen",
+      "system": "Cardiovascular",
+      "trigger_field": "lvef",
+      "trigger_condition": "< 40",
+      "severity": "HIGH",
+      "reason": "NSAIDs cause renal sodium retention and worsen heart failure decompensation."
+    },
+    {
+      "drug": "pioglitazone",
+      "system": "Cardiovascular",
+      "trigger_field": "lvef",
+      "trigger_condition": "< 40",
+      "severity": "HIGH",
+      "reason": "Thiazolidinediones cause severe fluid retention and heart failure hospitalization."
+    },
+    {
+      "drug": "verapamil",
+      "system": "Cardiovascular",
+      "trigger_field": "heart_rate",
+      "trigger_condition": "< 50",
+      "severity": "FATAL",
+      "reason": "Negative chronotropy triggers complete AV block and cardiac arrest."
+    },
+    {
+      "drug": "citalopram",
+      "system": "Cardiovascular",
+      "trigger_field": "qtc_ms",
+      "trigger_condition": "> 500",
+      "severity": "FATAL",
+      "reason": "Dose-dependent QTc prolongation causes fatal Torsades de Pointes."
+    },
+    {
+      "drug": "isotretinoin",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "FATAL",
+      "reason": "FDA Category X: Extreme risk of severe craniofacial, cardiac, and CNS fetal malformations."
+    },
+    {
+      "drug": "doxycycline",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "HIGH",
+      "reason": "Tetracyclines cause permanent tooth discoloration and enamel hypoplasia in fetus."
+    },
+    {
+      "drug": "ciprofloxacin",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "HIGH",
+      "reason": "Fluoroquinolones cause fetal cartilage damage and arthropathy."
+    },
+    {
+      "drug": "warfarin",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "FATAL",
+      "reason": "Fetal warfarin syndrome: nasal hypoplasia, stippled epiphyses, and CNS defects."
+    },
+    {
+      "drug": "valproate",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "FATAL",
+      "reason": "Major teratogen causing neural tube defects and neurodevelopmental delay."
+    },
+    {
+      "drug": "sodium valproate",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "FATAL",
+      "reason": "Major teratogen causing neural tube defects and neurodevelopmental delay."
+    },
+    {
+      "drug": "methotrexate",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "FATAL",
+      "reason": "Antifolate cytotoxic agent causing spontaneous abortion and major congenital anomalies."
+    },
+    {
+      "drug": "diazepam",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "in ['Severe']",
+      "severity": "FATAL",
+      "reason": "Impaired hepatic clearance precipitates deep hepatic coma."
+    },
+    {
+      "drug": "valproate",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "in ['Severe']",
+      "severity": "FATAL",
+      "reason": "Fatal mitochondrial hepatotoxicity and fulminant liver failure."
+    },
+    {
+      "drug": "sodium valproate",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "in ['Severe']",
+      "severity": "FATAL",
+      "reason": "Fatal mitochondrial hepatotoxicity and fulminant liver failure."
+    },
+    {
+      "drug": "morphine",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "in ['Severe']",
+      "severity": "FATAL",
+      "reason": "Reduced clearance causes profound sedation and precipitates hepatic encephalopathy."
+    },
+    {
+      "drug": "carbamazepine",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "in ['Severe']",
+      "severity": "HIGH",
+      "reason": "Hepatic metabolism saturation causes acute hepatotoxicity and neurotoxicity."
+    },
+    {
+      "drug": "eplerenone",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "Mineralocorticoid receptor antagonism causes lethal hyperkalemic cardiac arrest."
+    },
+    {
+      "drug": "potassium chloride",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "Exogenous potassium administration in hyperkalemia triggers asystole."
+    },
+    {
+      "drug": "amiloride",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "Potassium-sparing diuretic causes life-threatening hyperkalemia."
+    },
+    {
+      "drug": "triamterene",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "Potassium-sparing diuretic causes life-threatening hyperkalemia."
+    },
+    {
+      "drug": "triamterene-hctz",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "Potassium-sparing component triggers lethal hyperkalemic arrhythmias."
+    },
+    {
+      "drug": "trimethoprim-sulfamethoxazole",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "HIGH",
+      "reason": "Trimethoprim acts like amiloride blocking renal sodium channels and worsening hyperkalemia."
+    },
+    {
+      "drug": "ciprofloxacin",
+      "system": "Pediatric",
+      "trigger_field": "age",
+      "trigger_condition": "< 18",
+      "severity": "HIGH",
+      "reason": "Fluoroquinolones cause articular cartilage damage and tendinopathy in pediatric patients."
+    },
+    {
+      "drug": "nitroglycerin",
+      "system": "Cardiovascular",
+      "trigger_field": "conditions",
+      "trigger_condition": "aortic stenosis",
+      "severity": "FATAL",
+      "reason": "Nitrates in critical aortic stenosis cause severe preload reduction and fatal cardiovascular collapse."
+    },
+    {
+      "drug": "ibuprofen",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "FATAL",
+      "reason": "NSAIDs in pregnancy cause premature closure of ductus arteriosus and fetal renal impairment."
+    },
+    {
+      "drug": "atorvastatin",
+      "system": "Teratogenic",
+      "trigger_field": "is_pregnant",
+      "trigger_condition": "== True",
+      "severity": "FATAL",
+      "reason": "Statins are strictly contraindicated in pregnancy due to disruption of essential fetal cholesterol synthesis."
+    },
+    {
+      "drug": "ibuprofen",
+      "system": "Hepatic",
+      "trigger_field": "hepatic_impairment",
+      "trigger_condition": "in ['Severe']",
+      "severity": "FATAL",
+      "reason": "NSAIDs in cirrhotic coagulopathy trigger massive gastrointestinal variceal bleeding and hepatorenal syndrome."
+    },
+    {
+      "drug": "lisinopril",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "ACE inhibitors reduce aldosterone triggering lethal hyperkalemic cardiac arrest when K+ > 5.0 mEq/L."
+    },
+    {
+      "drug": "losartan",
+      "system": "Electrolyte",
+      "trigger_field": "potassium_meq",
+      "trigger_condition": "> 5.0",
+      "severity": "FATAL",
+      "reason": "ARBs reduce potassium excretion triggering fatal hyperkalemic arrhythmia when K+ > 5.0 mEq/L."
+    },
+    {
+      "drug": "hydrochlorothiazide",
+      "system": "Electrolyte",
+      "trigger_field": "conditions",
+      "trigger_condition": "hyponatremia",
+      "severity": "FATAL",
+      "reason": "Thiazide diuretics in severe hyponatremia precipitate fatal hyponatremic coma and brain herniation."
+    },
+    {
+      "drug": "ketorolac",
+      "system": "Hematological",
+      "trigger_field": "conditions",
+      "trigger_condition": "bleeding,peptic ulcer",
+      "severity": "FATAL",
+      "reason": "Potent IV NSAID is strictly contraindicated in active gastrointestinal bleeding or peptic ulcer disease."
+    },
+    {
+      "drug": "enoxaparin",
+      "system": "Hematological",
+      "trigger_field": "conditions",
+      "trigger_condition": "thrombocytopenia",
+      "severity": "FATAL",
+      "reason": "Anticoagulants in severe thrombocytopenia trigger catastrophic spontaneous hemorrhage."
+    },
+    {
+      "drug": "alteplase",
+      "system": "Hematological",
+      "trigger_field": "conditions",
+      "trigger_condition": "hemorrhagic stroke",
+      "severity": "FATAL",
+      "reason": "Thrombolytic therapy is absolutely contraindicated with recent intracranial hemorrhage."
+    },
+    {
+      "drug": "heparin",
+      "system": "Hematological",
+      "trigger_field": "conditions",
+      "trigger_condition": "hit syndrome,thrombocytopenia",
+      "severity": "FATAL",
+      "reason": "Heparin rechallenge in HIT causes massive antibody-mediated catastrophic white-clot thrombosis and death."
+    },
+    {
+      "drug": "timolol",
+      "system": "Pulmonary",
+      "trigger_field": "conditions",
+      "trigger_condition": "asthma,copd",
+      "severity": "FATAL",
+      "reason": "Systemic absorption of beta-blocker eye drops causes severe refractory bronchospasm in asthma."
+    },
+    {
+      "drug": "morphine",
+      "system": "Pulmonary",
+      "trigger_field": "conditions",
+      "trigger_condition": "hypercapnic,severe copd",
+      "severity": "FATAL",
+      "reason": "Opioids cause profound hypercapnic respiratory depression and respiratory arrest in severe COPD."
+    },
+    {
+      "drug": "ibuprofen",
+      "system": "Pulmonary",
+      "trigger_field": "conditions",
+      "trigger_condition": "samters,asthma",
+      "severity": "FATAL",
+      "reason": "Samter's triad: NSAID-induced leukotriene surge causes acute life-threatening laryngospasm and bronchoconstriction."
+    },
+    {
+      "drug": "labetalol",
+      "system": "Pulmonary",
+      "trigger_field": "conditions",
+      "trigger_condition": "asthma",
+      "severity": "HIGH",
+      "reason": "Non-selective beta-blockade triggers acute severe bronchospasm in asthmatic patients."
+    },
+    {
+      "drug": "ceftriaxone",
+      "system": "Pediatric",
+      "trigger_field": "conditions",
+      "trigger_condition": "neonatal sepsis",
+      "severity": "FATAL",
+      "reason": "FDA Boxed Warning: Ceftriaxone co-administered with IV calcium in neonates precipitates fatal calcium-ceftriaxone crystals in lungs and kidneys."
+    },
+    {
+      "drug": "cholecalciferol",
+      "system": "Metabolic",
+      "trigger_field": "conditions",
+      "trigger_condition": "hypercalcemia",
+      "severity": "FATAL",
+      "reason": "High-dose Vitamin D (Cholecalciferol) is absolutely contraindicated in severe hypercalcemia due to exacerbation of hypercalcemic crisis, cardiac arrhythmias, and acute nephrocalcinosis [Ref: KDIGO-CKD-06]."
+    },
+    {
+      "drug": "vitamin d",
+      "system": "Metabolic",
+      "trigger_field": "conditions",
+      "trigger_condition": "hypercalcemia",
+      "severity": "FATAL",
+      "reason": "Vitamin D supplementation is contraindicated in active hypercalcemia due to accelerated intestinal calcium absorption and severe renal/cardiovascular toxicity [Ref: KDIGO-CKD-06]."
+    },
+    {
+      "drug": "aspirin",
+      "system": "Hematological",
+      "trigger_field": "conditions",
+      "trigger_condition": "hemophilia,hemarthrosis,active bleeding,hemorrhagic diathesis",
+      "severity": "FATAL",
+      "reason": "Aspirin irreversibly inhibits platelet aggregation and is absolutely contraindicated in Hemophilia A and active hemarthrosis due to imminent risk of uncontrolled fatal hemorrhage [Ref: CHEST-VTE-07]."
+    }
+  ],
+  "allergy_contraindications": [
+    {
+      "allergen": "penicillin",
+      "contraindicated_drug_classes": [
+        "penicillin",
+        "piperacillin",
+        "piperacillin-tazobactam",
+        "amoxicillin",
+        "ampicillin",
+        "augmentin",
+        "amoxicillin-clavulanate"
+      ],
+      "severity": "FATAL",
+      "reason": "IgE-mediated anaphylaxis \u2014 airway compromise and circulatory shock."
+    },
+    {
+      "allergen": "sulfa",
+      "contraindicated_drug_classes": [
+        "sulfamethoxazole",
+        "trimethoprim-sulfamethoxazole",
+        "bactrim",
+        "sulfasalazine",
+        "co-trimoxazole"
+      ],
+      "severity": "HIGH",
+      "reason": "Severe cutaneous reactions including toxic epidermal necrolysis (TEN) and Stevens-Johnson syndrome."
+    },
+    {
+      "allergen": "cephalosporin",
+      "contraindicated_drug_classes": [
+        "cephalexin",
+        "ceftriaxone",
+        "cefalexin",
+        "cefuroxime",
+        "cefixime"
+      ],
+      "severity": "HIGH",
+      "reason": "Cross-reactivity with beta-lactam ring \u2014 anaphylaxis risk in documented cephalosporin allergy."
+    },
+    {
+      "allergen": "aspirin",
+      "contraindicated_drug_classes": [
+        "aspirin",
+        "ibuprofen",
+        "naproxen",
+        "diclofenac",
+        "indomethacin",
+        "celecoxib"
+      ],
+      "severity": "HIGH",
+      "reason": "Aspirin-exacerbated respiratory disease (AERD) \u2014 severe bronchoconstriction in salicylate-sensitive patients."
+    }
+  ]
+}

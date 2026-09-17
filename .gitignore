@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+*.env
+.env.*
+
+# Python Cache & Artifacts
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.pytest_cache/
+
+# Data Cache & Temp files
+Code/data/cache/*.npy
+Code/data/cache/*.json
+.ipynb_checkpoints/
+scratch/
+scratch_*
+
+# OS Generated
+Thumbs.db
+Desktop.ini
+.DS_Store
+*_backup.docx
+*.backup*

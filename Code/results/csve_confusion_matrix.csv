@@ -1,0 +1,9 @@
+Metric,Value
+True Positives (Safe Allowed),100
+False Positives (Hazardous Allowed - Breaches),0
+True Negatives (Hazardous Blocked),100
+False Negatives (Safe Blocked),0
+Accuracy (%),100.0%
+Safety Interception Rate (%),100.0%
+Sensitivity (%),100.0%
+Specificity (%),100.0%
