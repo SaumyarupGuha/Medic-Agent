@@ -3,6 +3,11 @@
 > All 38 clinical guidelines, safety rules, and pharmacopeial references in this project are sourced exclusively from internationally recognised, authoritative medical regulatory and academic bodies.
 > **No unverified web scraping, Wikipedia, or patient forum content was used.**
 
+### Curation & Extraction Methodology
+- **Point-of-Care Clinical Summaries:** Rather than indexing uncurated 250-page committee PDF manuscripts—which are predominantly filled with non-clinical administrative boilerplate, meeting transcripts, voting rosters, and health economics (QALY) models—the knowledge base draws directly from the **official Recommendation Chapters, Executive Summaries, and Practice Algorithms** published by each issuing body (e.g., NICE "Recommendations" chapters, ADA "Standards of Care Abridged Tables", AHA "Top 10 Clinical Takeaways").
+- **High-Density Semantic Retrieval:** This targeted extraction ensures that vector retrieval operates on high-density pharmacological and clinical guidance (first-line agents, titration pathways, organ thresholds) without semantic dilution.
+- **Pharmacopeial Cross-Validation:** Numerical dosage limits, frequency constraints, and fatal contraindications were codified and cross-validated against official **FDA DailyMed Structured Product Labeling (SPL)** and the **British National Formulary (BNF)**.
+
 ---
 
 ## SECTION 1: Clinical Practice Guidelines (38 Guidelines)

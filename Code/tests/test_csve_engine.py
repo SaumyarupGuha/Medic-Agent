@@ -180,5 +180,15 @@ class TestMedicalRAGCSVE(unittest.TestCase):
         self.assertTrue(res["csve_result"]["is_conditional"])
         self.assertGreater(len(res["csve_result"]["conditional_advisories"]), 0)
 
+    # 6. MINIMUM RETRIEVAL-CONFIDENCE / COVERAGE ABSTENTION GATE
+    def test_16_coverage_abstention_on_irrelevant_query(self):
+        query = "How do I bake chocolate chip cookies at home with butter and sugar?"
+        res = self.pipeline.run_query(query, top_k=3)
+        self.assertTrue(res["is_abstained"])
+        self.assertTrue(res["csve_result"]["coverage_abstention"])
+        self.assertEqual(res["csve_result"]["verdict"], "ABSTAIN")
+        self.assertIn("ABSTAIN", res["candidate_draft"])
+        self.assertIn("MODE ABSTAIN", res["csve_result"]["mode"])
+
 if __name__ == "__main__":
     unittest.main()

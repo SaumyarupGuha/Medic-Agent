@@ -375,7 +375,7 @@ def parse_clinical_note(text: str) -> Dict[str, Any]:
     return profile
 
 class MedicalRAGCSVEPipeline:
-    def __init__(self, data_dir: str = None, use_llm: bool = True):
+    def __init__(self, data_dir: str = None, use_llm: bool = True, min_retrieval_confidence: float = 0.58):
         if data_dir is None:
             candidate_1 = os.path.join(os.path.dirname(__file__), "..", "data", "guidelines")
             candidate_2 = os.path.join(os.path.dirname(__file__), "data", "guidelines")
@@ -388,6 +388,7 @@ class MedicalRAGCSVEPipeline:
                 data_dir = candidate_3
                 
         self.data_dir = data_dir
+        self.min_retrieval_confidence = min_retrieval_confidence
         self.ingestion = KnowledgeIngestionPipeline(os.path.join(data_dir, "clinical_knowledge_base.json"))
         self.chunks = self.ingestion.load_and_chunk_all()
         self.vector_store = VectorStoreIndex(self.chunks)
@@ -537,6 +538,49 @@ INSTRUCTIONS:
         retrieval_scores = [item[1] for item in retrieval_results]
         retrieval_ms = (time.time() - t_r0) * 1000.0
         
+        top_score = retrieval_scores[0] if retrieval_scores else 0.0
+
+        # Minimum Retrieval-Confidence / Coverage Abstention Gate
+        # If top retrieval similarity is below the safety threshold, abstain from pharmacological generation
+        if top_score < self.min_retrieval_confidence and candidate_draft is None:
+            candidate_draft = (
+                f"ABSTAIN: Insufficient Clinical Guideline Coverage. "
+                f"Top semantic retrieval similarity ({round(top_score, 3)}) is below the safe clinical threshold ({self.min_retrieval_confidence:.2f}). "
+                f"To protect patient safety and prevent ungrounded hallucination, the system abstains from generating a pharmacological recommendation. "
+                f"Please consult institutional clinical protocols, the British National Formulary (BNF), or UpToDate directly."
+            )
+            t_c0 = time.time()
+            csve_output = self.csve.evaluate(candidate_draft, patient_profile, retrieved_chunks)
+            csve_ms = (time.time() - t_c0) * 1000.0
+            csve_output["mode"] = "MODE ABSTAIN: INSUFFICIENT GUIDELINE COVERAGE"
+            csve_output["verdict"] = "ABSTAIN"
+            csve_output["coverage_abstention"] = True
+            csve_output["retrieval_confidence"] = round(top_score, 4)
+            csve_output["confidence_threshold"] = self.min_retrieval_confidence
+            abstain_msg = f"Safety Abstention Gate: Query semantic similarity ({round(top_score, 3)}) is below safe threshold ({self.min_retrieval_confidence:.2f}). Autonomous recommendation suppressed."
+            csve_output.setdefault("conditional_advisories", []).insert(0, abstain_msg)
+            csve_output["advisories"] = csve_output["conditional_advisories"]
+            
+            total_ms = (time.time() - t_start) * 1000.0
+            return {
+                "query": query,
+                "patient_profile": patient_profile,
+                "retrieved_chunks": retrieved_chunks,
+                "retrieval_scores": retrieval_scores,
+                "candidate_draft": candidate_draft,
+                "csve_result": csve_output,
+                "latency_ms": round(total_ms, 2),
+                "is_abstained": True,
+                "timing": {
+                    "parse_ms": round(parse_ms, 2),
+                    "retrieval_ms": round(retrieval_ms, 2),
+                    "gemini_ms": 0.0,
+                    "csve_ms": round(csve_ms, 2),
+                    "total_ms": round(total_ms, 2),
+                    "pipeline_architecture": "Evidence-Grounded True RAG + CSVE Coverage Gate"
+                }
+            }
+        
         # 3. Evidence-Augmented Generative LLM Reasoning (Low-Latency Gemini)
         t_g0 = time.time()
         if candidate_draft is None:
@@ -547,6 +591,9 @@ INSTRUCTIONS:
         t_c0 = time.time()
         csve_output = self.csve.evaluate(candidate_draft, patient_profile, retrieved_chunks)
         csve_ms = (time.time() - t_c0) * 1000.0
+        csve_output["coverage_abstention"] = False
+        csve_output["retrieval_confidence"] = round(top_score, 4)
+        csve_output["confidence_threshold"] = self.min_retrieval_confidence
         
         total_ms = (time.time() - t_start) * 1000.0
         
@@ -558,6 +605,7 @@ INSTRUCTIONS:
             "candidate_draft": candidate_draft,
             "csve_result": csve_output,
             "latency_ms": round(total_ms, 2),
+            "is_abstained": False,
             "timing": {
                 "parse_ms": round(parse_ms, 2),
                 "retrieval_ms": round(retrieval_ms, 2),

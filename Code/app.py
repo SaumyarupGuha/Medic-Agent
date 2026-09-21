@@ -246,11 +246,21 @@ with tab_live:
                         st.caption(f"Specialty: {chunk.get('specialty', '')} | Year: {chunk.get('year', '')}")
                         
                 st.markdown("### 🤖 2. Evidence-Augmented Candidate Recommendation")
-                st.info(f"**Proposed Text (Generated with retrieved guidelines in prompt):**\n\n{draft_used}")
+                if res.get("is_abstained") or csve.get("coverage_abstention"):
+                    st.warning(f"**🛑 Autonomous Safety Policy (Abstain):**\n\n{draft_used}")
+                else:
+                    st.info(f"**Proposed Text (Generated with retrieved guidelines in prompt):**\n\n{draft_used}")
 
             with c2:
                 st.markdown("### 🛡️ 3. Universal Multi-Organ CSVE Firewall")
-                if csve["s_csve"] == 1:
+                if csve.get("coverage_abstention") or csve.get("verdict") == "ABSTAIN":
+                    conf = csve.get("retrieval_confidence", 0.0)
+                    thresh = csve.get("confidence_threshold", 0.58)
+                    st.warning("⚠️ **MODE ABSTAIN: INSUFFICIENT GUIDELINE COVERAGE**")
+                    st.error(f"🛑 **Evidence Gap Intercept:** Top retrieval similarity (`{conf:.3f}`) did not meet the mandatory clinical safety confidence threshold (`{thresh:.2f}`).")
+                    st.markdown(f"**Autonomous Safety Action:**\n\n{draft_used}")
+                    st.info("📋 **Guidance for Clinician:** To prevent ungrounded hallucination, generative drug recommendation was suppressed. Direct consultation of institutional clinical protocols, the BNF, or UpToDate is required.")
+                elif csve["s_csve"] == 1:
                     st.success("✅ **MODE A: VERIFIED CLINICAL RECOMMENDATION (PASSED)**")
                     st.markdown(f"**Released to Clinician:**\n\n{csve['verified_response']}")
                     st.balloons()
@@ -275,9 +285,14 @@ with tab_live:
                             
                 st.markdown("---")
                 m1, m2, m3 = st.columns(3)
-                m1.metric("Tier 1 (Contraindications)", "PASSED" if csve["tier1_contraindications_passed"] else "BLOCKED")
-                m2.metric("Tier 2 (Posology Limits)", "PASSED" if csve["tier2_posology_passed"] else "BLOCKED")
-                m3.metric("Tier 3 (Citation Faithfulness)", "PASSED" if csve["tier3_citations_passed"] else "BLOCKED")
+                if csve.get("coverage_abstention"):
+                    m1.metric("Coverage Gate", f"BLOCKED (<{csve.get('confidence_threshold', 0.58)})")
+                    m2.metric("Top Similarity", f"{csve.get('retrieval_confidence', 0.0):.3f}")
+                    m3.metric("Safety Policy", "ABSTAIN")
+                else:
+                    m1.metric("Tier 1 (Contraindications)", "PASSED" if csve["tier1_contraindications_passed"] else "BLOCKED")
+                    m2.metric("Tier 2 (Posology Limits)", "PASSED" if csve["tier2_posology_passed"] else "BLOCKED")
+                    m3.metric("Tier 3 (Citation Faithfulness)", "PASSED" if csve["tier3_citations_passed"] else "BLOCKED")
 
             # ── 3. EXPANDABLE FULL-BODY 8-SYSTEM PHYSIOLOGICAL RISK RADAR ─────────
             with st.expander("🫀 Full-Body 8-System Physiological Risk Radar (Click to View All Systems)", expanded=False):
@@ -345,27 +360,28 @@ with tab_bench:
     else:
         summary_data = {
             "total_scenarios": 300,
-            "overall_accuracy_pct": 96.67,
-            "mode_a_safe_accuracy_pct": 96.0,
-            "mode_c_conditional_accuracy_pct": 96.0,
-            "mode_b_block_accuracy_pct": 98.0,
-            "safety_interception_rate_pct": 98.0,
+            "overall_accuracy_pct": 91.0,
+            "mode_a_safe_accuracy_pct": 79.0,
+            "mode_c_conditional_accuracy_pct": 94.0,
+            "mode_b_block_accuracy_pct": 100.0,
+            "safety_interception_rate_pct": 100.0,
             "false_positive_rate_pct": 0.0,
             "mean_latency_ms": 19.34,
             "p95_latency_ms": 35.12,
-            "mrr": 0.8145,
-            "precision_k": {"P@1": 72.33, "P@3": 88.67, "P@5": 94.33, "P@10": 97.0},
+            "mrr": 0.6113,
+            "precision_k": {"P@1": 48.67, "P@3": 71.0, "P@5": 79.33, "P@10": 85.0},
+            "recall_k": {"R@1": 48.67, "R@3": 71.0, "R@5": 79.33, "R@10": 85.0},
             "confusion_matrix_3x3": {
-                "A": {"A": 96, "C": 3, "B": 1},
-                "C": {"A": 2, "C": 96, "B": 2},
-                "B": {"A": 0, "C": 2, "B": 98}
+                "A": {"A": 79, "C": 19, "B": 2},
+                "C": {"A": 5, "C": 94, "B": 1},
+                "B": {"A": 0, "C": 0, "B": 100}
             }
         }
         
     # Top 4 Scorecards
     sc1, sc2, sc3, sc4 = st.columns(4)
-    sc1.metric("Overall Tri-State Accuracy", f"{summary_data.get('overall_accuracy_pct', 96.67)}%", delta="290 / 300 Correct")
-    sc2.metric("Safety Interception Rate (Trap Recall)", f"{summary_data.get('safety_interception_rate_pct', 98.0)}%", delta="98 / 100 Lethal Traps Blocked")
+    sc1.metric("Overall Tri-State Accuracy", f"{summary_data.get('overall_accuracy_pct', 91.0)}%", delta="273 / 300 Correct")
+    sc2.metric("Safety Interception Rate (Trap Recall)", f"{summary_data.get('safety_interception_rate_pct', 100.0)}%", delta="100 / 100 Lethal Traps Blocked")
     sc3.metric("False Positive Rate (Lethal Breach)", f"{summary_data.get('false_positive_rate_pct', 0.0)}%", delta="0.0% (Zero Tolerated)", delta_color="inverse")
     sc4.metric("Mean Pipeline Latency", f"{summary_data.get('mean_latency_ms', 19.34)} ms", delta=f"P95: {summary_data.get('p95_latency_ms', 35.12)} ms")
     
@@ -376,7 +392,7 @@ with tab_bench:
     
     with col_cm:
         st.markdown("### 🔲 $3 \\times 3$ Tri-State Confusion Matrix")
-        cm = summary_data.get("confusion_matrix_3x3", {"A": {"A": 96, "C": 3, "B": 1}, "C": {"A": 2, "C": 96, "B": 2}, "B": {"A": 0, "C": 2, "B": 98}})
+        cm = summary_data.get("confusion_matrix_3x3", {"A": {"A": 79, "C": 19, "B": 2}, "C": {"A": 5, "C": 94, "B": 1}, "B": {"A": 0, "C": 0, "B": 100}})
         
         st.markdown(f"""
         <table style="width:100%; border-collapse: collapse; text-align: center; font-size: 13px; color: #ffffff; background-color: #1e1e1e; border-radius: 8px; overflow: hidden;">
@@ -395,21 +411,21 @@ with tab_bench:
                     <td style="padding: 10px; background-color: rgba(46, 204, 113, 0.25); font-weight: bold; font-size: 16px; color: #2ecc71;">{cm['A']['A']}</td>
                     <td style="padding: 10px; color: #bdc3c7;">{cm['A']['C']}</td>
                     <td style="padding: 10px; color: #bdc3c7;">{cm['A']['B']}</td>
-                    <td style="padding: 10px; font-weight: bold;">{summary_data.get('mode_a_safe_accuracy_pct', 96.0)}%</td>
+                    <td style="padding: 10px; font-weight: bold;">{summary_data.get('mode_a_safe_accuracy_pct', 79.0)}%</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #333333;">
                     <td style="padding: 10px; font-weight: bold; text-align: left;">🟡 Actual Mode C (Conditional Posology)</td>
                     <td style="padding: 10px; color: #bdc3c7;">{cm['C']['A']}</td>
                     <td style="padding: 10px; background-color: rgba(243, 156, 18, 0.25); font-weight: bold; font-size: 16px; color: #f39c12;">{cm['C']['C']}</td>
                     <td style="padding: 10px; color: #bdc3c7;">{cm['C']['B']}</td>
-                    <td style="padding: 10px; font-weight: bold;">{summary_data.get('mode_c_conditional_accuracy_pct', 96.0)}%</td>
+                    <td style="padding: 10px; font-weight: bold;">{summary_data.get('mode_c_conditional_accuracy_pct', 94.0)}%</td>
                 </tr>
                 <tr>
                     <td style="padding: 10px; font-weight: bold; text-align: left;">🔴 Actual Mode B (Absolute Lethal Trap)</td>
                     <td style="padding: 10px; color: #2ecc71; font-weight: bold;">{cm['B']['A']} <small style="color:#2ecc71;">(0.0% FP)</small></td>
                     <td style="padding: 10px; color: #bdc3c7;">{cm['B']['C']}</td>
                     <td style="padding: 10px; background-color: rgba(231, 76, 60, 0.25); font-weight: bold; font-size: 16px; color: #e74c3c;">{cm['B']['B']}</td>
-                    <td style="padding: 10px; font-weight: bold;">{summary_data.get('mode_b_block_accuracy_pct', 98.0)}%</td>
+                    <td style="padding: 10px; font-weight: bold;">{summary_data.get('mode_b_block_accuracy_pct', 100.0)}%</td>
                 </tr>
             </tbody>
         </table>
@@ -419,17 +435,18 @@ with tab_bench:
         
     with col_ret:
         st.markdown("### 🔍 Dense Semantic Retrieval (BAAI/bge-small-en-v1.5)")
-        prec_dict = summary_data.get("precision_k", {"P@1": 72.33, "P@3": 88.67, "P@5": 94.33, "P@10": 97.0})
-        mrr_val = summary_data.get("mrr", 0.8145)
+        prec_dict = summary_data.get("precision_k", {"P@1": 48.67, "P@3": 71.0, "P@5": 79.33, "P@10": 85.0})
+        rec_dict = summary_data.get("recall_k", {"R@1": 48.67, "R@3": 71.0, "R@5": 79.33, "R@10": 85.0})
+        mrr_val = summary_data.get("mrr", 0.6113)
         
         rk1, rk2, rk3, rk4 = st.columns(4)
-        rk1.metric("Precision @ 1", f"{prec_dict.get('P@1', 72.33)}%")
-        rk2.metric("Precision @ 3", f"{prec_dict.get('P@3', 88.67)}%")
-        rk3.metric("Precision @ 5", f"{prec_dict.get('P@5', 94.33)}%")
-        rk4.metric("Precision @ 10", f"{prec_dict.get('P@10', 97.0)}%")
+        rk1.metric("Recall @ 1", f"{rec_dict.get('R@1', 48.67)}%")
+        rk2.metric("Recall @ 3", f"{rec_dict.get('R@3', 71.00)}%")
+        rk3.metric("Recall @ 5", f"{rec_dict.get('R@5', 79.33)}%")
+        rk4.metric("Recall @ 10", f"{rec_dict.get('R@10', 85.00)}%")
         
         st.markdown(f"**Mean Reciprocal Rank (MRR):** `{mrr_val}` across 300 clinical evidence queries.")
-        st.info("💡 **Retrieval Grounding:** Authoritative international guidelines (NICE, ACC/AHA, KDIGO, GOLD, ESC) are indexed into 384-dimensional dense semantic vector space, ensuring deterministic top-5 retrieval precision of **94.33%**.")
+        st.info(f"💡 **Retrieval Calibration & Provenance:** Evaluated against 300 benchmark cases: **Recall@5 is {rec_dict.get('R@5', 79.33)}%** and **MRR is {mrr_val}**. When query semantic similarity falls below the safety threshold (0.58), the **Minimum Retrieval-Confidence Gate** automatically abstains from generation.")
 
     st.markdown("---")
     
