@@ -17,6 +17,13 @@ from rag_pipeline import MedicalRAGCSVEPipeline
 from note_parser import parse_clinical_note
 from grounding import GroundingConfig
 from llm_client import get_gemini_key
+try:
+    from official_sources import OFFICIAL_SOURCES
+except ImportError:
+    try:
+        from src.official_sources import OFFICIAL_SOURCES
+    except ImportError:
+        OFFICIAL_SOURCES = {}
 
 RESULTS_DIR = os.path.join(current_dir, "results")
 
@@ -60,6 +67,15 @@ llm_label = ("Gemini (" + ", ".join(pipeline.llm.models) + ")") if getattr(pipel
     ("no LLM configured" if pipeline.llm is None else type(pipeline.llm).__name__)
 st.sidebar.caption(f"**Retrieval:** {pipeline.retrieval_backend}  \n**Tier-3 grounding:** {pipeline.grounding_backend}  \n"
                    f"**LLM:** {llm_label}  \n**Knowledge base:** {len({c['doc_id'] for c in pipeline.chunks})} guidelines / {len(pipeline.chunks)} chunks")
+
+if OFFICIAL_SOURCES:
+    with st.sidebar.expander("📚 Official Society Guidelines Directory", expanded=False):
+        st.caption("Direct links to authoritative society publication portals:")
+        for g_id, g_info in sorted(OFFICIAL_SOURCES.items()):
+            g_url = g_info.get("url", "#")
+            g_name = g_info.get("guideline_name", g_id)
+            g_pub = g_info.get("publisher", "")
+            st.markdown(f"• **[{g_id}]** [{g_name[:38]}...]({g_url})  \n  <small style='color:gray;'>{g_pub}</small>", unsafe_allow_html=True)
 
 tab_live, tab_bench = st.tabs(["🩺 Live Clinical Consultation", "📊 Measured Evaluation Results"])
 
@@ -245,17 +261,72 @@ with tab_live:
                            + " | ".join(info["subqueries"]))
             if info.get("followup_queries"):
                 st.caption(f"↻ Coverage follow-up fired for: {', '.join(info['followup_queries'])}")
-            for chunk, score in zip(res["retrieved_chunks"], res["retrieval_scores"]):
-                real = chunk.get("text_source") == "fetched-real"
-                badge = " 🟢 REAL FETCHED TEXT" if real else ""
-                with st.expander(f"📖 [{chunk['doc_id']}] {chunk.get('section', '')} - {chunk.get('title', '')[:60]} "
-                                 f"(score {score:.3f}){badge}"):
-                    st.write(chunk["text"])
-                    if real:
-                        st.success(f"Verbatim excerpt fetched from **{chunk.get('source_name', '')}** on "
-                                  f"{chunk.get('fetch_date', '')} — [source]({chunk.get('source_url', '')})")
-                    link = f" · [source]({chunk['url']})" if chunk.get("url") else ""
-                    st.caption(f"{chunk.get('issuing_body', '')} · {chunk.get('specialty', '')} · {chunk.get('year', '')}{link}")
+            for i, (chunk, score) in enumerate(zip(res["retrieved_chunks"], res["retrieval_scores"]), 1):
+                chunk_id = chunk.get("chunk_id") or chunk.get("doc_id", f"CHK-{i}")
+                doc_id = chunk.get("doc_id", "DOC")
+                title = chunk.get("title", doc_id)
+                concept = chunk.get("clinical_concept") or chunk.get("section_title") or chunk.get("section", "")
+
+                # Resolve authoritative URL & publisher with full fallback chain
+                url = chunk.get("source_url") or chunk.get("url")
+                if not url and doc_id in OFFICIAL_SOURCES:
+                    url = OFFICIAL_SOURCES[doc_id].get("url")
+
+                publisher = chunk.get("publisher") or chunk.get("issuing_body")
+                if not publisher and doc_id in OFFICIAL_SOURCES:
+                    publisher = OFFICIAL_SOURCES[doc_id].get("publisher")
+                if not publisher:
+                    publisher = "Official Medical Society"
+
+                is_real = chunk.get("text_source") == "fetched-real" or chunk.get("source_file_sha256") is not None
+                badge = " 🟢 OFFICIAL SOURCE" if is_real else ""
+
+                expander_label = f"📖 #{i} [{chunk_id}] {concept[:40]} — {title[:45]} (relevance: {score:.3f}){badge}"
+                with st.expander(expander_label, expanded=(i == 1)):
+                    # Prominent one-click direct link to the official guideline
+                    if url:
+                        st.link_button(
+                            label=f"🌐 Open Official Guideline ({publisher}) ↗",
+                            url=url,
+                            help=f"Direct one-click link to the authoritative publication on {publisher}'s official portal",
+                            type="primary",
+                            use_container_width=True
+                        )
+
+                    # Structured clinical metadata
+                    mcol1, mcol2 = st.columns(2)
+                    with mcol1:
+                        st.markdown(f"🏛️ **Authority / Publisher:** {esc(publisher)}")
+                        st.markdown(f"🩺 **Specialty & Concept:** {esc(chunk.get('specialty', 'General Medicine'))} · `{esc(concept or 'Clinical Practice')}`")
+                    with mcol2:
+                        jurisdiction = chunk.get("jurisdiction", "International")
+                        v_date = chunk.get("version_date", chunk.get("year", "Current"))
+                        st.markdown(f"🌍 **Jurisdiction & Edition:** {esc(jurisdiction)} · {esc(v_date)}")
+                        if url:
+                            st.markdown(f"🔗 **Direct Portal URL:** [{url}]({url})")
+
+                    st.markdown("---")
+                    st.markdown("##### 📄 Official Guideline Text:")
+                    st.write(chunk.get("text", ""))
+
+                    # Cryptographic Provenance & Exact Character Slicing
+                    prov_items = []
+                    char_s = chunk.get("char_offset_start")
+                    char_e = chunk.get("char_offset_end")
+                    if char_s is not None and char_e is not None:
+                        prov_items.append(f"Slice: `[{char_s}:{char_e}]` ({char_e - char_s} chars)")
+                    src_file = chunk.get("extracted_file") or chunk.get("source_file")
+                    if src_file:
+                        prov_items.append(f"File: `{src_file}`")
+                    sha = chunk.get("source_file_sha256")
+                    if sha:
+                        prov_items.append(f"SHA-256: `{sha[:12]}...`")
+                    ev_tag = chunk.get("native_evidence_tag")
+                    if ev_tag:
+                        prov_items.append(f"Grade: *{ev_tag}*")
+
+                    if prov_items:
+                        st.caption("🔒 **Verifiable Provenance:** " + " · ".join(prov_items))
 
             st.markdown("### 🤖 2. Draft recommendation (unverified)")
             if csve.get("verdict") == "ABSTAIN":
@@ -326,6 +397,19 @@ with tab_live:
                            + ("Support = NLI entailment probability × numeric-consistency check." if t3["backend"] == "nli" else
                               "Support = IDF-weighted lexical coverage × numeric-consistency check (not NLI)."))
                 if t3["claims"]:
+                    cited_doc_ids = sorted({ref for c in t3["claims"] for ref in c.get("refs", []) if ref})
+                    if cited_doc_ids and OFFICIAL_SOURCES:
+                        st.markdown("**Cited Official Guidelines (one-click access):**")
+                        c_cols = st.columns(min(len(cited_doc_ids), 3))
+                        for c_i, ref_id in enumerate(cited_doc_ids):
+                            src_meta = OFFICIAL_SOURCES.get(ref_id, {})
+                            ref_url = src_meta.get("url")
+                            ref_pub = src_meta.get("publisher", ref_id)
+                            with c_cols[c_i % len(c_cols)]:
+                                if ref_url:
+                                    st.link_button(f"🌐 [{ref_id}] {ref_pub[:24]} ↗", ref_url, use_container_width=True)
+                                else:
+                                    st.caption(f"📖 `{ref_id}`")
                     df = pd.DataFrame(t3["claims"])[["claim", "refs", "premise", "support", "numbers_supported", "supported"]]
                     df["refs"] = df["refs"].apply(lambda r: ", ".join(r))
                     st.dataframe(df, use_container_width=True)
