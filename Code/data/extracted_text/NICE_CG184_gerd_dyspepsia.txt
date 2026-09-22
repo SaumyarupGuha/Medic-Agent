@@ -1,0 +1,367 @@
+Recommendations
+
+These recommendations apply to adults (aged 18 and over) with symptoms of dyspepsia, symptoms suggestive of gastro-oesophageal reflux disease (GORD), or both.
+
+In this guideline, GORD refers to endoscopically determined oesophagitis or endoscopy-negative reflux disease.
+
+1.1 The community pharmacist
+
+1.1.1
+
+Community pharmacists should offer initial and ongoing help for people with symptoms of dyspepsia. This includes advice about lifestyle changes, using over-the-counter medication, help with prescribed drugs and advice about when to consult a GP. [2004]
+
+1.1.2
+
+Community pharmacists should record adverse reactions to treatment and may participate in primary care medication review clinics. [2004]
+
+1.2 Common elements of care
+
+1.2.1
+
+Offer simple lifestyle advice, including advice on healthy eating, weight reduction and smoking cessation. [2004]
+
+1.2.2
+
+Advise people to avoid known precipitants they associate with their dyspepsia where possible. These include smoking, alcohol, coffee, chocolate, fatty foods and being overweight. Raising the head of the bed and having a main meal well before going to bed may help some people. [2004]
+
+1.2.3
+
+Provide people with access to educational materials to support the care they receive. [2004]
+
+1.2.4
+
+Recognise that psychological therapies, such as cognitive behavioural therapy and psychotherapy, may reduce dyspeptic symptoms in the short term in individual people. [2004, amended 2014]
+
+1.2.5
+
+Encourage people who need long-term management of dyspepsia symptoms to reduce their use of prescribed medication stepwise: by using the effective lowest dose, by trying 'as-needed' use when appropriate, and by returning to self-treatment with antacid and/or alginate therapy (unless there is an underlying condition or comedication that needs continuing treatment). [2004, amended 2014]
+
+1.3 Referral guidance for endoscopy
+
+1.3.1
+
+For people presenting with dyspepsia together with significant acute gastrointestinal bleeding, refer them immediately (on the same day) to a specialist. Also see the NICE guideline on acute upper gastrointestinal bleeding in over 16s: management. [2004]
+
+1.3.2
+
+Review medications for possible causes of dyspepsia (for example, calcium antagonists, nitrates, theophyllines, bisphosphonates, corticosteroids and non-steroidal anti-inflammatory drugs [NSAIDs]). In people needing referral, suspend NSAID use. [2004]
+
+1.3.3
+
+Think about the possibility of cardiac or biliary disease as part of the differential diagnosis. [2004, amended 2014]
+
+1.3.4
+
+If people have had a previous endoscopy and do not have any new alarm signs, consider continuing management according to previous endoscopic findings. [2004]
+
+For more information about alarm signs and when to refer people to specialists when they present with symptoms that could be caused by cancer, see the NICE guideline on suspected cancer: recognition and referral.
+
+1.4 Interventions for uninvestigated dyspepsia
+
+1.4.1
+
+Be aware that dyspepsia in unselected people in primary care is defined broadly to include people with recurrent epigastric pain, heartburn or acid regurgitation, with or without bloating, nausea or vomiting. Also see the section on common elements of care. [2004, amended 2014]
+
+1.4.2
+
+Leave a 2‐week washout period after proton pump inhibitor (PPI) use before testing for Helicobacter pylori (hereafter referred to as H pylori) with a breath test or a stool antigen test. [2004, amended 2014]
+
+1.4.3
+
+Offer empirical full-dose PPI therapy (see table 1 in appendix A) for 4 weeks to people with dyspepsia. [2004]
+
+1.4.4
+
+Offer H pylori 'test and treat' to people with dyspepsia. [2004]
+
+1.4.5
+
+If symptoms return after initial care strategies, step down PPI therapy to the lowest dose needed to control symptoms. Discuss using the treatment on an 'as-needed' basis with people to manage their own symptoms. [2004]
+
+1.4.6
+
+Offer H2 receptor antagonist (H2RA) therapy if there is an inadequate response to a PPI. [2004, amended 2014]
+
+1.5 Reviewing patient care
+
+1.5.1
+
+Offer people who need long-term management of dyspepsia symptoms an annual review of their condition, and encourage them to try stepping down or stopping treatment (unless there is an underlying condition or comedication that needs continuing treatment). [2004, amended 2014]
+
+1.5.2
+
+Advise people that it may be appropriate for them to return to self-treatment with antacid and/or alginate therapy (either prescribed or purchased over-the-counter and taken as needed). [2004, amended 2014]
+
+1.6 Interventions for GORD
+
+1.6.1
+
+Manage uninvestigated 'reflux-like' symptoms as uninvestigated dyspepsia. [2004, amended 2014]
+
+1.6.2
+
+Offer people with GORD a full-dose PPI (see table 1 in appendix A) for 4 or 8 weeks. [2004]
+
+1.6.3
+
+If symptoms recur after initial treatment, offer a PPI at the lowest dose possible to control symptoms. [2004, amended 2014]
+
+1.6.4
+
+Discuss with people how they can manage their own symptoms by using the treatment when they need it. [2004]
+
+1.6.5
+
+Offer H2RA therapy if there is an inadequate response to a PPI. [2004, amended 2014]
+
+1.6.6
+
+People who have had dilatation of an oesophageal stricture should remain on long-term full-dose PPI therapy (see table 1 in appendix A). [2004]
+
+1.6.7
+
+Offer people a full-dose PPI (see table 2 in appendix A) for 8 weeks to heal severe oesophagitis, taking into account the person's preference and clinical circumstances (for example, underlying health conditions and possible interactions with other drugs). [new 2014]
+
+1.6.8
+
+If initial treatment for healing severe oesophagitis fails, consider a high dose of the initial PPI, switching to another full-dose PPI (see table 2) or switching to another high-dose PPI (see table 2 in appendix A), taking into account the person's preference and clinical circumstances (for example, tolerability of the initial PPI, underlying health conditions and possible interactions with other drugs). [new 2014]
+
+1.6.9
+
+Offer a full-dose PPI (see table 2 in appendix A) long-term as maintenance treatment for people with severe oesophagitis, taking into account the person's preference and clinical circumstances (for example, tolerability of the PPI, underlying health conditions and possible interactions with other drugs), and the acquisition cost of the PPI. [new 2014]
+
+1.6.10
+
+If the person's severe oesophagitis fails to respond to maintenance treatment, carry out a clinical review. Consider switching to another PPI at full dose or high dose (see table 2 in appendix A), taking into account the person's preference and clinical circumstances, and/or seeking specialist advice. [new 2014]
+
+1.6.11
+
+Do not routinely offer endoscopy to diagnose Barrett's oesophagus, but consider it if the person has GORD. Discuss the person's preferences and their individual risk factors (for example, long duration of symptoms, increased frequency of symptoms, previous oesophagitis, previous hiatus hernia, oesophageal stricture or oesophageal ulcers, or male gender). [new 2014]
+
+1.7 Interventions for peptic ulcer disease
+
+1.7.1
+
+Offer H pylori eradication therapy to people who have tested positive for H pylori and who have peptic ulcer disease. Also see the section on H pylori testing and eradication. [2004]
+
+1.7.2
+
+For people using NSAIDs with diagnosed peptic ulcer, stop the use of NSAIDs where possible. Offer full-dose PPI (see table 1 in appendix A) or H2RA therapy for 8 weeks and, if H pylori is present, subsequently offer eradication therapy. [2004]
+
+1.7.3
+
+Offer people with gastric ulcer and H pylori repeat endoscopy 6 to 8 weeks after beginning treatment, depending on the size of the lesion. [2004, amended 2014]
+
+1.7.4
+
+Offer people with peptic ulcer (gastric or duodenal) and H pylori retesting for H pylori 6 to 8 weeks after beginning treatment, depending on the size of the lesion. [2004, amended 2014]
+
+1.7.5
+
+Offer full-dose PPI (see table 1 in appendix A) or H2RA therapy for 4 to 8 weeks to people who have tested negative for H pylori who are not taking NSAIDs. [2004]
+
+1.7.6
+
+For people continuing to take NSAIDs after a peptic ulcer has healed, discuss the potential harm from NSAID treatment. Review the need for NSAID use regularly (at least every 6 months) and offer a trial of use on a limited, 'as-needed' basis. Consider reducing the dose, substituting an NSAID with paracetamol, or using an alternative analgesic or low-dose ibuprofen (1.2 g daily). [2004]
+
+1.7.7
+
+In people at high risk (previous ulceration) and for whom NSAID continuation is necessary, consider a COX‐2 selective NSAID instead of a standard NSAID. In either case, prescribe with a PPI. [2004, amended 2014]
+
+1.7.8
+
+In people with an unhealed ulcer, exclude non-adherence, malignancy, failure to detect H pylori, inadvertent NSAID use, other ulcer-inducing medication and rare causes such as Zollinger-Ellison syndrome or Crohn's disease. [2004]
+
+1.7.9
+
+If symptoms recur after initial treatment, offer a PPI to be taken at the lowest dose possible to control symptoms. Discuss using the treatment on an 'as-needed' basis with people to manage their own symptoms. [2004, amended 2014]
+
+1.7.10
+
+Offer H2RA therapy if there is an inadequate response to a PPI. [2004]
+
+1.8 Interventions for functional dyspepsia
+
+1.8.1
+
+Manage endoscopically determined functional dyspepsia using initial treatment for H pylori if present, followed by symptomatic management and periodic monitoring. [2004]
+
+1.8.2
+
+Offer eradication therapy to people testing positive for H pylori. [2004]
+
+1.8.3
+
+Do not routinely offer re-testing after eradication, although the information it provides may be valued by individual people. [2004]
+
+1.8.4
+
+If H pylori has been excluded and symptoms persist, offer either a low-dose PPI (see table 1 in appendix A) or an H2RA for 4 weeks. [2004, amended 2014]
+
+1.8.5
+
+If symptoms continue or recur after initial treatment, offer a PPI or H2RA to be taken at the lowest dose possible to control symptoms. [2004, amended 2014]
+
+1.8.6
+
+Discuss using PPI treatment on an 'as-needed' basis with people to manage their own symptoms. [2004]
+
+1.8.7
+
+Avoid long-term, frequent dose, continuous antacid therapy (it only relieves symptoms in the short term rather than preventing them). [2004, amended 2014]
+
+1.9 Helicobacter pylori testing and eradication
+
+Testing
+
+1.9.1
+
+Test for H pylori using a carbon‐13 urea breath test or a stool antigen test, or laboratory-based serology where its performance has been locally validated. [2004, amended 2014]
+
+1.9.2
+
+Perform re-testing for H pylori using a carbon‐13 urea breath test. (There is currently insufficient evidence to recommend the stool antigen test as a test of eradication; this refers to evidence reviewed in 2004.) [2004]
+
+1.9.3
+
+Do not use office-based serological tests for H pylori because of their inadequate performance. [2004, amended 2014]
+
+Eradication
+
+First-line treatment
+
+1.9.4
+
+Offer people who test positive for H pylori a 7‐day, twice-daily course of treatment with:
+
+a PPI (see table 3 in appendix A) and
+
+amoxicillin and
+
+either clarithromycin or metronidazole.
+
+Choose the treatment regimen with the lowest acquisition cost, and take into account previous exposure to clarithromycin or metronidazole. [new 2014]
+
+1.9.5
+
+Offer people who are allergic to penicillin a 7‐day, twice-daily course of treatment with:
+
+a PPI (see table 3 in appendix A) and
+
+clarithromycin and
+
+metronidazole. [new 2014]
+
+For the assessment of allergy to beta-lactam antibiotics and referral to specialist care, see the NICE guideline on drug allergy.
+
+1.9.6
+
+Offer people who are allergic to penicillin and who have had previous exposure to clarithromycin a 7‐day course of treatment with:
+
+a PPI (see table 3 in appendix A) and
+
+bismuth and
+
+metronidazole and
+
+tetracycline.
+
+For the assessment of allergy to beta-lactam antibiotics and referral to specialist care, see the NICE guideline on drug allergy. [new 2014, amended 2019]
+
+1.9.7
+
+Discuss treatment adherence with the person and emphasise its importance. For more information about supporting adherence, see the NICE guideline on medicines adherence. [new 2014]
+
+Second-line treatment
+
+1.9.8
+
+Offer people who still have symptoms after first-line eradication treatment a 7‐day, twice-daily course of treatment with:
+
+a PPI (see table 3 in appendix A) and
+
+amoxicillin and
+
+either clarithromycin or metronidazole (whichever was not used first line). [new 2014]
+
+1.9.9
+
+Offer people who have had previous exposure to clarithromycin and metronidazole a 7‐day course of treatment with:
+
+a PPI (see table 3 in appendix A) and
+
+amoxicillin and
+
+tetracycline (or, if a tetracycline cannot be used, levofloxacin). [new 2014, amended 2019]
+
+In September 2024, this was an off-label use of levofloxacin. See NICE's information on prescribing medicines.
+
+1.9.10
+
+Offer people who are allergic to penicillin (and who have not had previous exposure to a fluoroquinolone antibiotic) a 7‐day, twice-daily course of treatment with:
+
+a PPI (see table 3 in appendix A) and
+
+metronidazole and
+
+levofloxacin.
+
+For the assessment of allergy to beta-lactam antibiotics and referral to specialist care, see the NICE guideline on drug allergy. [new 2014, amended 2019]
+
+In September 2024, this was an off-label use of levofloxacin. See NICE's information on prescribing medicines.
+
+See the MHRA January 2024 advice on restrictions and precautions for using fluoroquinolone antibiotics because of the risk of disabling and potentially long-lasting or irreversible side effects.
+
+1.9.11
+
+Offer people who are allergic to penicillin and who have had previous exposure to a fluoroquinolone antibiotic a 7‐day course of:
+
+a PPI (see table 3 in appendix A) and
+
+bismuth and
+
+metronidazole and
+
+tetracycline.
+
+For the assessment of allergy to beta-lactam antibiotics and referral to specialist care, see the NICE guideline on drug allergy. [new 2014, amended 2019]
+
+1.9.12
+
+Seek advice from a gastroenterologist if eradication of H pylori is not successful with second-line treatment. [new 2014]
+
+1.10 Laparoscopic fundoplication
+
+1.10.1
+
+Consider laparoscopic fundoplication for people who have:
+
+a confirmed diagnosis of acid reflux and adequate symptom control with acid suppression therapy, but who do not wish to continue with this therapy long term
+
+a confirmed diagnosis of acid reflux and symptoms that are responding to a PPI, but who cannot tolerate acid suppression therapy. [new 2014]
+
+1.11 Referral to a specialist service
+
+1.11.1
+
+Consider referral to a specialist service for people:
+
+of any age with gastro-oesophageal symptoms that are non-responsive to treatment or unexplained (in the NICE guideline on suspected cancer: recognition and referral, 'unexplained' is defined as 'symptoms or signs that have not led to a diagnosis being made by the healthcare professional in primary care after initial assessment [including history, examination and any primary care investigations]')
+
+with suspected GORD who are thinking about surgery
+
+with H pylori that has not responded to second-line eradication therapy. [new 2014]
+
+1.12 Surveillance for people with Barrett's oesophagus
+
+1.12.1
+
+Consider surveillance to check progression to cancer for people who have a diagnosis of Barrett's oesophagus (confirmed by endoscopy and histopathology), taking into account:
+
+the presence of dysplasia (also see the NICE guideline on Barrett's oesophagus and stage 1 oesophageal adenocarcinoma)
+
+the person's individual preference
+
+the person's risk factors (for example, male gender, older age and the length of the Barrett's oesophagus segment).
+
+Emphasise that the harms of endoscopic surveillance may outweigh the benefits in people who are at low risk of progression to cancer (for example, people with stable non-dysplastic Barrett's oesophagus). [new 2014]

@@ -154,9 +154,9 @@ generalisation; unknown drugs are not checked.
 |---|---|---|
 | **Run the full ablation** | §2.4 is a 40-scenario subset; the full 180 gives a tighter confidence interval | `cd Code && python run_all.py --llm gemini` (free tier ~10 req/min, allow 2-3 hours; results are cached, safe to resume) |
 | **Have a clinician review** | The knowledge base and rule tables are paraphrased/simplified (4 entries have real fetched text - still not full primary documents) | Review `clinical_knowledge_base.json` and `monitoring_rules.json` against the URLs in `data/sources.md` |
+| **Authentic Verbatim Corpus (Completed)** | 33 primary clinical guidelines extracted into 2,234 concept-bounded chunks with SHA-256 character-level slicing provenance and verified publisher registry | Integrated in `Code/data/guidelines/clinical_knowledge_base_authentic_2234.json`, `Code/data/extracted_text/`, `Code/src/official_sources.py`, and verified via `tests/test_verbatim_provenance.py` |
 | **Fill the manual audit** | Quantifies the ablation judge's error | Label `results/ablation/ablation_manual_audit.csv` |
 | **Review the 39 flagged retrieval labels** | Automated overlap heuristics, not clinical judgement | `data/benchmark/retrieval_relevance.json`, entries with `primary_looks_mismatched: true` |
-| Extend the real-fetched corpus batch | Only 4/43 guidelines have verbatim primary-source text; NICE and several others block automated fetches | Add entries to `scripts/kb_real_text_batch1.py`, re-run `python scripts/build_knowledge_base.py` |
 | Update the Word reports / slide decks | `Documents/` still quotes the old 91% / 38-guideline / FAISS-L2 numbers | Regenerate from `results/RESULTS.md` |
 
 The first run downloads three small models (~350 MB) from Hugging Face; later runs use the local cache with no network calls.
@@ -174,7 +174,7 @@ streamlit run app.py            # dashboard
 python run_all.py               # reproduce every metric and figure (≈10 min on CPU) -> results/RESULTS.md
 python run_all.py --offline     # BM25 + lexical grounding only: no model downloads, fully deterministic
 python run_all.py --llm gemini  # + the LLM ablation
-python -m pytest tests -q       # 176 tests, hermetic (no network, no models, no API calls)
+python -m pytest tests -q       # 183 tests, hermetic (no network, no models, no API calls)
 python scripts/make_notebook.py # rebuild + execute the demo notebook
 ```
 Without the models or a key everything still runs and degrades **explicitly**: BM25 instead of dense retrieval, lexical instead of

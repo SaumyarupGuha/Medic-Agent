@@ -72,6 +72,10 @@ class DocumentChunker:
         return chunks
 
     def chunk_document(self, doc: Dict[str, Any]) -> List[Dict[str, Any]]:
+        if "chunk_id" in doc and "text" in doc and "sections" not in doc:
+            c = dict(doc)
+            c.setdefault("token_count", len(c["text"].split()))
+            return [c]
         chunks: List[Dict[str, Any]] = []
         summary = doc.get("text", "")
         if summary:
