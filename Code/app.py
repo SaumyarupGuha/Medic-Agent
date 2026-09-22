@@ -1,7 +1,9 @@
 import html
 import json
 import os
+import re
 import sys
+import urllib.parse
 
 import pandas as pd
 import streamlit as st
@@ -82,6 +84,19 @@ tab_live, tab_bench = st.tabs(["🩺 Live Clinical Consultation", "📊 Measured
 
 def esc(s) -> str:
     return html.escape(str(s))
+
+
+def build_deep_link(base_url: str, text: str) -> str:
+    """Build a Chromium text-fragment deep link that auto-scrolls to and highlights the excerpt."""
+    if not base_url or not text:
+        return base_url or ""
+    clean = re.sub(r"^[#\s*\d\.\-]+", "", text.strip())
+    first_line = clean.split("\n")[0].strip()
+    words = [w for w in re.split(r"\s+", first_line) if len(w) > 1 and w.isalpha()]
+    if len(words) >= 4:
+        snippet = " ".join(words[:6])
+        return f"{base_url}#:~:text={urllib.parse.quote(snippet)}"
+    return base_url
 
 
 # ==============================================================================
@@ -283,27 +298,43 @@ with tab_live:
 
                 expander_label = f"📖 #{i} [{chunk_id}] {concept[:40]} — {title[:45]} (relevance: {score:.3f}){badge}"
                 with st.expander(expander_label, expanded=(i == 1)):
-                    # Prominent one-click direct link to the official guideline
+                    deep_url = build_deep_link(url, chunk.get("text", ""))
                     if url:
-                        st.link_button(
-                            label=f"🌐 Open Official Guideline ({publisher}) ↗",
-                            url=url,
-                            help=f"Direct one-click link to the authoritative publication on {publisher}'s official portal",
-                            type="primary",
-                            use_container_width=True
-                        )
+                        btn_col1, btn_col2 = st.columns([1, 1])
+                        with btn_col1:
+                            st.link_button(
+                                label="🎯 Jump to Exact Excerpt ↗",
+                                url=deep_url,
+                                help=f"Direct one-click deep link: automatically scrolls down and highlights this exact excerpt on {publisher}'s portal (Chrome/Edge)",
+                                type="primary",
+                                use_container_width=True
+                            )
+                        with btn_col2:
+                            st.link_button(
+                                label=f"🌐 Full Guideline ({publisher[:20]}) ↗",
+                                url=url,
+                                help=f"Open the top-level authoritative publication on {publisher}'s official portal",
+                                use_container_width=True
+                            )
 
                     # Structured clinical metadata
                     mcol1, mcol2 = st.columns(2)
                     with mcol1:
                         st.markdown(f"🏛️ **Authority / Publisher:** {esc(publisher)}")
                         st.markdown(f"🩺 **Specialty & Concept:** {esc(chunk.get('specialty', 'General Medicine'))} · `{esc(concept or 'Clinical Practice')}`")
+                        sec_num = chunk.get("section_number")
+                        sec_title = chunk.get("section_title")
+                        if sec_num or sec_title:
+                            sec_desc = f"{sec_num or ''}: {sec_title or ''}".strip(": ")
+                            st.markdown(f"📑 **Official Section:** `{esc(sec_desc[:60])}`")
                     with mcol2:
                         jurisdiction = chunk.get("jurisdiction", "International")
                         v_date = chunk.get("version_date", chunk.get("year", "Current"))
                         st.markdown(f"🌍 **Jurisdiction & Edition:** {esc(jurisdiction)} · {esc(v_date)}")
                         if url:
-                            st.markdown(f"🔗 **Direct Portal URL:** [{url}]({url})")
+                            st.markdown(f"🔗 **Base Portal:** [{url}]({url})")
+                        if deep_url and deep_url != url:
+                            st.markdown(f"🎯 **Exact Excerpt Anchor:** [Scroll-to-Text Deep Link]({deep_url})")
 
                     st.markdown("---")
                     st.markdown("##### 📄 Official Guideline Text:")
