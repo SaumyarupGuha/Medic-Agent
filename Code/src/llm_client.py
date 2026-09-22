@@ -33,12 +33,8 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _DEFAULT_CACHE = os.path.join(_HERE, "..", "data", "cache", "llm_drafts.json")
 _GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 DEFAULT_GEMINI_MODELS = [
+    "gemini-3-flash-preview",
     "gemini-flash-latest",
-    "gemini-3.8-flash",
-    "gemini-3.7-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-flash",
 ]   # override with GEMINI_MODEL
 _GEMINI_LIST_URL = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"
 
@@ -172,7 +168,7 @@ class GeminiClient(BaseLLM):
     provider = "gemini"
 
     def __init__(self, api_key: str, models: Optional[List[str]] = None, cache: Optional[DraftCache] = None,
-                 rpm: float = 10.0, max_retries: int = 4, timeout_s: float = 40.0):
+                 rpm: float = 10.0, max_retries: int = 1, timeout_s: float = 6.0):
         super().__init__(cache)
         if not api_key:
             raise ValueError("GeminiClient needs an API key")
@@ -218,11 +214,11 @@ class GeminiClient(BaseLLM):
 
     def _try_models(self, models: List[str], prompt: str, options: Dict[str, Any]):
         """Try ``models`` in order. Returns (LLMResult, last_error, models_that_returned_404)."""
+        self._throttle()
         last_err, not_found = "unknown error", []
         for model in models:
             thinking_off = True
             for attempt in range(self.max_retries + 1):
-                self._throttle()
                 try:
                     data = self._post(model, prompt, options, thinking_off)
                     return LLMResult(text=self._extract_text(data), provider=self.provider, model=model), "", not_found
@@ -242,13 +238,22 @@ class GeminiClient(BaseLLM):
                     if e.code == 404:
                         not_found.append(model)
                         break                      # retired / unknown model -> next model
-                    if e.code == 429 or e.code >= 500:
-                        time.sleep(min(2 ** attempt * 2, 30))
-                        continue
+                    if e.code == 429:
+                        # Free-tier quota exceeded for this specific model -> advance to next model immediately!
+                        last_err = f"Quota reached (429) on {model}"
+                        break
+                    if e.code >= 500:
+                        if attempt < self.max_retries:
+                            time.sleep(1.0)
+                            continue
+                        break
                     break
                 except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
-                    last_err = f"network error: {e}"
-                    time.sleep(min(2 ** attempt, 15))
+                    last_err = f"Network timeout/error on {model}: {e}"
+                    if attempt < self.max_retries:
+                        time.sleep(0.5)
+                        continue
+                    break
                 except ValueError as e:                 # empty / blocked response
                     last_err = str(e)
                     break

@@ -265,14 +265,16 @@ class NLIScorer:
             return None
         if model_name in cls._LOAD_CACHE:
             return cls._LOAD_CACHE[model_name]
-        model = None
         try:
             from sentence_transformers import CrossEncoder
-            model = load_hf_model(CrossEncoder, model_name)
-            print(f"  [Grounding] Loaded NLI cross-encoder: {model_name}")
+            try:
+                model = CrossEncoder(model_name, local_files_only=True)
+                print(f"  [Grounding] Loaded cached NLI cross-encoder: {model_name}")
+            except Exception as e:
+                print(f"  [Grounding] NLI cross-encoder '{model_name}' not available locally ({type(e).__name__}); using lexical support scorer.")
+                model = None
         except Exception as e:  # noqa: BLE001
-            print(f"  [Grounding] NLI model unavailable ({type(e).__name__}: "
-                  f"{str(e).splitlines()[0][:120]}); using lexical support scorer.")
+            model = None
         cls._LOAD_CACHE[model_name] = model
         return model
 
