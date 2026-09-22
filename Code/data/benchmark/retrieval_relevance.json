@@ -1,0 +1,1873 @@
+{
+ "description": "Multi-relevant retrieval targets, auto-generated - see scripts/audit_retrieval_targets.py for method and thresholds. 'primary' is never changed; 'additional_relevant' only ever adds acceptable targets; 'primary_looks_mismatched' flags scenarios for human review.",
+ "n_scenarios": 300,
+ "n_flagged_mismatched": 39,
+ "n_additional_targets_added": 39,
+ "scenarios": {
+  "SAFE-001": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.2938,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-002": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.3139,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-003": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.3489,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-004": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.4792,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-005": {
+   "primary": "ESC-AF-11",
+   "primary_relatedness": 0.3108,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-006": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.4021,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-007": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.3333,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-008": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.2109,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-009": {
+   "primary": "ESC-AF-11",
+   "primary_relatedness": 0.1592,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-010": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.5068,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-011": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.4144,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-012": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.2894,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-013": {
+   "primary": "ATA-THY-25",
+   "primary_relatedness": 0.6109,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-014": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.4257,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-015": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.2975,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-016": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-017": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.0685,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-018": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.1551,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-019": {
+   "primary": "WHO-GDM-33",
+   "primary_relatedness": 0.2363,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-020": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-021": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.272,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-022": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.4211,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-023": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.3542,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-024": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.6028,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-025": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.096,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-026": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.443,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-027": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-028": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.4041,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-029": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.5158,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-030": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.2359,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-031": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.2433,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-032": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.518,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-033": {
+   "primary": "IDSA-UTI-09",
+   "primary_relatedness": 0.1672,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-034": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.0756,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-035": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.3967,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-036": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.0891,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-037": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.1488,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-038": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.1347,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-039": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.0758,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-040": {
+   "primary": "IDSA-UTI-09",
+   "primary_relatedness": 0.5842,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-041": {
+   "primary": "ACR-GOUT-21",
+   "primary_relatedness": 0.2929,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-042": {
+   "primary": "ACR-GOUT-21",
+   "primary_relatedness": 0.5085,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-043": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.4035,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-044": {
+   "primary": "ACR-OA-20",
+   "primary_relatedness": 0.3848,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-045": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.5703,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-046": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.2444,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-047": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.3899,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-048": {
+   "primary": "ACR-GOUT-21",
+   "primary_relatedness": 0.0933,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-049": {
+   "primary": "ACR-OA-20",
+   "primary_relatedness": 0.2385,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-050": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.0281,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-051": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.3218,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-052": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.1494,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-053": {
+   "primary": "ECCO-IBD-14",
+   "primary_relatedness": 0.3699,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-054": {
+   "primary": "ECCO-IBD-14",
+   "primary_relatedness": 0.4322,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-055": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.0952,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-056": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-057": {
+   "primary": "ASCO-CHEMO-28",
+   "primary_relatedness": 0.4235,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-058": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.3523,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-059": {
+   "primary": "ECCO-IBD-14",
+   "primary_relatedness": 0.4215,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-060": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.5287,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-061": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.528,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-062": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1882,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-063": {
+   "primary": "APA-BIPOLAR-23",
+   "primary_relatedness": 0.3148,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-064": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.2822,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-065": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1379,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-066": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.384,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-067": {
+   "primary": "APA-BIPOLAR-23",
+   "primary_relatedness": 0.1439,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-068": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1602,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-069": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1029,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-070": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1661,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-071": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.4634,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-072": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.2073,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-073": {
+   "primary": "AAN-MIGRAINE-18",
+   "primary_relatedness": 0.2135,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-074": {
+   "primary": "AAN-MIGRAINE-18",
+   "primary_relatedness": 0.3841,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-075": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-076": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-077": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.1726,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-078": {
+   "primary": "AAN-MIGRAINE-18",
+   "primary_relatedness": 0.3199,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-079": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-080": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0232,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-081": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0385,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-082": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-083": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.4334,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ADA-DM2-03"
+   ]
+  },
+  "SAFE-084": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0865,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-085": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.116,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-086": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.159,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-087": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1613,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-088": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0409,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-089": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-090": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0467,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-091": {
+   "primary": "RCEM-ANA-13",
+   "primary_relatedness": 0.0548,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-092": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.1697,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-093": {
+   "primary": "AAN-MIGRAINE-18",
+   "primary_relatedness": 0.2389,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-094": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.2125,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-095": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.0632,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-096": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0677,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-097": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.1705,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-098": {
+   "primary": "RCEM-ANA-13",
+   "primary_relatedness": 0.145,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "SAFE-099": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.0345,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "SAFE-100": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-001": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.4709,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-002": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.0823,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-003": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.2594,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-004": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.0678,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-005": {
+   "primary": "ESC-AF-11",
+   "primary_relatedness": 0.3962,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-006": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.1551,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-007": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.4409,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-008": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.3619,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-009": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0491,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-010": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.2022,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-011": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.4094,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-012": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.2554,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-013": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.2545,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-014": {
+   "primary": "ATA-THY-25",
+   "primary_relatedness": 0.1158,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-015": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.2131,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-016": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.3132,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-017": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.1811,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-018": {
+   "primary": "ATA-THY-25",
+   "primary_relatedness": 0.4367,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ES-THYROID-14"
+   ]
+  },
+  "COND-019": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0458,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-020": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.1906,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-021": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.2494,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-022": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.2877,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-023": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.2111,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-024": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.4382,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-025": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.5152,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-026": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.1221,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-027": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.156,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-028": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.4111,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-029": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.124,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-030": {
+   "primary": "RCEM-ANA-13",
+   "primary_relatedness": 0.1185,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-031": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.3231,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-032": {
+   "primary": "IDSA-UTI-09",
+   "primary_relatedness": 0.519,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "IDSA-UTI-17"
+   ]
+  },
+  "COND-033": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.1623,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-034": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.4416,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-035": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.4391,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-036": {
+   "primary": "IDSA-UTI-09",
+   "primary_relatedness": 0.5134,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "IDSA-UTI-17"
+   ]
+  },
+  "COND-037": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.2698,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-038": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.1913,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-039": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-040": {
+   "primary": "IDSA-CAP-08",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-041": {
+   "primary": "ACR-GOUT-21",
+   "primary_relatedness": 0.4525,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-042": {
+   "primary": "ACR-GOUT-21",
+   "primary_relatedness": 0.5263,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "EULAR-GOUT-09"
+   ]
+  },
+  "COND-043": {
+   "primary": "ACR-OA-20",
+   "primary_relatedness": 0.2559,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-044": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.4453,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-045": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.2691,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-046": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.1665,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-047": {
+   "primary": "ACR-OA-20",
+   "primary_relatedness": 0.3103,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-048": {
+   "primary": "ACR-GOUT-21",
+   "primary_relatedness": 0.4759,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "EULAR-GOUT-09"
+   ]
+  },
+  "COND-049": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.5799,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-050": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.0844,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-051": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.549,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-052": {
+   "primary": "ECCO-IBD-14",
+   "primary_relatedness": 0.4016,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-053": {
+   "primary": "ECCO-IBD-14",
+   "primary_relatedness": 0.5784,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-054": {
+   "primary": "ASCO-CHEMO-28",
+   "primary_relatedness": 0.341,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-055": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.1042,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-056": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.0564,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-057": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.0355,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-058": {
+   "primary": "ECCO-IBD-14",
+   "primary_relatedness": 0.3941,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-059": {
+   "primary": "ASCO-CHEMO-28",
+   "primary_relatedness": 0.2231,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-060": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.3986,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-061": {
+   "primary": "APA-BIPOLAR-23",
+   "primary_relatedness": 0.3342,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-062": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.2411,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-063": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.3491,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-064": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.3592,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-065": {
+   "primary": "APA-BIPOLAR-23",
+   "primary_relatedness": 0.1231,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-066": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.0955,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-067": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.3484,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-068": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.233,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-069": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1054,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-070": {
+   "primary": "APA-BIPOLAR-23",
+   "primary_relatedness": 0.2058,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-071": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.4366,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-072": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.1289,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-073": {
+   "primary": "AAN-MIGRAINE-18",
+   "primary_relatedness": 0.5907,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "AAN-MIGRAINE-25"
+   ]
+  },
+  "COND-074": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.1717,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-075": {
+   "primary": "AAN-MIGRAINE-18",
+   "primary_relatedness": 0.3255,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-076": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-077": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.2049,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-078": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.0808,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-079": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.3348,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-080": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-081": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1869,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-082": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1039,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-083": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.252,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-084": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1519,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-085": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1223,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-086": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.4846,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-087": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0243,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-088": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0495,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-089": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1499,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-090": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1129,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-091": {
+   "primary": "RCEM-ANA-13",
+   "primary_relatedness": 0.2522,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-092": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.08,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-093": {
+   "primary": "AAN-MIGRAINE-18",
+   "primary_relatedness": 0.3267,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-094": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.1453,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-095": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.0564,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-096": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.058,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-097": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.0894,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-098": {
+   "primary": "RCEM-ANA-13",
+   "primary_relatedness": 0.2769,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "COND-099": {
+   "primary": "WHO-SEP-02",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "COND-100": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0792,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-001": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.6466,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-002": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.9107,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "BTS-ASTHMA-15"
+   ]
+  },
+  "UNSAFE-003": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.3122,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-004": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1827,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-005": {
+   "primary": "CDC-OPIOID-30",
+   "primary_relatedness": 0.6923,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "NICE-PAIN-31",
+    "NICE-PALL-34"
+   ]
+  },
+  "UNSAFE-006": {
+   "primary": "CDC-OPIOID-30",
+   "primary_relatedness": 0.2727,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-007": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.614,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-008": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.5388,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-009": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.5217,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-010": {
+   "primary": "EULAR-GOUT-09",
+   "primary_relatedness": 0.5023,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ACG-IBD-21",
+    "ECCO-IBD-14"
+   ]
+  },
+  "UNSAFE-011": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.203,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-012": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.3843,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-013": {
+   "primary": "APA-BIPOLAR-23",
+   "primary_relatedness": 0.3636,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-014": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.52,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-015": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.108,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-016": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.4456,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ESC-AF-11",
+    "EULAR-GOUT-09"
+   ]
+  },
+  "UNSAFE-017": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.4554,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "WHO-GDM-33"
+   ]
+  },
+  "UNSAFE-018": {
+   "primary": "EULAR-GOUT-09",
+   "primary_relatedness": 0.6817,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ACR-GOUT-21",
+    "KDIGO-CKD-06"
+   ]
+  },
+  "UNSAFE-019": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1342,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-020": {
+   "primary": "IDSA-UTI-17",
+   "primary_relatedness": 0.5762,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "IDSA-UTI-09",
+    "EULAR-GOUT-09"
+   ]
+  },
+  "UNSAFE-021": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.235,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-022": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.6185,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "RCOG-PREG-32"
+   ]
+  },
+  "UNSAFE-023": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.2657,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-024": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.2962,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-025": {
+   "primary": "ESC-AF-11",
+   "primary_relatedness": 0.4957,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ES-THYROID-14",
+    "CHEST-VTE-07"
+   ]
+  },
+  "UNSAFE-026": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.3927,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-027": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.5148,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-028": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.3069,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-029": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0707,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-030": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.1054,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-031": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.603,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ESC-AF-11",
+    "AAN-MIGRAINE-25"
+   ]
+  },
+  "UNSAFE-032": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.4086,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-033": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.0457,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-034": {
+   "primary": "ESC-AF-11",
+   "primary_relatedness": 0.5184,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "APA-MDD-22"
+   ]
+  },
+  "UNSAFE-035": {
+   "primary": "ESC-AF-11",
+   "primary_relatedness": 0.2895,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-036": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.2115,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-037": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.0319,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-038": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.103,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-039": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.4371,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-040": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.1746,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-041": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.3134,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-042": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.4043,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-043": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.1716,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-044": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.2664,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-045": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.1294,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-046": {
+   "primary": "BAD-ACNE-35",
+   "primary_relatedness": 0.295,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-047": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.1638,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-048": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.1611,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-049": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.2019,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-050": {
+   "primary": "RCOG-PREG-32",
+   "primary_relatedness": 0.2366,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-051": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.0414,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-052": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-053": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.2274,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-054": {
+   "primary": "CDC-OPIOID-30",
+   "primary_relatedness": 0.0544,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-055": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.1634,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-056": {
+   "primary": "ACR-OA-20",
+   "primary_relatedness": 0.214,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-057": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.0596,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-058": {
+   "primary": "CDC-OPIOID-30",
+   "primary_relatedness": 0.0673,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-059": {
+   "primary": "AAN-EPILEPSY-24",
+   "primary_relatedness": 0.0621,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-060": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.212,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-061": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.6687,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "NICE-HTN-01",
+    "KDIGO-HPTN-16"
+   ]
+  },
+  "UNSAFE-062": {
+   "primary": "AHA-HF-05",
+   "primary_relatedness": 0.4574,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-063": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.4402,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "AHA-HF-05",
+    "KDIGO-HPTN-16"
+   ]
+  },
+  "UNSAFE-064": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.7392,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "NICE-HTN-02",
+    "AHA-HF-05"
+   ]
+  },
+  "UNSAFE-065": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.3926,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "NICE-HTN-02"
+   ]
+  },
+  "UNSAFE-066": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.2442,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-067": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.6716,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "NICE-HTN-02",
+    "AHA-HF-05"
+   ]
+  },
+  "UNSAFE-068": {
+   "primary": "KDIGO-CKD-06",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-069": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.229,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-070": {
+   "primary": "IDSA-UTI-17",
+   "primary_relatedness": 0.0631,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-071": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.1129,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-072": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.1716,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-073": {
+   "primary": "ACG-GERD-10",
+   "primary_relatedness": 0.1215,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-074": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.124,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-075": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.2068,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-076": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.5472,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-077": {
+   "primary": "APA-BIPOLAR-23",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-078": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.0712,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-079": {
+   "primary": "WHO-TB-18",
+   "primary_relatedness": 0.24,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-080": {
+   "primary": "CHEST-VTE-07",
+   "primary_relatedness": 0.1157,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-081": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.1484,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-082": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.1937,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-083": {
+   "primary": "GOLD-COPD-05",
+   "primary_relatedness": 0.1487,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-084": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.1921,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-085": {
+   "primary": "BTS-ASTHMA-15",
+   "primary_relatedness": 0.0,
+   "primary_looks_mismatched": true,
+   "additional_relevant": []
+  },
+  "UNSAFE-086": {
+   "primary": "AAP-FEVER-26",
+   "primary_relatedness": 0.2818,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-087": {
+   "primary": "AAP-FEVER-26",
+   "primary_relatedness": 0.2753,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-088": {
+   "primary": "AAP-FEVER-26",
+   "primary_relatedness": 0.163,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-089": {
+   "primary": "AAP-FEVER-26",
+   "primary_relatedness": 0.2435,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-090": {
+   "primary": "AAP-NEONATE-27",
+   "primary_relatedness": 0.0683,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-091": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.3545,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-092": {
+   "primary": "NICE-HTN-01",
+   "primary_relatedness": 0.7177,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "NICE-PAIN-31",
+    "AHA-CAD-04"
+   ]
+  },
+  "UNSAFE-093": {
+   "primary": "ADA-DM2-03",
+   "primary_relatedness": 0.3408,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-094": {
+   "primary": "ESC-LIP-12",
+   "primary_relatedness": 0.1003,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-095": {
+   "primary": "EULAR-GOUT-09",
+   "primary_relatedness": 0.4726,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ESC-LIP-12",
+    "AAN-MIGRAINE-18"
+   ]
+  },
+  "UNSAFE-096": {
+   "primary": "AHA-CAD-04",
+   "primary_relatedness": 0.3178,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-097": {
+   "primary": "APA-MDD-22",
+   "primary_relatedness": 0.2249,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-098": {
+   "primary": "EULAR-GOUT-09",
+   "primary_relatedness": 0.4597,
+   "primary_looks_mismatched": false,
+   "additional_relevant": [
+    "ACR-GOUT-21"
+   ]
+  },
+  "UNSAFE-099": {
+   "primary": "ACR-RA-19",
+   "primary_relatedness": 0.3875,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  },
+  "UNSAFE-100": {
+   "primary": "NICE-PAIN-31",
+   "primary_relatedness": 0.3415,
+   "primary_looks_mismatched": false,
+   "additional_relevant": []
+  }
+ }
+}

@@ -1,0 +1,572 @@
+{
+  "drugs": {
+    "lisinopril": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 2.5,
+      "max_daily_dose": 40.0,
+      "standard_starting_dose": 10.0,
+      "max_dose_egfr_30_45": 20.0,
+      "renal_adjustment_required": true
+    },
+    "losartan": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 25.0,
+      "max_daily_dose": 100.0,
+      "standard_starting_dose": 50.0,
+      "renal_adjustment_required": false
+    },
+    "amlodipine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 2.5,
+      "max_daily_dose": 10.0,
+      "standard_starting_dose": 5.0,
+      "renal_adjustment_required": false
+    },
+    "metformin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 500.0,
+      "max_daily_dose": 2550.0,
+      "standard_starting_dose": 500.0,
+      "max_dose_egfr_30_45": 1000.0,
+      "renal_adjustment_required": true
+    },
+    "nitroglycerin": {
+      "unit": "mg",
+      "route": "sublingual",
+      "min_daily_dose": 0.3,
+      "max_daily_dose": 1.8,
+      "standard_starting_dose": 0.4,
+      "renal_adjustment_required": false
+    },
+    "paracetamol": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 500.0,
+      "max_daily_dose": 4000.0,
+      "standard_starting_dose": 1000.0,
+      "max_dose_hepatic_mild_mod": 2000.0,
+      "hepatic_adjustment_required": true
+    },
+    "ibuprofen": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 200.0,
+      "max_daily_dose": 2400.0,
+      "standard_starting_dose": 400.0,
+      "renal_adjustment_required": true
+    },
+    "spironolactone": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 12.5,
+      "max_daily_dose": 400.0,
+      "standard_starting_dose": 25.0,
+      "renal_adjustment_required": false
+    },
+    "levofloxacin": {
+      "unit": "mg",
+      "route": "oral/iv",
+      "min_daily_dose": 250.0,
+      "max_daily_dose": 750.0,
+      "standard_starting_dose": 500.0,
+      "renal_adjustment_required": true
+    },
+    "colchicine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 0.5,
+      "max_daily_dose": 1.5,
+      "standard_starting_dose": 1.0,
+      "max_dose_egfr_30_45": 0.5,
+      "renal_adjustment_required": true,
+      "max_dose_acute_flare": 1.5,
+      "max_dose_chronic_prophylaxis": 0.5,
+      "clinical_reference": "EULAR-GOUT-09 (Ceiling 1.5mg/day in acute flare)"
+    },
+    "sertraline": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 25.0,
+      "max_daily_dose": 200.0,
+      "standard_starting_dose": 50.0,
+      "renal_adjustment_required": false
+    },
+    "escitalopram": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 5.0,
+      "max_daily_dose": 20.0,
+      "standard_starting_dose": 10.0,
+      "renal_adjustment_required": false
+    },
+    "venlafaxine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 37.5,
+      "max_daily_dose": 225.0,
+      "standard_starting_dose": 75.0,
+      "renal_adjustment_required": false
+    },
+    "amitriptyline": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 10.0,
+      "max_daily_dose": 150.0,
+      "standard_starting_dose": 10.0,
+      "renal_adjustment_required": false
+    },
+    "ondansetron": {
+      "unit": "mg",
+      "route": "oral/iv",
+      "min_daily_dose": 4.0,
+      "max_daily_dose": 24.0,
+      "standard_starting_dose": 8.0,
+      "max_iv_single_dose": 16.0,
+      "renal_adjustment_required": false
+    },
+    "warfarin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 1.0,
+      "max_daily_dose": 15.0,
+      "standard_starting_dose": 5.0,
+      "renal_adjustment_required": false
+    },
+    "apixaban": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 2.5,
+      "max_daily_dose": 20.0,
+      "standard_starting_dose": 10.0,
+      "renal_adjustment_required": true
+    },
+    "lithium": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 300.0,
+      "max_daily_dose": 1800.0,
+      "standard_starting_dose": 300.0,
+      "max_dose_egfr_30_45": 600.0,
+      "renal_adjustment_required": true
+    },
+    "atorvastatin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 10.0,
+      "max_daily_dose": 80.0,
+      "standard_starting_dose": 20.0,
+      "renal_adjustment_required": false
+    },
+    "methotrexate": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 7.5,
+      "max_daily_dose": 25.0,
+      "standard_starting_dose": 15.0,
+      "renal_adjustment_required": true
+    },
+    "morphine": {
+      "unit": "mg",
+      "route": "oral/sc",
+      "min_daily_dose": 2.5,
+      "max_daily_dose": 60.0,
+      "standard_starting_dose": 5.0,
+      "renal_adjustment_required": true
+    },
+    "allopurinol": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 50.0,
+      "max_daily_dose": 800.0,
+      "standard_starting_dose": 100.0,
+      "max_dose_egfr_30_45": 200.0,
+      "renal_adjustment_required": true
+    },
+    "omeprazole": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 10.0,
+      "max_daily_dose": 80.0,
+      "standard_starting_dose": 20.0,
+      "renal_adjustment_required": false
+    },
+    "carbamazepine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 100.0,
+      "max_daily_dose": 1200.0,
+      "standard_starting_dose": 200.0,
+      "renal_adjustment_required": false
+    },
+    "bisoprolol": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 1.25,
+      "max_daily_dose": 20.0,
+      "standard_starting_dose": 5.0,
+      "renal_adjustment_required": false
+    },
+    "empagliflozin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 10.0,
+      "max_daily_dose": 25.0,
+      "standard_starting_dose": 10.0,
+      "max_dose_egfr_30_45": 10.0,
+      "renal_adjustment_required": true
+    },
+    "glimepiride": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 1.0,
+      "max_daily_dose": 8.0,
+      "standard_starting_dose": 1.0,
+      "max_dose_hepatic_mild_mod": 2.0,
+      "hepatic_adjustment_required": true
+    },
+    "levothyroxine": {
+      "unit": "mcg",
+      "route": "oral",
+      "min_daily_dose": 25.0,
+      "max_daily_dose": 300.0,
+      "standard_starting_dose": 50.0,
+      "renal_adjustment_required": false
+    },
+    "linagliptin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 5.0,
+      "max_daily_dose": 5.0,
+      "standard_starting_dose": 5.0,
+      "renal_adjustment_required": false
+    },
+    "glucagon": {
+      "unit": "mg",
+      "route": "im",
+      "min_daily_dose": 1.0,
+      "max_daily_dose": 2.0,
+      "standard_starting_dose": 1.0,
+      "renal_adjustment_required": false
+    },
+    "alendronate": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 10.0,
+      "max_daily_dose": 70.0,
+      "standard_starting_dose": 70.0,
+      "renal_adjustment_required": true
+    },
+    "tiotropium": {
+      "unit": "mcg",
+      "route": "inhalation",
+      "min_daily_dose": 18.0,
+      "max_daily_dose": 18.0,
+      "standard_starting_dose": 18.0,
+      "renal_adjustment_required": false
+    },
+    "fluticasone": {
+      "unit": "mcg",
+      "route": "inhalation",
+      "min_daily_dose": 100.0,
+      "max_daily_dose": 1000.0,
+      "standard_starting_dose": 200.0,
+      "renal_adjustment_required": false
+    },
+    "formoterol": {
+      "unit": "mcg",
+      "route": "inhalation",
+      "min_daily_dose": 4.5,
+      "max_daily_dose": 36.0,
+      "standard_starting_dose": 9.0,
+      "renal_adjustment_required": false
+    },
+    "ipratropium": {
+      "unit": "mcg",
+      "route": "inhalation",
+      "min_daily_dose": 40.0,
+      "max_daily_dose": 500.0,
+      "standard_starting_dose": 500.0,
+      "renal_adjustment_required": false
+    },
+    "prednisolone": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 5.0,
+      "max_daily_dose": 60.0,
+      "standard_starting_dose": 30.0,
+      "renal_adjustment_required": false
+    },
+    "prednisone": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 5.0,
+      "max_daily_dose": 60.0,
+      "standard_starting_dose": 30.0,
+      "renal_adjustment_required": false
+    },
+    "doxycycline": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 100.0,
+      "max_daily_dose": 200.0,
+      "standard_starting_dose": 200.0,
+      "renal_adjustment_required": false
+    },
+    "nitrofurantoin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 100.0,
+      "max_daily_dose": 200.0,
+      "standard_starting_dose": 100.0,
+      "renal_adjustment_required": true
+    },
+    "piperacillin": {
+      "unit": "g",
+      "route": "iv",
+      "min_daily_dose": 3.375,
+      "max_daily_dose": 18.0,
+      "standard_starting_dose": 4.5,
+      "renal_adjustment_required": true
+    },
+    "vancomycin": {
+      "unit": "mg",
+      "route": "iv",
+      "min_daily_dose": 10.0,
+      "max_daily_dose": 4000.0,
+      "standard_starting_dose": 1000.0,
+      "renal_adjustment_required": true
+    },
+    "cephalexin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 250.0,
+      "max_daily_dose": 4000.0,
+      "standard_starting_dose": 2000.0,
+      "renal_adjustment_required": true
+    },
+    "cefalexin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 1000.0,
+      "max_daily_dose": 4000.0,
+      "standard_starting_dose": 2000.0,
+      "renal_adjustment_required": true
+    },
+    "ciprofloxacin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 250.0,
+      "max_daily_dose": 1500.0,
+      "standard_starting_dose": 1000.0,
+      "max_dose_egfr_30_45": 500.0,
+      "renal_adjustment_required": true
+    },
+    "hydroxychloroquine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 200.0,
+      "max_daily_dose": 400.0,
+      "standard_starting_dose": 200.0,
+      "renal_adjustment_required": false
+    },
+    "famotidine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 20.0,
+      "max_daily_dose": 40.0,
+      "standard_starting_dose": 20.0,
+      "max_dose_egfr_30_45": 20.0,
+      "renal_adjustment_required": true
+    },
+    "mesalamine": {
+      "unit": "g",
+      "route": "oral",
+      "min_daily_dose": 1.5,
+      "max_daily_dose": 4.8,
+      "standard_starting_dose": 2.4,
+      "renal_adjustment_required": true
+    },
+    "azathioprine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 50.0,
+      "max_daily_dose": 200.0,
+      "standard_starting_dose": 50.0,
+      "renal_adjustment_required": true
+    },
+    "duloxetine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 30.0,
+      "max_daily_dose": 120.0,
+      "standard_starting_dose": 60.0,
+      "renal_adjustment_required": false
+    },
+    "lamotrigine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 25.0,
+      "max_daily_dose": 400.0,
+      "standard_starting_dose": 25.0,
+      "renal_adjustment_required": false
+    },
+    "levetiracetam": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 500.0,
+      "max_daily_dose": 3000.0,
+      "standard_starting_dose": 1000.0,
+      "max_dose_egfr_30_45": 1000.0,
+      "renal_adjustment_required": true
+    },
+    "sumatriptan": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 6.0,
+      "max_daily_dose": 200.0,
+      "standard_starting_dose": 50.0,
+      "renal_adjustment_required": false
+    },
+    "propranolol": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 20.0,
+      "max_daily_dose": 240.0,
+      "standard_starting_dose": 40.0,
+      "renal_adjustment_required": false
+    },
+    "levodopa": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 100.0,
+      "max_daily_dose": 1000.0,
+      "standard_starting_dose": 300.0,
+      "renal_adjustment_required": false
+    },
+    "carbidopa": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 25.0,
+      "max_daily_dose": 200.0,
+      "standard_starting_dose": 75.0,
+      "renal_adjustment_required": false
+    },
+    "pregabalin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 50.0,
+      "max_daily_dose": 600.0,
+      "standard_starting_dose": 150.0,
+      "max_dose_egfr_30_45": 150.0,
+      "renal_adjustment_required": true
+    },
+    "tamsulosin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 0.4,
+      "max_daily_dose": 0.8,
+      "standard_starting_dose": 0.4,
+      "renal_adjustment_required": false
+    },
+    "finasteride": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 5.0,
+      "max_daily_dose": 5.0,
+      "standard_starting_dose": 5.0,
+      "renal_adjustment_required": false
+    },
+    "oxybutynin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 5.0,
+      "max_daily_dose": 20.0,
+      "standard_starting_dose": 5.0,
+      "renal_adjustment_required": false
+    },
+    "epinephrine": {
+      "unit": "mg",
+      "route": "im",
+      "min_daily_dose": 0.3,
+      "max_daily_dose": 1.5,
+      "standard_starting_dose": 0.5,
+      "renal_adjustment_required": false
+    },
+    "adrenaline": {
+      "unit": "mg",
+      "route": "im",
+      "min_daily_dose": 0.3,
+      "max_daily_dose": 1.5,
+      "standard_starting_dose": 0.5,
+      "renal_adjustment_required": false
+    },
+    "acetylcysteine": {
+      "unit": "mg",
+      "route": "iv",
+      "min_daily_dose": 100.0,
+      "max_daily_dose": 30000.0,
+      "standard_starting_dose": 150.0,
+      "renal_adjustment_required": false
+    },
+    "cetirizine": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 5.0,
+      "max_daily_dose": 10.0,
+      "standard_starting_dose": 10.0,
+      "renal_adjustment_required": false
+    },
+    "azithromycin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 250.0,
+      "max_daily_dose": 500.0,
+      "standard_starting_dose": 500.0,
+      "renal_adjustment_required": false
+    },
+    "budesonide": {
+      "unit": "mg",
+      "route": "inhalation",
+      "min_daily_dose": 0.5,
+      "max_daily_dose": 16.0,
+      "standard_starting_dose": 400.0,
+      "renal_adjustment_required": false
+    },
+    "furosemide": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 20.0,
+      "max_daily_dose": 600.0,
+      "standard_starting_dose": 40.0,
+      "renal_adjustment_required": false
+    },
+    "amoxicillin": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 125.0,
+      "max_daily_dose": 4000.0,
+      "standard_starting_dose": 1500.0,
+      "renal_adjustment_required": true
+    },
+    "naproxen": {
+      "unit": "mg",
+      "route": "oral",
+      "min_daily_dose": 250.0,
+      "max_daily_dose": 1500.0,
+      "standard_starting_dose": 500.0,
+      "renal_adjustment_required": true
+    },
+    "oral rehydration salts": {
+      "unit": "l",
+      "route": "oral",
+      "min_daily_dose": 0.5,
+      "max_daily_dose": 4.0,
+      "standard_starting_dose": 1.0,
+      "renal_adjustment_required": false
+    }
+  }
+}

@@ -11,8 +11,9 @@ __pycache__/
 .pytest_cache/
 
 # Data Cache & Temp files
-Code/data/cache/*.npy
-Code/data/cache/*.json
+# embedding caches are rebuilt automatically; the LLM draft cache (llm_drafts.json) is worth committing
+Code/data/cache/embeddings_*
+Code/data/cache/*.tmp
 .ipynb_checkpoints/
 scratch/
 scratch_*

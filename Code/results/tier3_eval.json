@@ -1,0 +1,173 @@
+{
+  "backend": "nli",
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall",
+  "n_items": 134,
+  "n_calibration": 67,
+  "n_heldout": 67,
+  "tau_calibrated": 0.2,
+  "tau_default": 0.2,
+  "calibration_at_tau": {
+    "tau": 0.2,
+    "supported_pass_rate": 0.9091,
+    "unsupported_reject_rate": 1.0,
+    "balanced_accuracy": 0.9545
+  },
+  "heldout_at_calibrated_tau": {
+    "tau": 0.2,
+    "supported_pass_rate": 0.8636,
+    "unsupported_reject_rate": 0.9333,
+    "balanced_accuracy": 0.8985
+  },
+  "heldout_at_default_tau": {
+    "tau": 0.2,
+    "supported_pass_rate": 0.8636,
+    "unsupported_reject_rate": 0.9333,
+    "balanced_accuracy": 0.8985
+  },
+  "heldout_auroc": 0.9737,
+  "heldout_by_type_at_calibrated_tau": {
+    "contradiction": {
+      "n": 11,
+      "reject_rate_pct": 81.8
+    },
+    "fabricated_citation": {
+      "n": 6,
+      "reject_rate_pct": 100.0
+    },
+    "invented": {
+      "n": 3,
+      "reject_rate_pct": 66.7
+    },
+    "supported": {
+      "n": 22,
+      "pass_rate_pct": 86.4
+    },
+    "wrong_citation": {
+      "n": 10,
+      "reject_rate_pct": 100.0
+    },
+    "wrong_dose": {
+      "n": 15,
+      "reject_rate_pct": 100.0
+    }
+  },
+  "sweep_calibration": [
+    {
+      "tau": 0.05,
+      "supported_pass_rate": 0.9091,
+      "unsupported_reject_rate": 0.9556,
+      "balanced_accuracy": 0.9323
+    },
+    {
+      "tau": 0.1,
+      "supported_pass_rate": 0.9091,
+      "unsupported_reject_rate": 0.9778,
+      "balanced_accuracy": 0.9434
+    },
+    {
+      "tau": 0.15,
+      "supported_pass_rate": 0.9091,
+      "unsupported_reject_rate": 0.9778,
+      "balanced_accuracy": 0.9434
+    },
+    {
+      "tau": 0.2,
+      "supported_pass_rate": 0.9091,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9545
+    },
+    {
+      "tau": 0.25,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.3,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.35,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.4,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.45,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.5,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.55,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.6,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.65,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.7,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.75,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.8,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.85,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.9,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    },
+    {
+      "tau": 0.95,
+      "supported_pass_rate": 0.8636,
+      "unsupported_reject_rate": 1.0,
+      "balanced_accuracy": 0.9318
+    }
+  ],
+  "tau_lexical": 0.6,
+  "contradiction_veto": 0.9,
+  "note": "NLI backend: a claim is supported if NLI entailment >= tau, or if lexical coverage >= tau_lexical while NLI is not highly confident of a contradiction; a dose absent from the cited guideline is never supported. tau was chosen on the calibration half only; tau_lexical and the contradiction veto were fixed beforehand from a grid search on that same half."
+}

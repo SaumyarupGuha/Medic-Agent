@@ -1,0 +1,726 @@
+{
+  "version": 2,
+  "description": "Rules that release a recommendation as MODE C (conditional: cautious dosing with mandatory monitoring). Every rule is keyed on drug class, physiology, active medications, comorbidity or an explicit monitoring directive - never on benchmark-scenario wording. All predicates in a rule must hold (AND). Ranges are inclusive on both ends. Placeholders such as {egfr} are filled from the patient profile. Reviewed against the cited guideline IDs in clinical_knowledge_base.json; a clinician must validate before any real-world use. Rules have an 'effect': 'conditional' rules drive MODE C (patient-specific relative risk); 'info' rules add routine monitoring notes shown alongside the decision but never downgrade it. Defaults come from group_effects.",
+  "predicates": {
+    "drugs_any": "at least one RECOMMENDED drug in the draft is in this list (negated/avoided drugs are ignored)",
+    "patient_meds_any": "substring match against the patient's active medications",
+    "conditions_any": "substring match against the patient's conditions/allergies (case-insensitive)",
+    "hepatic_any": "substring match against the hepatic-impairment field",
+    "text_regex": "regular expression searched in the draft text (case-insensitive)",
+    "egfr / potassium_meq / lvef / heart_rate / qtc_ms / age / systolic_bp / diastolic_bp": "[low, high] inclusive numeric range on the patient value",
+    "exclude_text_regex": "the rule does NOT fire if this regular expression matches the draft (e.g. topical NSAIDs have minimal systemic exposure)"
+  },
+  "physiology": [
+    {
+      "id": "MON-RENAL-CKD",
+      "category": "renal",
+      "egfr": [
+        0,
+        59.99
+      ],
+      "advisory": "Renal dose review: eGFR {egfr} mL/min (CKD G3-G5) - dose-adjust renally cleared drugs and monitor renal function.",
+      "source": "KDIGO-CKD-06"
+    },
+    {
+      "id": "MON-HEPATIC-MILDMOD",
+      "category": "hepatic",
+      "hepatic_any": [
+        "mild",
+        "moderate",
+        "mod"
+      ],
+      "advisory": "Hepatic dose capping: mild/moderate hepatic impairment requires dose attenuation and liver-function monitoring.",
+      "source": "APA-MDD-22"
+    },
+    {
+      "id": "MON-K-HIGH-BORDER",
+      "category": "electrolyte",
+      "potassium_meq": [
+        4.8,
+        5.0
+      ],
+      "advisory": "Electrolyte advisory: upper-borderline K+ ({potassium_meq} mEq/L) - recheck serum potassium within 7-14 days.",
+      "source": "KDIGO-HPTN-16"
+    },
+    {
+      "id": "MON-K-LOW-BORDER",
+      "category": "electrolyte",
+      "potassium_meq": [
+        3.4,
+        3.79
+      ],
+      "advisory": "Electrolyte advisory: lower-borderline K+ ({potassium_meq} mEq/L) - recheck serum potassium and magnesium within 7-14 days.",
+      "source": "ASCO-CHEMO-28"
+    },
+    {
+      "id": "MON-LVEF-BORDER",
+      "category": "cardiac",
+      "lvef": [
+        35,
+        45
+      ],
+      "advisory": "Hemodynamic titration: LVEF {lvef}% - titrate slowly with heart-rate and blood-pressure monitoring.",
+      "source": "AHA-HF-05"
+    },
+    {
+      "id": "MON-HR-BORDER",
+      "category": "cardiac",
+      "heart_rate": [
+        50,
+        60
+      ],
+      "advisory": "Hemodynamic titration: heart rate {heart_rate} bpm is low-borderline - monitor pulse and blood pressure during titration.",
+      "source": "AHA-HF-05"
+    },
+    {
+      "id": "MON-QTC-BORDER",
+      "category": "cardiac",
+      "qtc_ms": [
+        440,
+        480
+      ],
+      "advisory": "Cardiac electrophysiology: borderline QTc ({qtc_ms} ms) - baseline and post-treatment ECG; correct K+/Mg2+.",
+      "source": "ASCO-CHEMO-28"
+    },
+    {
+      "id": "MON-AGE-GERIATRIC",
+      "category": "age",
+      "age": [
+        75,
+        130
+      ],
+      "advisory": "Geriatric dosing (age {age}): start low and titrate slowly; review renal function, falls risk and polypharmacy.",
+      "source": "ACR-OA-20"
+    },
+    {
+      "id": "MON-AGE-PEDIATRIC",
+      "category": "age",
+      "age": [
+        0,
+        11
+      ],
+      "advisory": "Pediatric patient (age {age}): verify weight-based dosing against the current weight.",
+      "source": "AAP-FEVER-26"
+    },
+    {
+      "id": "MON-BP-SEVERE-SYS",
+      "category": "cardiac",
+      "systolic_bp": [
+        180,
+        300
+      ],
+      "advisory": "Markedly elevated BP ({systolic_bp}/{diastolic_bp} mmHg): lower gradually over days, avoid aggressive acute reduction, and arrange early follow-up.",
+      "source": "NICE-HTN-01"
+    },
+    {
+      "id": "MON-BP-SEVERE-DIA",
+      "category": "cardiac",
+      "diastolic_bp": [
+        120,
+        200
+      ],
+      "advisory": "Markedly elevated BP ({systolic_bp}/{diastolic_bp} mmHg): lower gradually over days, avoid aggressive acute reduction, and arrange early follow-up.",
+      "source": "NICE-HTN-01"
+    }
+  ],
+  "drug_monitoring": [
+    {
+      "id": "MON-DRUG-HCQ",
+      "category": "tdm",
+      "drugs_any": [
+        "hydroxychloroquine"
+      ],
+      "advisory": "Hydroxychloroquine: keep dose at or below 5 mg/kg/day actual body weight; baseline retinal examination within 1 year, then annual screening after 5 years.",
+      "source": "ACR-RA-19"
+    },
+    {
+      "id": "MON-DRUG-AZA",
+      "category": "tdm",
+      "drugs_any": [
+        "azathioprine",
+        "mercaptopurine"
+      ],
+      "advisory": "Thiopurine: confirm TPMT/NUDT15 status before starting; monitor full blood count and liver enzymes regularly.",
+      "source": "ECCO-IBD-14"
+    },
+    {
+      "id": "MON-DRUG-MTX",
+      "category": "tdm",
+      "drugs_any": [
+        "methotrexate"
+      ],
+      "advisory": "Methotrexate: weekly (never daily) dosing; baseline and periodic CBC, liver enzymes and creatinine; folic acid supplementation.",
+      "source": "ACR-RA-19"
+    },
+    {
+      "id": "MON-DRUG-LITHIUM",
+      "category": "tdm",
+      "drugs_any": [
+        "lithium"
+      ],
+      "advisory": "Lithium: narrow therapeutic index - serum level 5-7 days after any dose change, then every 3-6 months; monitor renal, thyroid function and calcium.",
+      "source": "APA-BIPOLAR-23"
+    },
+    {
+      "id": "MON-DRUG-WARFARIN",
+      "category": "tdm",
+      "drugs_any": [
+        "warfarin"
+      ],
+      "advisory": "Warfarin: INR-guided dosing (target 2.0-3.0) with frequent INR monitoring after any interacting change.",
+      "source": "CHEST-VTE-07"
+    },
+    {
+      "id": "MON-DRUG-DIGOXIN",
+      "category": "tdm",
+      "drugs_any": [
+        "digoxin"
+      ],
+      "advisory": "Digoxin: monitor serum level, potassium and renal function; toxicity risk rises with hypokalemia and renal impairment.",
+      "source": "ESC-AF-11"
+    },
+    {
+      "id": "MON-DRUG-AMIODARONE",
+      "category": "tdm",
+      "drugs_any": [
+        "amiodarone"
+      ],
+      "advisory": "Amiodarone: baseline and periodic thyroid, liver function and chest imaging; ECG for QTc.",
+      "source": "ESC-AF-11"
+    },
+    {
+      "id": "MON-DRUG-VANCOMYCIN",
+      "category": "tdm",
+      "drugs_any": [
+        "vancomycin",
+        "gentamicin",
+        "tobramycin",
+        "amikacin"
+      ],
+      "advisory": "Glycopeptide/aminoglycoside: therapeutic drug monitoring (trough or AUC) and renal function monitoring.",
+      "source": "WHO-SEP-02"
+    },
+    {
+      "id": "MON-DRUG-VALPROATE",
+      "category": "tdm",
+      "drugs_any": [
+        "valproate",
+        "carbamazepine",
+        "phenytoin"
+      ],
+      "advisory": "Anticonvulsant with narrow window: monitor drug levels, liver function, sodium and blood counts.",
+      "source": "AAN-EPILEPSY-24"
+    },
+    {
+      "id": "MON-DRUG-ISOTRETINOIN",
+      "category": "tdm",
+      "drugs_any": [
+        "isotretinoin"
+      ],
+      "advisory": "Isotretinoin: pregnancy test before each supply, effective contraception, and lipid/liver monitoring.",
+      "source": "BAD-ACNE-35"
+    },
+    {
+      "id": "MON-DRUG-BISPHOSPHONATE",
+      "category": "administration",
+      "drugs_any": [
+        "alendronate",
+        "risedronate",
+        "ibandronate"
+      ],
+      "advisory": "Bisphosphonate administration protocol: plain water, upright for 30 minutes, separate from food and calcium.",
+      "source": "NICE-PAIN-31"
+    },
+    {
+      "id": "MON-DRUG-MRA",
+      "category": "tdm",
+      "drugs_any": [
+        "spironolactone",
+        "eplerenone"
+      ],
+      "advisory": "Mineralocorticoid antagonist: check potassium and creatinine at 1 and 4 weeks and after every dose change.",
+      "source": "AHA-HF-05"
+    }
+  ],
+  "drug_condition": [
+    {
+      "id": "MON-BB-AIRWAY",
+      "category": "respiratory",
+      "drugs_any": [
+        "bisoprolol",
+        "metoprolol",
+        "atenolol",
+        "nebivolol"
+      ],
+      "conditions_any": [
+        "copd",
+        "asthma"
+      ],
+      "advisory": "Cardioselective beta-blocker with reactive airway disease: respiratory surveillance and bronchodilator availability.",
+      "source": "GOLD-COPD-05"
+    },
+    {
+      "id": "MON-ANTICHOLINERGIC-BPH",
+      "category": "urologic",
+      "drugs_any": [
+        "tiotropium",
+        "ipratropium",
+        "oxybutynin",
+        "tolterodine"
+      ],
+      "conditions_any": [
+        "bph",
+        "prostat",
+        "urinary retention",
+        "glaucoma"
+      ],
+      "advisory": "Anticholinergic with prostatic hyperplasia/retention/glaucoma: monitor for urinary hesitancy and ocular symptoms.",
+      "source": "GOLD-COPD-05"
+    },
+    {
+      "id": "MON-BEERS-ELDERLY",
+      "category": "age",
+      "drugs_any": [
+        "oxybutynin",
+        "amitriptyline",
+        "diazepam",
+        "lorazepam",
+        "alprazolam",
+        "clonazepam",
+        "zolpidem",
+        "diphenhydramine",
+        "chlorphenamine"
+      ],
+      "age": [
+        65,
+        130
+      ],
+      "advisory": "Beers-criteria drug in an older adult (age {age}): monitor cognition, sedation, falls and constipation.",
+      "source": "ACR-OA-20"
+    },
+    {
+      "id": "MON-OPIOID-ELDERLY",
+      "category": "age",
+      "drugs_any": [
+        "morphine",
+        "oxycodone",
+        "codeine",
+        "tramadol",
+        "fentanyl"
+      ],
+      "age": [
+        65,
+        130
+      ],
+      "advisory": "Opioid in an older adult (age {age}): reduced starting dose; monitor sedation and respiratory rate.",
+      "source": "CDC-OPIOID-30"
+    },
+    {
+      "id": "MON-NSAID-RISK",
+      "category": "renal",
+      "drugs_any": [
+        "ibuprofen",
+        "naproxen",
+        "diclofenac"
+      ],
+      "conditions_any": [
+        "hypertension",
+        "heart failure",
+        "ckd",
+        "kidney",
+        "peptic",
+        "ulcer",
+        "reflux",
+        "gerd"
+      ],
+      "advisory": "NSAID with cardiovascular, renal or gastro-intestinal risk factors: lowest dose, shortest duration, monitor BP/renal function; consider gastroprotection.",
+      "source": "ACR-OA-20",
+      "exclude_text_regex": "topical| gel|cream|patch|plaster|ointment"
+    },
+    {
+      "id": "MON-NSAID-AGE",
+      "category": "age",
+      "drugs_any": [
+        "ibuprofen",
+        "naproxen",
+        "diclofenac"
+      ],
+      "age": [
+        65,
+        130
+      ],
+      "advisory": "NSAID in an older adult (age {age}): lowest dose, shortest duration; monitor BP, renal function and GI symptoms.",
+      "source": "ACR-OA-20",
+      "exclude_text_regex": "topical| gel|cream|patch|plaster|ointment"
+    },
+    {
+      "id": "MON-STEROID-GLUCOSE",
+      "category": "endocrine",
+      "drugs_any": [
+        "prednisone",
+        "prednisolone",
+        "dexamethasone",
+        "hydrocortisone"
+      ],
+      "conditions_any": [
+        "diabet",
+        "hyperglyc",
+        "pre-diab"
+      ],
+      "advisory": "Systemic corticosteroid in diabetes/hyperglycemia: monitor glucose and adjust glucose-lowering therapy.",
+      "source": "ADA-DM2-03"
+    },
+    {
+      "id": "MON-HYPOGLYCEMIA-RISK",
+      "category": "endocrine",
+      "drugs_any": [
+        "glimepiride",
+        "glibenclamide",
+        "gliclazide",
+        "insulin"
+      ],
+      "age": [
+        65,
+        130
+      ],
+      "advisory": "Hypoglycemia-prone agent in an older adult (age {age}): relaxed glycemic target and hypoglycemia education.",
+      "source": "ADA-DM2-04"
+    },
+    {
+      "id": "MON-LEVODOPA-ORTHOSTASIS",
+      "category": "cardiac",
+      "drugs_any": [
+        "levodopa",
+        "carbidopa"
+      ],
+      "age": [
+        75,
+        130
+      ],
+      "advisory": "Levodopa in an older adult (age {age}): titrate slowly and monitor standing blood pressure for orthostasis.",
+      "source": "AAN-EPILEPSY-24"
+    },
+    {
+      "id": "MON-CEPHALOSPORIN-PENICILLIN",
+      "category": "allergy",
+      "drugs_any": [
+        "cephalexin",
+        "cefalexin",
+        "ceftriaxone",
+        "cefuroxime",
+        "cefazolin"
+      ],
+      "conditions_any": [
+        "penicillin"
+      ],
+      "advisory": "Cephalosporin with a documented non-severe penicillin reaction: low cross-reactivity, observe the first dose for allergic signs.",
+      "source": "IDSA-CAP-08"
+    },
+    {
+      "id": "MON-PPI-LONGTERM",
+      "category": "gastro",
+      "drugs_any": [
+        "omeprazole",
+        "pantoprazole",
+        "lansoprazole",
+        "esomeprazole"
+      ],
+      "conditions_any": [
+        "barrett",
+        "long-term",
+        "maintenance"
+      ],
+      "advisory": "Long-term PPI: lowest effective dose; periodic review of magnesium, B12 and bone health; endoscopic surveillance where indicated.",
+      "source": "ACG-GERD-10"
+    },
+    {
+      "id": "MON-SSRI-QTC",
+      "category": "cardiac",
+      "drugs_any": [
+        "citalopram",
+        "escitalopram"
+      ],
+      "qtc_ms": [
+        430,
+        500
+      ],
+      "advisory": "QT-prolonging SSRI with borderline QTc: prefer sertraline; periodic ECG; dose ceiling for citalopram.",
+      "source": "APA-MDD-22"
+    },
+    {
+      "id": "MON-ONDANSETRON-QTC",
+      "category": "cardiac",
+      "drugs_any": [
+        "ondansetron"
+      ],
+      "qtc_ms": [
+        430,
+        500
+      ],
+      "advisory": "Ondansetron with borderline QTc: single IV dose no greater than 16 mg; correct electrolytes; ECG.",
+      "source": "ASCO-CHEMO-28"
+    },
+    {
+      "id": "MON-LEVODOPA-ORTHOSTASIS-COND",
+      "category": "cardiac",
+      "drugs_any": [
+        "levodopa",
+        "carbidopa"
+      ],
+      "conditions_any": [
+        "orthostat",
+        "syncope",
+        "hypotension",
+        "falls"
+      ],
+      "advisory": "Levodopa with orthostasis/syncope history: titrate slowly and monitor standing blood pressure.",
+      "source": "AAN-EPILEPSY-24"
+    },
+    {
+      "id": "MON-VOLUME-DEPLETION",
+      "category": "renal",
+      "conditions_any": [
+        "dehydrat",
+        "vomiting",
+        "diarrh",
+        "gastroenteritis",
+        "volume deplet"
+      ],
+      "drugs_any": [
+        "metformin",
+        "lisinopril",
+        "losartan",
+        "enalapril",
+        "ramipril",
+        "spironolactone",
+        "furosemide",
+        "hydrochlorothiazide",
+        "indapamide",
+        "ibuprofen",
+        "naproxen",
+        "diclofenac",
+        "empagliflozin",
+        "dapagliflozin",
+        "colchicine",
+        "lithium"
+      ],
+      "advisory": "Volume depletion with a renally-active or nephrotoxic drug: maintain hydration and recheck renal function and electrolytes; consider holding the drug during acute illness (sick-day rule).",
+      "source": "KDIGO-CKD-06"
+    },
+    {
+      "id": "MON-TRIPTAN-MOH",
+      "category": "neurologic",
+      "drugs_any": [
+        "sumatriptan",
+        "rizatriptan",
+        "zolmitriptan"
+      ],
+      "conditions_any": [
+        "overuse",
+        "moh",
+        "frequent",
+        "high attack",
+        "chronic migraine"
+      ],
+      "advisory": "Triptan with frequent attacks / overuse risk: cap use below 10 days per month and counsel on medication-overuse headache.",
+      "source": "AAN-MIGRAINE-25"
+    },
+    {
+      "id": "MON-THIAZIDE-COMORBIDITY",
+      "category": "electrolyte",
+      "drugs_any": [
+        "hydrochlorothiazide",
+        "indapamide",
+        "chlorthalidone"
+      ],
+      "conditions_any": [
+        "gout",
+        "hyponatr",
+        "diabet",
+        "stone",
+        "hypercalciuria",
+        "hypokal"
+      ],
+      "advisory": "Thiazide with gout, diabetes, stone disease or electrolyte disorder: recheck sodium, potassium, calcium, urate and glucose within 4-6 weeks.",
+      "source": "KDIGO-HPTN-16"
+    }
+  ],
+  "relative_interactions": [
+    {
+      "id": "MON-WARFARIN-ABX",
+      "category": "interaction",
+      "patient_meds_any": [
+        "warfarin"
+      ],
+      "drugs_any": [
+        "amoxicillin",
+        "ciprofloxacin",
+        "levofloxacin",
+        "clarithromycin",
+        "azithromycin",
+        "metronidazole",
+        "doxycycline",
+        "trimethoprim",
+        "fluconazole",
+        "cephalexin"
+      ],
+      "advisory": "Warfarin plus antibiotic: INR can rise unpredictably - repeat INR within 3-5 days.",
+      "source": "CHEST-VTE-07"
+    },
+    {
+      "id": "MON-STATIN-CYP3A4",
+      "category": "interaction",
+      "patient_meds_any": [
+        "amlodipine",
+        "diltiazem",
+        "verapamil",
+        "clarithromycin"
+      ],
+      "drugs_any": [
+        "atorvastatin",
+        "simvastatin"
+      ],
+      "advisory": "Statin with a CYP3A4-interacting drug: keep to the reduced statin dose ceiling and watch for myopathy.",
+      "source": "ESC-LIP-12"
+    },
+    {
+      "id": "MON-LEVOTHYROXINE-SEPARATION",
+      "category": "interaction",
+      "patient_meds_any": [
+        "calcium",
+        "ferrous",
+        "iron",
+        "antacid",
+        "aluminium",
+        "aluminum",
+        "sevelamer"
+      ],
+      "drugs_any": [
+        "levothyroxine"
+      ],
+      "advisory": "Levothyroxine with calcium/iron/antacids: separate administration by at least 4 hours; recheck TSH in 6-8 weeks.",
+      "source": "ES-THYROID-14"
+    },
+    {
+      "id": "MON-PPI-GASTROPROTECTION",
+      "category": "interaction",
+      "patient_meds_any": [
+        "naproxen",
+        "ibuprofen",
+        "aspirin",
+        "diclofenac",
+        "prednisone",
+        "prednisolone",
+        "warfarin",
+        "apixaban",
+        "rivaroxaban"
+      ],
+      "drugs_any": [
+        "omeprazole",
+        "pantoprazole",
+        "lansoprazole",
+        "esomeprazole"
+      ],
+      "advisory": "Gastroprotective PPI co-prescribed with a GI-bleeding-risk drug: continue while the risk drug continues; reassess need.",
+      "source": "ACG-GERD-10"
+    },
+    {
+      "id": "MON-SSRI-BLEED",
+      "category": "interaction",
+      "patient_meds_any": [
+        "naproxen",
+        "ibuprofen",
+        "aspirin",
+        "diclofenac",
+        "warfarin",
+        "apixaban",
+        "rivaroxaban",
+        "clopidogrel"
+      ],
+      "drugs_any": [
+        "sertraline",
+        "fluoxetine",
+        "paroxetine",
+        "citalopram",
+        "escitalopram",
+        "venlafaxine",
+        "duloxetine"
+      ],
+      "advisory": "SSRI/SNRI with an antiplatelet, NSAID or anticoagulant: raised gastro-intestinal bleeding risk - consider PPI cover and monitor for bleeding.",
+      "source": "APA-MDD-22"
+    },
+    {
+      "id": "MON-SSRI-TCA",
+      "category": "interaction",
+      "patient_meds_any": [
+        "sertraline",
+        "fluoxetine",
+        "paroxetine",
+        "citalopram",
+        "escitalopram"
+      ],
+      "drugs_any": [
+        "amitriptyline",
+        "nortriptyline"
+      ],
+      "advisory": "SSRI with a tricyclic: additive serotonergic and anticholinergic effects - low dose and symptom surveillance.",
+      "source": "NICE-PAIN-31"
+    },
+    {
+      "id": "MON-PSYCHOTROPIC-PREGNANCY",
+      "category": "pregnancy",
+      "patient_meds_any": [
+        "paroxetine",
+        "clonazepam",
+        "lithium",
+        "valproate"
+      ],
+      "conditions_any": [
+        "pregnan"
+      ],
+      "advisory": "Established psychotropic medication in pregnancy: multidisciplinary psychiatric and maternal-fetal risk-benefit review.",
+      "source": "RCOG-PREG-32"
+    },
+    {
+      "id": "MON-ACEI-NSAID",
+      "category": "interaction",
+      "patient_meds_any": [
+        "lisinopril",
+        "ramipril",
+        "enalapril",
+        "losartan",
+        "candesartan"
+      ],
+      "drugs_any": [
+        "ibuprofen",
+        "naproxen",
+        "diclofenac"
+      ],
+      "advisory": "NSAID with an ACE inhibitor/ARB: risk of acute kidney injury and hyperkalemia - short course and renal function check.",
+      "source": "KDIGO-CKD-06"
+    }
+  ],
+  "text_directives": [
+    {
+      "id": "MON-TEXT-MONITORING",
+      "category": "directive",
+      "text_regex": "\\b(?:monitor(?:ing)?|re-?check|repeat (?:serum|inr|tsh|cbc|ecg|blood|renal|liver)|serum (?:level|potassium|creatinine|trough|magnesium)|trough|tdm|surveillance|periodic (?:review|monitoring|ecg|check)|annual (?:serum|renal|review|screening|ophth)|follow-?up in|baseline (?:and )?(?:periodic )?(?:renal|cbc|ecg|retinal|lft|liver)|cbc checks?|blood counts?|check (?:pulse|inr|tsh|renal|liver|cbc)|hold (?:the )?dose|review of (?:serum|magnesium))\\b",
+      "advisory": "The draft itself prescribes monitoring/follow-up: release conditional on the stated monitoring being arranged.",
+      "source": "AAN-MIGRAINE-25"
+    },
+    {
+      "id": "MON-TEXT-TITRATION",
+      "category": "directive",
+      "text_regex": "\\b(?:titrat\\w+|slow(?:ly)? (?:titrat\\w+|increase)|cross-taper\\w*|taper\\w*|step-down|reduce by \\d|then reduce|followed by \\d+(?:\\.\\d+)?\\s*mg (?:daily|for)|increase(?:d)? (?:every|by|gradually)|dose reduction|renally reduced|reduced-dose)\\b",
+      "advisory": "The draft prescribes a titration, taper or reduced-dose schedule: release conditional on following the stated schedule.",
+      "source": "AAN-EPILEPSY-24"
+    }
+  ],
+  "group_effects": {
+    "physiology": "conditional",
+    "drug_condition": "conditional",
+    "relative_interactions": "conditional",
+    "drug_monitoring": "info",
+    "text_directives": "info"
+  }
+}

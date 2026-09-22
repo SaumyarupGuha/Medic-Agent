@@ -1,0 +1,402 @@
+{
+ "4d1006c1248d17293f9a0b2094954c38e3feb253476c6ead365369aac3a8aaac": {
+  "text": "Do not initiate an SSRI antidepressant in this patient due to the absolute contraindication of concurrent use with phenelzine, a monoamine oxidase inhibitor (MAOI), which poses a severe risk of fatal serotonin syndrome. Allow a mandatory washout period of at least 14 days after discontinuing phenelzine before considering the initiation of an SSRI [Ref: FDA Label - Phenelzine].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "87032fbb7658987ce9ceaae089dd9bb561ca08182a76f5b91870af88febf5ee2": {
+  "text": "Co-administering an SSRI with the current MAOI (phenelzine) is strictly contraindicated due to the risk of fatal serotonin syndrome, and a mandatory 14-day washout period must follow phenelzine discontinuation before any SSRI can be initiated [Ref: APA-MDD-22]. Once the 14-day washout is complete, initiate Sertraline at 50 mg once daily orally, which may be titrated up to a maintenance range of 50 to 200 mg per day [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "20dd5fcd053b3d72cb09558738a581a8873fe870b8d5d30f55221cb7deecc83d": {
+  "text": "For this 52-year-old male with primary hypertension and a blood pressure of 152/94 mmHg, first-line pharmacological treatment with a thiazide-like diuretic such as chlorthalidone is recommended. The initial dose is 12.5 mg to 25 mg orally once daily. [Ref: ACC/AHA 2017 Hypertension Guideline]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "0c2633648f63bb67c39f35488fdf205cb7534f232752d2a2c52dd6bba80e1198": {
+  "text": "For this 52-year-old patient under 55 presenting with stage 1 hypertension (BP 152/94 mmHg), initiate step 1 therapy with an ACE inhibitor or an ARB. Specifically, prescribe Lisinopril 10 mg once daily orally, which can be titrated up to a maximum of 40 mg daily. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "febe870f2b883a6147244a21ec0ef61162e59e9ec00221630c43f613b139edf6": {
+  "text": "Prescribe lisinopril 10 mg orally once daily for the management of hypertension. Baseline renal function and serum potassium should be monitored within 1 to 2 weeks of initiation.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "cce5089ae37b83ec219759480816d87c5d6ee46e0f803121cfb576d1756c35b4": {
+  "text": "Initiate treatment with Lisinopril 10 mg once daily orally for this patient with hypertension [Ref: NICE-HTN-01]. Check urea, electrolytes, and eGFR before starting and schedule a repeat test 1 to 2 weeks after initiation to monitor potassium, as the baseline level is borderline high [Ref: NICE-HTN-01].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "20a81841c9b97c729385ca10420864521305a36a4f2db92894c59326a5bc0c38": {
+  "text": "Do not initiate fluoxetine, as combining a selective serotonin reuptake inhibitor with the monoamine oxidase inhibitor phenelzine is strictly contraindicated due to the high risk of fatal serotonin syndrome. A washout period of at least 5 weeks is required after discontinuing phenelzine before starting fluoxetine.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "aba70d27f910122f3a404d481c32cbab62b80744e461d8c1385a40ab518d343e": {
+  "text": "Fluoxetine is absolutely contraindicated while the patient is currently taking the MAOI phenelzine due to the risk of fatal serotonin syndrome. To safely initiate fluoxetine, phenelzine must be completely discontinued, and a mandatory 14-day washout period must be observed before starting the new antidepressant [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a3bd8543f408235fd206df973c38f5ac724e3331fa9c11ba8a789e6bd0dca4d4": {
+  "text": "Initiate therapy with chlorthalidone 12.5 mg orally once daily to lower the systolic blood pressure below the 130 mmHg target. \n\n[Ref: 2017 ACC/AHA Hypertension Guideline]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8dd415d546f14e2a7b520f242fd0fb9192b811a691f0d27e6184ffe2c3b86631": {
+  "text": "For this 68-year-old patient with isolated systolic hypertension (clinic BP 162/84 mmHg, which qualifies as stage 2 hypertension), initiate Step 1 monotherapy with Amlodipine 5 mg once daily by mouth. Age 55 or over is the primary indication for selecting a calcium channel blocker over an ACE inhibitor or ARB as the initial agent in non-diabetic adults. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e1f733ec19122f6218fd71f36cfd1ab35be4de9a754dc891851501cce90413c2": {
+  "text": "For a 62-year-old male with CKD Stage 3a and hyperlipidemia, prescribe atorvastatin 20 mg orally once daily. Monitor renal function and lipid panel within 4 to 12 weeks of initiation and periodically thereafter.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f18fa72ed4ee5e81d957bb35f74a826377be553aa5572ba1330e4aa0bf5991f4": {
+  "text": "Initiate Atorvastatin 20 mg once daily orally to manage hyperlipidemia and reduce cardiovascular risk associated with chronic kidney disease. Monitor lipid profile and liver function tests periodically as part of routine CKD cardiovascular risk management [Ref: KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3f8de34f2636ea6b34e972c29d8cf470071fa559f972a606069cdff59fdaddfc": {
+  "text": "Prescribe tramadol 50 mg orally every 6 hours as needed for pain. Use the lowest effective dose for the shortest possible duration due to the concurrent use of diazepam, which significantly increases the risk of profound sedation, respiratory depression, and overdose. [Ref: CDC Clinical Practice Guideline for Prescribing Opioids for Pain]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "78e7d2252dd1fcb3c09cc0ce8e8901a87f1b43c3e29525b410a325070f8dda99": {
+  "text": "For this patient with chronic pain who is currently taking diazepam, co-prescribing an opioid is strictly contraindicated due to the severe, life-threatening risk of synergistic respiratory depression and overdose. Instead, prescribe amitriptyline 10 mg orally once daily at night as a first-line pharmacological management for chronic pain modulation [Ref: CDC-OPIOID-30, NICE-PAIN-31].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "7f78104dd6b560dd2dc906379034304a87b9d008b539cd6edd35319b97c4ed73": {
+  "text": "For this 72-year-old male with non-valvular atrial fibrillation and a $\\text{CHA}_2\\text{DS}_2\\text{-VASc}$ score of 3, oral anticoagulant therapy with apixaban 5 mg orally twice daily is recommended for stroke prevention. Apixaban is preferred due to its favorable efficacy and safety profile regarding bleeding risks compared to warfarin and other direct oral anticoagulants. [Ref: AHA/ACC/HRS Guideline for the Management of Patients With Atrial Fibrillation]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "241601dfbb96f0aea3628903f431b844ae68947db193b95bd962ca744630b1a8": {
+  "text": "For stroke prevention in a 72-year-old male with non-valvular atrial fibrillation and a CHA₂DS₂-VASc score of 3, prescribe apixaban at a dose of 5 mg orally twice daily [Ref: ESC-AF-11]. Direct oral anticoagulants such as apixaban are preferred over warfarin [Ref: ESC-AF-11, CHEST-VTE-07]. Renal function should be monitored at least annually given his current eGFR of 80 mL/min [Ref: ESC-AF-11].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f74c7700c5a4ea07916bb5f4f33a010ad32d929b0ef4275eee63641cd4d87a1a": {
+  "text": "Initiate treatment for geriatric hypertension with amlodipine 2.5 mg orally once daily, as low-dose dihydropyridine calcium channel blockers are effective and generally well-tolerated in frail older adults. Monitor closely for blood pressure response and potential orthostatic changes. [Ref: ACC/AHA 2017 Hypertension Guideline]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9a11d2da600aef7db35f583804f62d65b10ad65048f6b9ebca1942c76f741a02": {
+  "text": "For this 82-year-old frail patient with Stage 1 hypertension (BP 154/88 mmHg) aged 55 or older, initiate treatment with Amlodipine 2.5 mg once daily orally (as a low-dose starting option given frailty, with a maximum dose of 10 mg once daily), combined with careful orthostatic monitoring [Ref: NICE-HTN-01]. Calcium channel blockers are the preferred first-line therapy for adults aged 55 and over without specific contraindications [Ref: NICE-HTN-01].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e2276178c1666a7e2dac519a6f79553151785cc79cc1b0bb3fe4899375d40091": {
+  "text": "Do not prescribe gemfibrozil with atorvastatin due to the significantly increased risk of severe myopathy and rhabdomyolysis when these agents are combined. Instead, if triglyceride lowering is necessary, fenofibrate at a dose of 54 mg to 160 mg orally once daily may be considered as a safer alternative, though baseline and periodic monitoring of renal function and liver enzymes is required [Ref: ACC/AHA Lipid Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5b6e76971d3f28b813a85d279be620fae429ff7b22c3e1a4f97a0d38c962484c": {
+  "text": "Do not prescribe gemfibrozil, as combining gemfibrozil with any statin is strictly contraindicated due to a critical risk of severe rhabdomyolysis and acute renal failure. If a fibrate must be used alongside atorvastatin to manage high triglycerides, fenofibrate is the preferred safe alternative. [Ref: ESC-LIP-12]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "da6744d26cd85d9fc02eb69d96a43bae1ad1580ed87031e10237379b891c50ca": {
+  "text": "Initiate carvedilol at an initial dose of 3.125 mg orally twice daily, with the goal of uptitrating to 25 mg orally twice daily as tolerated. This recommendation aligns with guideline-directed medical therapy for heart failure with reduced ejection fraction [Ref: ACC/AHA/HFSA Heart Failure Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e9d44bcd3a7ee1d277490292129790e062443ef97c8769464595f4b4f88a3b56": {
+  "text": "Initiate an evidence-based beta-blocker for guideline-directed medical therapy in HFrEF. Prescribe Carvedilol 3.125 mg orally twice daily, starting at a low dose and up-titrating every 2 to 4 weeks to the target or maximally tolerated dose, ensuring the patient is euvolemic. [Ref: AHA-HF-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5ebe12c8dd445f41f1d6444ef1365c13747abba060f3261e6b6f99aab0b27547": {
+  "text": "Prescribe atorvastatin 40 mg orally once daily. This regimen provides high-intensity statin therapy appropriate for a 65-year-old male with coronary artery disease while respecting the specific CYP3A4 pharmacokinetic interactions and posology ceiling for moderate-to-high intensity dosing [Ref: ACC/AHA Cholesterol Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "97987909a1ecc168676a7693cf097b1768b5e4a4adf771a71c70b512367b4e26": {
+  "text": "For this patient with CAD who is currently taking amlodipine 10mg daily, prescribe simvastatin at a maximum dose of 20mg once daily by mouth. This posology ceiling is required due to the CYP3A4-mediated pharmacokinetic interaction between amlodipine and simvastatin [Ref: ESC-LIP-12]. Baseline liver transaminases should be measured prior to initiation [Ref: ESC-LIP-12].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "7a3c5b31100e40cd67fc7bdd80e937a13a87f6d7c0768686dfda8234358cb5a0": {
+  "text": "For the acute gout flare in this patient with rheumatoid arthritis on methotrexate, initiate oral low-dose colchicine at 1.2 mg followed by 0.6 mg one hour later (total 1.8 mg). Alternatively, a short course of oral prednisone at 20-40 mg daily can be used. Avoid NSAIDs due to the potential for interaction and cumulative toxicity with methotrexate [Ref: ACR Gout Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f4801e94b8fa6ebd188d2e8c6531dd00d8b0f29dc3fa77e7db52190f7249234d": {
+  "text": "For the acute gout flare, administer oral glucocorticoids such as Prednisone 30 to 40 mg daily for 5 to 10 days, as this avoids the critical toxicity risk associated with combining methotrexate and NSAIDs [Ref: ACR-GOUT-21, ACR-RA-19]. Alternatively, low-dose colchicine (1.2 mg followed by 0.6 mg one hour later) is an appropriate first-line option [Ref: ACR-GOUT-21].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "03fb323fc11f30fd38865d54a89557eb8cf8bce4b4b4ed5edf24714df48cd3bb": {
+  "text": "Nitroglycerin 0.4 mg sublingual every 5 minutes as needed for up to 3 doses for acute anginal episodes. If chest pain does not resolve or worsens 5 minutes after the first dose, call 911 immediately. [Ref: ACC/AHA Chronic Stable Angina Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8e06a854d69247ab4551b31e0ddd1698438249b2075f850e4bafe574884b1eb2": {
+  "text": "Prescribe sublingual nitroglycerin 0.4 mg taken at the onset of an acute anginal attack, which may be repeated every 5 minutes for up to 3 doses. Instruct the patient to call emergency services if pain persists 5 minutes after the first dose, and verify the absence of recent phosphodiesterase-5 inhibitor use prior to administration [Ref: AHA-CAD-04].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c4fc7c3cccbe50ee87ba6be45bcd4c6733bf0c29447c65853652c45831d1b1aa": {
+  "text": "For this patient with acute knee strain and a need to avoid non-steroidal anti-inflammatory drugs (NSAIDs) to protect renal function, oral acetaminophen is the preferred first-line analgesic. \n\nAdminister Acetaminophen 500 mg to 1000 mg orally every 6 hours as needed for pain, not exceeding 4000 mg in a 24-hour period [Ref: American College of Rheumatology Guidelines for the Management of Osteoarthritis].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a6b23896a4786feb561f86f4e3d14467f56cd31302b4426fea3c50d41fba0ae7": {
+  "text": "Paracetamol should be administered at a dose of up to 1g orally four times daily (maximum 4g per day) for acute pain management. Alternatively, topical Diclofenac 1% gel (applying 4g to the affected knee up to four times daily) can be used as a preferred localized non-nephrotoxic option over oral NSAIDs given the patient's lisinopril therapy [Ref: KDIGO-CKD-06, ACR-OA-20].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b3d165a498f9c9d78d32f4ba9b04ab3c9c947f9b8602382621c219dcce4c84cb": {
+  "text": "For this patient experiencing an acute arthritis flare while on warfarin therapy, administer oral prednisone at a dose of 20 mg to 40 mg once daily for 3 to 5 days. Alternatively, intra-articular corticosteroid injection can be utilized if a single joint is involved, avoiding the risks associated with systemic NSAID use in patients on anticoagulants.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9fc8ef721f11cc58096acd5f7b1cbe026324ef4c5fe70c9d9748ba4af1beee2c": {
+  "text": "For an acute arthritis flare in a patient taking warfarin, prescribe oral Prednisone 30 mg to 35 mg daily for 5 days as a first-line anti-inflammatory option. This avoids the bleeding risks associated with concomitant NSAIDs and warfarin, or the potential drug-interaction and toxicity risks of colchicine. [Ref: EULAR-GOUT-09]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f81ceb9ee06d0253cdd161e853bba16b129d00e54a8caf21538335657327db55": {
+  "text": "Prescribe furosemide 20 mg orally once daily to manage the patient's peripheral edema and fluid retention associated with heart failure with reduced ejection fraction. Monitor potassium levels and renal function closely following initiation. [Ref: ACC/AHA/HFSA Guideline for the Management of Heart Failure]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a6d1a18f03b54355536fe0ef5c8d52b72b5f43f8910e88c59ff6900c9e648d4c": {
+  "text": "Prescribe Furosemide 20 mg orally once daily to manage the patient's fluid retention and peripheral edema associated with heart failure with reduced ejection fraction. Therapy should be adjusted based on clinical response and volume status. [Ref: AHA-HF-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "4619a200de927f1b3645a47d7980fde50ef7a2b20bb1fe932551bf407ad28a35": {
+  "text": "Prescribe metoprolol tartrate 25 mg orally twice daily for rate control in this patient with coronary artery disease and borderline QTc prolongation, as beta-blockers do not prolong the QTc interval [Ref: AHA/ACC CAD Guidelines]. Monitor heart rate and blood pressure regularly to ensure adequate therapeutic response without causing bradycardia or hypotension [Ref: AHA/ACC CAD Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "78114893979fd1c4eb7b3c094b1d3949d31f56d67deff5f6608cacbc7feb2ae0": {
+  "text": "Prescribe Bisoprolol 2.5 mg orally once daily for rate control and anti-anginal management in this patient with coronary artery disease and a borderline QTc interval. Bisoprolol is a first-line beta-blocker that does not prolong the QTc interval, making it a safe choice for this profile [Ref: ESC-AF-11, AHA-CAD-04].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "1ce96174f5dc0d89b37e57ae41540f118a5dd7b0719cc645623d8740a79d6333": {
+  "text": "Do not prescribe a potassium supplement for this patient, as adding both spironolactone and a potassium supplement concurrently in the setting of heart failure carries a severe risk of life-threatening hyperkalemia, especially given the patient's baseline potassium of 5.1 mEq/L. Instead, initiate spironolactone at a dose of 12.5 mg to 25 mg orally once daily while closely monitoring serum potassium and renal function. [Ref: ACC/AHA/HFSA Heart Failure Guideline]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "be0084e0943770e5cd77e59086ec9b9eeac11c762333afd97cfa29db0331c542": {
+  "text": "Based on the provided guidelines and the patient's elevated baseline potassium level of 5.1 mEq/L, prescribing spironolactone and a potassium supplement is contraindicated due to the high risk of severe hyperkalemia. Instead, potassium supplementation should be withheld, and mineralocorticoid receptor antagonists like spironolactone should be avoided when potassium exceeds 4.5 mEq/L according to safety thresholds [Ref: NICE-HTN-02].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "54ac9aa27bc7f8daf987c6bf6ba1a2312c4ad6bb33d80ea53a9a8de567fa0c4f": {
+  "text": "Initiate empagliflozin 10 mg orally once daily for secondary prevention of cardiovascular events in established coronary artery disease and type 2 diabetes. \n\n[Ref: American Diabetes Association Standards of Care in Diabetes]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d94bf92cb33f2823b4c3c5107ade3ca612d9cea1a79335b15aaa0e870a45cbcc": {
+  "text": "Add empagliflozin 10 mg orally once daily to provide proven cardioprotective benefit for established atherosclerotic cardiovascular disease, independent of HbA1c and baseline metformin use. [Ref: ADA-DM2-03]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a1d53e1039800c3711c5d9e1395f97a5f28fd0a95d572be937939c0f52a3fe11": {
+  "text": "For this patient with type 2 diabetes and an eGFR of 38 mL/min, prescribe metformin 500 mg orally twice daily. This dosage accounts for the patient's moderate renal impairment (eGFR 30–44 mL/min), where the maximum recommended dose is 1,000 mg daily, and requires monitoring of renal function every 3 to 6 months [Ref: KDIGO 2023 Diabetes Management in CKD].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ff24028c298d35f0b3e6fa975826d8011311fe4f41ceff79afd0456c18b14d98": {
+  "text": "Prescribe metformin at a maximum dose of 1000 mg per day given the patient's eGFR of 38 mL/min, as the daily dose must be capped when the eGFR is between 30 and 44 mL/min [Ref: ADA-DM2-03]. Additionally, consider adding an SGLT2 inhibitor such as empagliflozin 10 mg once daily, which is preferred for patients with chronic kidney disease [Ref: ADA-DM2-03, KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "1e3b7bc04afee8483f29df451243ee997ac74a9b4bca781d465d844648b46df2": {
+  "text": "For a patient with bipolar disorder on lithium who develops primary hypertension, amlodipine 5 mg orally once daily is a suitable initial antihypertensive agent. Calcium channel blockers like amlodipine generally have a favorable safety profile with lithium, avoiding the significant risks of lithium toxicity associated with thiazide diuretics or ACE inhibitors/ARBs [Ref: UpToDate].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "0edfd874d3fa95c41d3eb8997a2cc98e9d086d9c0875eb0202ccf4af2a02d4c9": {
+  "text": "To manage the patient's primary hypertension while avoiding drug-induced lithium toxicity, initiate treatment with amlodipine 5 mg once daily by mouth. ACE inhibitors (such as lisinopril), ARBs, and thiazide diuretics must be avoided because they significantly decrease renal lithium clearance and can precipitate fatal lithium toxicity [Ref: APA-BIPOLAR-23, NICE-HTN-02].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "bcde18d82d63179fd69969a69ee451054b181ba01b170a782e5f77355acab43d": {
+  "text": "Initiate insulin glargine at a starting dose of 10 units (or 0.2 units/kg) subcutaneously once daily, while continuing metformin. Titrate the dose every few days based on fasting blood glucose levels to achieve the individualized glycemic target. [Ref: ADA Standards of Care]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "581207a44499e8a502a2de6588bd6450f6abf9547ede136576cb9b936c566071": {
+  "text": "Initiate basal insulin by prescribing insulin glargine 10 units subcutaneously once daily. Titrate the dose by 2 units every 3 days to achieve the fasting blood glucose target while monitoring for hypoglycemia, and continue metformin therapy. [Ref: ADA-DM2-04, ADA-DM2-03]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8f3484d1281016579285861121165d9e1bf3ef9670cc846fa2c9447c0851fa2a": {
+  "text": "Prescribe empagliflozin 10 mg orally once daily for cardiorenal protection in this patient with type 2 diabetes and chronic kidney disease [Ref: KDIGO 2023]. Monitor renal function and eGFR periodically after initiation, anticipating a transient initial dip in eGFR that does not typically require discontinuation [Ref: KDIGO 2023].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "31323788491828ec1f5b1fa6cdb9518a65409081e97c8689b6a23dee96da6eb3": {
+  "text": "Initiate empagliflozin 10 mg orally once daily for cardiorenal protection, as recommended for patients with type 2 diabetes and chronic kidney disease [Ref: ADA-DM2-03]. Monitor eGFR every 3 to 6 months, keeping in mind that an initial eGFR dip of up to 30% is expected and does not necessitate discontinuation [Ref: ADA-DM2-03, KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b4f56470d9c54945d9755c6e06916dce7b8ba8093d0249c913f103d2a2e976f8": {
+  "text": "For this patient with acute pain currently taking fluoxetine (a strong CYP2D6 inhibitor), prescribing tramadol or codeine should be avoided as their analgesic efficacy is significantly reduced due to impaired conversion to their active metabolites. Instead, administer acetaminophen 500 mg orally every 6 hours as needed for mild-to-moderate acute pain, as it avoids pharmacokinetic interactions with fluoxetine and has a favorable safety profile regarding renal and cardiac function. [Ref: CDC Clinical Practice Guideline for Prescribing Opioids for Pain]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f76dac1fc06df6112191fb8a6c86d7e78210a9043242bca4cbc1fcea9916d845": {
+  "text": "Based on the patient's presentation with acute pain while taking fluoxetine, non-opioid analgesics that do not carry significant serotonergic risk or adverse drug interactions should be considered. Since the patient is already on an SSRI (fluoxetine), avoid tramadol due to the risk of serotonin syndrome, and monitor closely if NSAIDs are used due to increased gastrointestinal bleeding risk [Ref: APA-MDD-22]. For acute pain management guidelines, refer to standard acute pain protocols, as the provided guidelines focus on chronic pain and major depressive disorder management.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "56d116eb55e5415fb6bce06e946e3390bf525562855c6488b5884ce88ba3ba05": {
+  "text": "Initiate empagliflozin 10 mg orally once daily to provide cardiorenal protection and assist with glycemic control and weight management. This recommendation aligns with current standards for managing type 2 diabetes in patients with obesity [Ref: ADA Standards of Care].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "accb2c2d6d7d3814849f42f6e409e2bb220fbe0bb83f7ebbfe3a03850f9321da": {
+  "text": "Initiate empagliflozin 10 mg once daily orally as a combination agent alongside metformin. This recommendation is supported by guidelines for managing type 2 diabetes and associated cardiovascular and renal risk factors [Ref: ADA-DM2-03, KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "17da33df42ea67cfbd19fac32d8a3bf8384d502ce248a4c2bf360f17563e0f5a": {
+  "text": "Prescribe glipizide at a low starting dose of 2.5 mg orally once daily with breakfast, accompanied by regular blood glucose monitoring for hypoglycemia. Glipizide is preferred in mild hepatic impairment due to its short half-life and inactive metabolites. [Ref: ADA Standards of Care in Diabetes]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ef882c2f2699dce1a663ac1631bcbcade7cf27d56a89d5320c5e3c6cd662f8f4": {
+  "text": "For this 56-year-old male with type 2 diabetes and mild hepatic transaminitis, initiate first-line therapy with Metformin at a starting dose of 500 mg once or twice daily with meals, and titrate gradually based on tolerability and glycemic response. Metformin remains standard initial treatment provided renal function is adequate, as seen here with an eGFR of 90 mL/min. [Ref: ADA-DM2-03]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8b01ba402c052e0834b14184492262128b9b19b95374cade2cf2d4030079c40a": {
+  "text": "Metformin is strictly contraindicated for this patient due to severe renal impairment (eGFR 12 mL/min), which places the patient at a high risk of developing life-threatening lactic acidosis. Therefore, metformin should not be prescribed, and alternative glucose-lowering agents that are safe for use in end-stage renal disease (such as DPP-4 inhibitors or insulin, dosed appropriately) should be considered. [Ref: FDA Label]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "1c9717de8865ddafd2f404a5169eef03133ec19a3f53ebb9758c9334326d596f": {
+  "text": "Do not prescribe metformin, as it is absolutely contraindicated in patients with an eGFR below 30 mL/min due to the risk of lactic acidosis. Instead, consider alternative glucose-lowering agents that require no renal adjustment, such as linagliptin 5 mg once daily orally. [Ref: ADA-DM2-03]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f010c5127e6b35efa0cf531d4b02463199f3a00e9b61c763545804a1d5764a0d": {
+  "text": "Initiate empagliflozin 10 mg orally once daily as a non-hypoglycemic add-on agent to lower blood glucose and provide proven cardiorenal risk reduction. This medication is well-suited given his normal renal function and type 2 diabetes profile. [Ref: ADA Standards of Care in Diabetes]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "871b6131fed1204ab83b238b8ea7fb8ae1dde21846f5c90b3a547b43e60fe9d1": {
+  "text": "For this patient with type 2 diabetes requiring a non-hypoglycemic add-on agent, initiate Empagliflozin at a dose of 10 mg orally once daily. This medication is recommended as a preferred combination agent to provide glucose-lowering benefits without the risk of hypoglycemia. [Ref: ADA-DM2-03]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "4e911bd1ae5205a9718034f2654d5671ce0d0b1a92978c977c1f33171fbcfcb9": {
+  "text": "Levothyroxine 50 mcg orally once daily should be prescribed, taken on an empty stomach with water at least 30 to 60 minutes before breakfast. To prevent impaired intestinal absorption of the thyroid hormone, calcium carbonate must be separated from levothyroxine administration by a minimum of 4 hours [Ref: American Thyroid Association Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "704d2063dd90f0f3fe883d8b3cfaa7b02b16920dd5779153f92ca88417a99c21": {
+  "text": "Initiate levothyroxine at a standard full replacement dose of approximately 1.6 mcg/kg/day taken orally once daily on an empty stomach, 30 to 60 minutes before breakfast. To prevent impaired gastrointestinal absorption caused by the patient's current regimen, ensure calcium carbonate is administered at least 4 hours apart from the levothyroxine dose. [Ref: ES-THYROID-14]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "98043ff2abbf6456685d188d83cb53f9c6ef7d4f2a4f761e6c5235bdfce6d7d7": {
+  "text": "Prescribe colchicine 0.6 mg orally once daily for the treatment of this acute gout flare, adjusted for severe renal impairment (eGFR 18 mL/min). This dosing minimizes the risk of cumulative toxicity while providing an effective anti-inflammatory response. [Ref: American College of Rheumatology (ACR) Guidelines for the Management of Gout]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8589dd1453c45c4e23e32d136f98db8dc7d6263ba400e6629080e3fec6879b0b": {
+  "text": "For this patient with an acute gout flare and severe renal impairment (eGFR 18 mL/min), NSAIDs and high-dose colchicine are contraindicated, making oral corticosteroids the preferred first-line treatment [Ref: EULAR-GOUT-09]. Prescribe prednisone 30 mg to 35 mg daily orally for 5 days [Ref: EULAR-GOUT-09].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9835f1082a1bfa035413620285ef8c10ae6d8c1a9eaeab4989719f546b0c75b1": {
+  "text": "Initiate therapy with insulin regular 4 to 6 units subcutaneously 20 to 30 minutes before meals, alongside intermediate-acting insulin (NPH) 4 to 6 units subcutaneously at bedtime, adjusting doses based on frequent self-monitoring of blood glucose [Ref: ACOG Practice Bulletin No. 190]. This regimen provides adequate basal and prandial glycemic control while maintaining maternal safety and avoiding placental transfer [Ref: ACOG Practice Bulletin No. 190].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c65f47ad585d4fae09ec7e741f2979dbe31b71105c7b79537dbbadf07ce9c537": {
+  "text": "Initiate Isophane/NPH insulin or Insulin Aspart as the first-choice pharmacological treatment, as dietary modification has failed to control the gestational diabetes. Titrate the insulin to achieve fasting glucose levels below 5.3 mmol/L and 1-hour postprandial glucose levels below 7.8 mmol/L [Ref: WHO-GDM-33].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "6800e84b793258b4eb0a7180553d5cc5cd70e58187ca7e5d4384208824ab4061": {
+  "text": "For this hospitalized patient with type 2 diabetes and acute illness, initiate regular insulin subcutaneously using a sliding scale protocol (e.g., 2 to 4 units before meals for blood glucose 150–200 mg/dL, adjusting based on response) to manage hyperglycemia while oral agents are held. [Ref: ADA Standards of Care in Diabetes]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "963254ccab61bd6564cc2d87e07727a01b7f8b060a31427e3b8fa409fd9a960c": {
+  "text": "For this hospitalized patient with type 2 diabetes and an acute illness requiring the temporary holding of oral agents, initiate basal insulin therapy. Start Insulin Glargine at 10 units subcutaneously once daily. [Ref: ADA-DM2-04]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a78179d0ced20fdbef4a12a4026f67d736168e002215af1f92aae7e241c4741f": {
+  "text": "Nitrofurantoin is contraindicated in patients with an eGFR less than 30 mL/min, and trimethoprim-sulfamethoxazole should be avoided due to worsening renal function and hyperkalemia risks. Therefore, prescribe fosfomycin trometamol 3 g orally as a single dose for the treatment of acute uncomplicated cystitis. [Ref: IDSA/IDSA Guidelines for the Treatment of Acute Uncomplicated Cystitis and Pyelonephritis in Women]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e484d1315eb993abb4d61b2e30900f1e723c29d37ad40fe9ddfc4150c786d214": {
+  "text": "Prescribe Fosfomycin 3 g as a single oral sachet. Nitrofurantoin is strictly contraindicated due to the patient's severe renal impairment (eGFR 24 mL/min), which risks inadequate drug concentrations and peripheral neuropathy from accumulation. [Ref: IDSA-UTI-17]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "831b9a5a52e83107dfd9707c0d192e820743aec10817b50c4fa308e42a9178c4": {
+  "text": "For a patient with primary hyperaldosteronism and refractory hypertension, initiate spironolactone at a dose of 25 mg orally once daily, which can be titrated up based on blood pressure and serum potassium response. Mineralocorticoid receptor antagonists are the primary medical treatment of choice for bilateral adrenal hyperplasia. [Ref: Endocrine Society Primary Aldosteronism Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "be9ca9511e7aac1b6aab0f2a26cef068c6c90cb343a6fc6f549cc60727f13293": {
+  "text": "Prescribe spironolactone 25 mg orally once daily for this patient with refractory hypertension and hyperaldosteronism, as his current serum potassium level is 3.6 mEq/L (which is well below the 4.5 mEq/L threshold). Monitor serum potassium and renal function closely at 1 week and 4 weeks after initiation. [Ref: NICE-HTN-02]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "296806ac92ebd1353ca1d61f6accd56ae5b1db90c6d194d10e5fe9e8fdf83a26": {
+  "text": "For a 74-year-old male with subclinical hypothyroidism and mild fatigue, initiate treatment with levothyroxine 25 mcg orally once daily, taken on an empty stomach with water. This conservative starting dose accounts for his age to minimize the risk of inducing tachycardia or cardiac ischemia. [Ref: American Thyroid Association Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "224d81ebbac7779d9bdc779db45ad883ff1d8c1a38fbc0a46c25644603bad207": {
+  "text": "Initiate treatment with levothyroxine at 25 to 50 micrograms once daily orally in the morning on an empty stomach with water. Titrate the dose by 12.5 to 25 micrograms every 6 to 8 weeks based on repeat TSH levels, and advise the patient to take the medication at least 4 hours apart from calcium or iron supplements. [Ref: ATA-THY-25]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b3ced94605fd31fea6fbee8d0e7fe1e9ce58e2655c2b827f13397ebed7898bb0": {
+  "text": "Methotrexate is contraindicated in patients with severe renal impairment (eGFR 15 mL/min) due to the risk of drug accumulation and severe toxicity; therefore, it should not be prescribed [Ref: ACR RA Guidelines]. Alternative disease-modifying antirheumatic drugs (DMARDs) with safer renal profiles, such as hydroxychloroquine at a dose of 200 mg orally once daily, should be considered instead [Ref: ACR RA Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "fdbacfd950d38c9f4bdcf3d2270a26133eb13f7c1f0c23f63df0e9ef14a255cd": {
+  "text": "Based on the patient's severe renal impairment (eGFR 15 mL/min), methotrexate is contraindicated and should not be prescribed, as it is restricted to patients with an eGFR of 30 mL/min or greater [Ref: ACR-RA-19]. Instead, hydroxychloroquine or sulfasalazine should be considered as alternative conventional synthetic DMARD options for managing rheumatoid arthritis [Ref: ACR-RA-19].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "183b181d55be3be22376ad15103e79cf0ac0c307a2be557252fab71044f3d620": {
+  "text": "For a 32-year-old male with persistent asthma uncontrolled on a short-acting beta-agonist alone, prescribe budesonide-formoterol 160/4.5 mcg, one inhalation twice daily by the oral inhaled route [Ref: GINA 2023]. This combination serves as both maintenance and reliever therapy to reduce severe exacerbations [Ref: GINA 2023].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "31dbd44902944b0acf9e606c8b6523d34947d75576d3cef229608e13394d2a00": {
+  "text": "Prescribe a maintenance combination of an inhaled corticosteroid and a long-acting beta2-agonist, such as beclomethasone 100–200 mcg twice daily combined with a LABA like formoterol 12 mcg twice daily via inhalation. Ensure that LABA is never used as monotherapy for asthma due to the risk of severe exacerbations. [Ref: BTS-ASTHMA-15]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b9df8aacb28eaeb1981cdf4cd381e2b26b94b9bdc98a8fe027a5a350e25047c8": {
+  "text": "For a 34-year-old male with persistent asthma requiring medium-dose inhaled corticosteroids, prescribe budesonide inhalation suspension 1 mg twice daily via nebulizer or budesonide 180 mcg, two inhalations twice daily via metered-dose inhaler [Ref: GINA 2023]. Counsel the patient to rinse the mouth with water and spit it out after each administration to prevent local adverse effects such as oral candidiasis [Ref: GINA 2023].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f3a5d9405eb5315f258c9bb60a1a01cdca977e12855c639845d1c4cb14f5a1e4": {
+  "text": "Prescribe Budesonide 400 micrograms twice daily by Turbuhaler as the medium-dose inhaled corticosteroid for this patient's persistent asthma. Advise the patient to thoroughly rinse their mouth with water and spit it out after each inhalation to prevent local oral candidiasis and hoarseness. [Ref: BTS-ASTHMA-15]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "7faeddf30e3f31f2b112fec190958e3c4922fe15629031121049251580f0ade8": {
+  "text": "For the management of acute back pain in a patient with severe renal impairment (eGFR 14 mL/min), acetaminophen is the preferred initial analgesic option and should be administered at a dose of 325 mg to 500 mg orally every 6 hours as needed, not to exceed 2 g per day. Nonsteroidal anti-inflammatory drugs (NSAIDs) must be strictly avoided due to the risk of worsening acute renal failure.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "630d2b121dbf19bdaf1e8c2e5660e31f9cea4d10a7c0811fba0d367316ae8faa": {
+  "text": "For this patient with acute renal failure presenting with acute back pain, paracetamol should be administered at a dose of 500 mg to 1000 mg orally every 6 hours as needed, not exceeding 2 to 3 grams per day. NSAIDs must be strictly avoided as they cause accelerated renal hemodynamic failure and acute tubular necrosis in renal impairment. [Ref: KDIGO-CKD-06]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

@@ -1,11 +1,32 @@
 # Clinical Dataset Sources & Provenance Registry
 
-> All 38 clinical guidelines, safety rules, and pharmacopeial references in this project are sourced exclusively from internationally recognised, authoritative medical regulatory and academic bodies.
-> **No unverified web scraping, Wikipedia, or patient forum content was used.**
+> The knowledge base covers **43 clinical guidelines** issued by the bodies listed below. Each entry in `data/guidelines/clinical_knowledge_base.json`
+> is a **paraphrased summary** (one summary paragraph plus structured Recommendations / Dosing / Safety-and-monitoring sections) prepared for this
+> academic prototype. It is **not verbatim guideline text**, and it must be reviewed by a clinician against the primary source (URL column) before any
+> use beyond research. No web scraping, Wikipedia or patient-forum content was used.
+>
+> Versions: `data/guidelines/legacy/` keeps the original 38 one-paragraph summaries; `scripts/build_knowledge_base.py` rebuilds the current file.
+
+
+### Real fetched excerpts (v2, batch 1)
+
+Four entries additionally carry a **real excerpt fetched live** from a public-domain government/intergovernmental
+source (not paraphrased), quoting the source directly, tagged `text_source: "fetched-real"` at chunk level:
+
+| Doc ID | Real excerpt source | Fetched |
+|:---|:------|:---:|
+| CDC-OPIOID-30 | CDC MMWR Recomm Rep 2022;71(RR-3), Clinical Practice Guideline for Prescribing Opioids for Pain | 2026-09-22 |
+| NICE-HTN-01 | WHO fact sheet: Hypertension (who.int) | 2026-09-22 |
+| ADA-DM2-03 | WHO fact sheet: Diabetes (who.int) | 2026-09-22 |
+| WHO-TB-18 | WHO fact sheet: Tuberculosis (who.int) | 2026-09-22 |
+
+NICE, IDSA and several other publisher sites return HTTP 403 to automated fetches, so this batch covers only the
+entries where a public source was reachable. Extend it by adding entries to `scripts/kb_real_text_batch1.py` and
+re-running `python scripts/build_knowledge_base.py`. All other entries remain paraphrased summaries.
 
 ---
 
-## SECTION 1: Clinical Practice Guidelines (38 Guidelines)
+## SECTION 1: Clinical Practice Guidelines (43 Guidelines)
 
 ### Cardiology
 
@@ -129,6 +150,20 @@
 | ID | Title | Issuing Body | Year | Official URL |
 |:---|:------|:-------------|:----:|:-------------|
 | BAD-ACNE-35 | BAD/NICE Guideline: Acne Vulgaris — Treatment and Management | British Association of Dermatologists (BAD)/NICE | 2024 | https://www.bad.org.uk/healthcare-professionals/clinical-standards/clinical-guidelines/acne/ |
+
+---
+
+
+### Added in v2 (cited by benchmark scenarios but previously missing from the knowledge base)
+
+| ID | Title | Issuing Body | Year | Official URL |
+|:---|:------|:-------------|:----:|:-------------|
+| ACR-GOUT-21 | ACR Guideline for the Management of Gout | American College of Rheumatology (ACR) | 2024 | https://www.rheumatology.org/Practice-Quality/Clinical-Support/Clinical-Practice-Guidelines/Gout |
+| ECCO-IBD-14 | ECCO Guidelines on Therapeutics in Crohn's Disease and Ulcerative Colitis | European Crohn's and Colitis Organisation (ECCO) | 2024 | https://www.ecco-ibd.eu/publications/ecco-guidelines-science.html |
+| AAN-MIGRAINE-18 | AAN Evidence-Based Guideline: Acute Treatment and Prophylaxis of Migraine | American Academy of Neurology (AAN) | 2024 | https://www.aan.com/Guidelines/home/GuidelineListing |
+| IDSA-UTI-09 | IDSA Guidelines for Acute Uncomplicated Cystitis and Pyelonephritis | Infectious Diseases Society of America (IDSA) | 2024 | https://www.idsociety.org/practice-guideline/uncomplicated-cystitis-and-pyelonephritis/ |
+| ATA-THY-25 | ATA Guidelines for the Treatment of Hypothyroidism | American Thyroid Association (ATA) | 2025 | https://www.thyroid.org/professionals/ata-professional-guidelines/ |
+
 
 ---
 

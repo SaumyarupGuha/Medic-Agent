@@ -167,7 +167,8 @@
       "min_daily_dose": 7.5,
       "max_daily_dose": 25.0,
       "standard_starting_dose": 15.0,
-      "renal_adjustment_required": true
+      "renal_adjustment_required": true,
+      "dosing_interval": "weekly"
     },
     "morphine": {
       "unit": "mg",
@@ -258,7 +259,8 @@
       "min_daily_dose": 10.0,
       "max_daily_dose": 70.0,
       "standard_starting_dose": 70.0,
-      "renal_adjustment_required": true
+      "renal_adjustment_required": true,
+      "dosing_interval": "weekly"
     },
     "tiotropium": {
       "unit": "mcg",
@@ -290,7 +292,15 @@
       "min_daily_dose": 40.0,
       "max_daily_dose": 500.0,
       "standard_starting_dose": 500.0,
-      "renal_adjustment_required": false
+      "renal_adjustment_required": false,
+      "alt_routes": {
+        "nebulized": {
+          "unit": "mcg",
+          "min_daily_dose": 250.0,
+          "max_daily_dose": 3000.0,
+          "standard_starting_dose": 500.0
+        }
+      }
     },
     "prednisolone": {
       "unit": "mg",
@@ -529,12 +539,20 @@
       "renal_adjustment_required": false
     },
     "budesonide": {
-      "unit": "mg",
+      "unit": "mcg",
       "route": "inhalation",
-      "min_daily_dose": 0.5,
-      "max_daily_dose": 16.0,
+      "min_daily_dose": 100.0,
+      "max_daily_dose": 1600.0,
       "standard_starting_dose": 400.0,
-      "renal_adjustment_required": false
+      "renal_adjustment_required": false,
+      "alt_routes": {
+        "oral": {
+          "unit": "mg",
+          "min_daily_dose": 1.0,
+          "max_daily_dose": 9.0,
+          "standard_starting_dose": 9.0
+        }
+      }
     },
     "furosemide": {
       "unit": "mg",
@@ -568,5 +586,6 @@
       "standard_starting_dose": 1.0,
       "renal_adjustment_required": false
     }
-  }
+  },
+  "_notes": "v2: budesonide now unit=mcg for the inhaled route with an 'alt_routes.oral' override (mg); alendronate and methotrexate carry dosing_interval='weekly' (their limits are per-week, not per-day). Fields: min/max_daily_dose are TOTAL per day unless dosing_interval='weekly'. ipratropium: main entry is the metered-dose inhaler (40-500 mcg/day); alt_routes.nebulized covers acute-care nebulised dosing (250-500 mcg every 4-6 h, up to six doses/day)."
 }

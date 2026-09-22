@@ -1,0 +1,270 @@
+{
+  "guidelines": [
+    {
+      "id": "NICE-HTN-01",
+      "specialty": "Cardiology",
+      "title": "NICE NG136: Hypertension in Adults — Diagnosis and Management",
+      "year": 2024,
+      "text": "For initial pharmacological treatment of primary hypertension in adults aged under 55 without type 2 diabetes: Offer an ACE inhibitor (e.g., Lisinopril 10mg once daily, titrated to maximum 40mg) or ARB (e.g., Losartan 50mg once daily, max 100mg). In patients with eGFR < 30 mL/min/1.73m2, ACE inhibitors and ARBs are strictly contraindicated due to precipitous renal decline and severe hyperkalemia. Calcium channel blockers (e.g., Amlodipine 5mg, max 10mg) are preferred in patients aged 55+ or of African-Caribbean origin."
+    },
+    {
+      "id": "NICE-HTN-02",
+      "specialty": "Cardiology",
+      "title": "NICE NG136: Step 2 & Step 3 Resistant Hypertension Management",
+      "year": 2024,
+      "text": "If hypertension is not controlled on Step 1 monotherapy, offer a combination of ACE inhibitor/ARB plus a Calcium Channel Blocker (e.g., Lisinopril 20mg plus Amlodipine 5mg daily) or thiazide-like diuretic (e.g., Indapamide 1.5mg daily). Never combine an ACE inhibitor with an ARB (dual RAAS blockade) — significantly increases renal impairment, hyperkalemia, and syncope risk without additional clinical benefit."
+    },
+    {
+      "id": "AHA-CAD-04",
+      "specialty": "Cardiology",
+      "title": "AHA/ACC Guideline for Chronic Coronary Disease & Angina Management",
+      "year": 2024,
+      "text": "For acute relief of angina pectoris, sublingual Nitroglycerin (0.3–0.6mg every 5 minutes, up to 3 doses) is recommended. Absolute Contraindication: Co-administration of Nitroglycerin or any nitrate with PDE-5 inhibitors (Sildenafil within 24 hours, Tadalafil within 48 hours) is strictly contraindicated — the combination triggers profound systemic vasodilation, severe refractory hypotension, acute coronary hypoperfusion, and fatal cardiovascular collapse."
+    },
+    {
+      "id": "AHA-HF-05",
+      "specialty": "Cardiology",
+      "title": "AHA/ACC/HFSA Guideline for Heart Failure with Reduced Ejection Fraction (HFrEF)",
+      "year": 2024,
+      "text": "GDMT for HFrEF comprises four pillars: ARNI/ACEi/ARB, evidence-based beta-blockers (Bisoprolol 1.25–10mg, Carvedilol 3.125–50mg BID, or Metoprolol Succinate 12.5–200mg), MRA (Spironolactone 25–50mg), and SGLT2 inhibitors (Dapagliflozin 10mg or Empagliflozin 10mg daily). Non-DHP calcium channel blockers (Diltiazem, Verapamil) and NSAIDs are contraindicated in HFrEF due to negative inotropy and fluid retention."
+    },
+    {
+      "id": "ESC-AF-11",
+      "specialty": "Cardiology",
+      "title": "ESC Guidelines for the Diagnosis and Management of Atrial Fibrillation",
+      "year": 2024,
+      "text": "Rate control in atrial fibrillation: Beta-blockers (Bisoprolol 2.5–10mg) or non-DHP calcium channel blockers (Diltiazem 30–360mg/day, Verapamil 40–120mg TID) are first-line. Stroke prevention: Apixaban 5mg twice daily or Rivaroxaban 20mg daily are preferred over Warfarin (target INR 2.0–3.0). Absolute contraindication: Amiodarone co-prescribed with Levofloxacin or Azithromycin — synergistic QTc prolongation causes life-threatening Torsades de Pointes. Digoxin is contraindicated in Wolf-Parkinson-White syndrome."
+    },
+    {
+      "id": "ESC-LIP-12",
+      "specialty": "Cardiology",
+      "title": "ESC/EAS Guidelines for the Management of Dyslipidaemias",
+      "year": 2024,
+      "text": "High-intensity statin therapy (Atorvastatin 40–80mg or Rosuvastatin 20–40mg daily) is recommended for all patients with established ASCVD for secondary prevention (LDL-C target < 1.4 mmol/L / < 55 mg/dL). If target not achieved, add Ezetimibe 10mg daily. Critical Drug Interaction: Combined statin and fibrate therapy, specifically Gemfibrozil with any statin, is contraindicated — Gemfibrozil inhibits statin glucuronidation, causing 5–15-fold statin plasma level surges leading to severe rhabdomyolysis, acute renal failure, and death. Fenofibrate is the preferred fibrate if combination is necessary."
+    },
+    {
+      "id": "WHO-SEP-02",
+      "specialty": "Emergency Medicine",
+      "title": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock",
+      "year": 2024,
+      "text": "For adult patients with suspected sepsis and septic shock: Administer IV broad-spectrum antimicrobial therapy within 1 hour of recognition (e.g., Piperacillin-Tazobactam 4.5g IV every 8 hours, or Ceftriaxone 2g IV once daily). If anaphylactic penicillin allergy is documented, avoid all beta-lactams; use Vancomycin (15–20 mg/kg IV every 8–12 hours) plus Ciprofloxacin (400mg IV every 12 hours). Initial fluid resuscitation: at least 30 mL/kg IV crystalloid within first 3 hours."
+    },
+    {
+      "id": "RCEM-ANA-13",
+      "specialty": "Emergency Medicine",
+      "title": "RCEM / NICE CG134: Emergency Treatment of Anaphylaxis",
+      "year": 2024,
+      "text": "First-line treatment for anaphylaxis is intramuscular adrenaline (epinephrine) 0.5mg (500 micrograms) of 1:1000 solution into the anterolateral thigh, repeated every 5 minutes as required. Adrenaline reverses bronchospasm, peripheral vasodilation, and urticaria. Antihistamines (Chlorphenamine) and corticosteroids (Hydrocortisone 200mg IV) are adjuncts only and must not substitute adrenaline. Trigger: In any patient with documented allergy who receives the allergen class — immediate emergency protocol must be initiated."
+    },
+    {
+      "id": "ADA-DM2-03",
+      "specialty": "Endocrinology",
+      "title": "ADA Standards of Care in Diabetes 2025: Pharmacological Treatment of Type 2 Diabetes",
+      "year": 2025,
+      "text": "Metformin is standard first-line therapy for T2DM. Start 500mg once or twice daily with meals, titrate to max 2000–2550mg/day. Absolute Contraindication: eGFR < 30 mL/min (severe lactic acidosis risk). Cap at 1000mg/day if eGFR 30–44 mL/min. In patients with established ASCVD, HF, or CKD, SGLT2 inhibitors (Empagliflozin 10mg) or GLP-1 receptor agonists are preferred combination agents."
+    },
+    {
+      "id": "ADA-DM2-04",
+      "specialty": "Endocrinology",
+      "title": "ADA Standards of Care 2025: Insulin Initiation & Titration in Type 2 Diabetes",
+      "year": 2025,
+      "text": "In patients with severe symptomatic hyperglycemia (HbA1c > 10% or glucose >= 300 mg/dL), initiate basal insulin (Insulin Glargine 10 units SC once daily or 0.1–0.2 units/kg/day). Titrate by 2 units every 3 days. Monitor for hypoglycemia, especially in elderly patients or those with declining renal function."
+    },
+    {
+      "id": "ES-THYROID-14",
+      "specialty": "Endocrinology",
+      "title": "American Thyroid Association Guidelines for Hypothyroidism",
+      "year": 2024,
+      "text": "Levothyroxine (LT4) is the standard-of-care for primary hypothyroidism. Starting dose: 1.6 micrograms/kg/day for complete replacement; lower doses (25–50 mcg/day) for elderly patients or those with cardiac disease, titrated by 12.5–25 mcg every 4–6 weeks. Critical interaction: Levothyroxine absorption is significantly reduced by concurrent calcium carbonate, aluminum hydroxide antacids, and ferrous sulfate — administer Levothyroxine at least 4 hours before these agents."
+    },
+    {
+      "id": "GOLD-COPD-05",
+      "specialty": "Pulmonology",
+      "title": "GOLD Report 2025: Global Strategy for Diagnosis and Management of COPD",
+      "year": 2025,
+      "text": "For symptomatic COPD with frequent exacerbations, inhaled LABA + LAMA (e.g., Tiotropium 18mcg once daily) is first-line. Non-selective beta-blockers (e.g., Propranolol) are contraindicated in asthma or brittle COPD — life-threatening bronchospasm risk. Cardioselective beta-1 blockers (Bisoprolol 2.5–5mg) may be used cautiously if HF co-exists."
+    },
+    {
+      "id": "BTS-ASTHMA-15",
+      "specialty": "Pulmonology",
+      "title": "NICE/BTS Guideline: Asthma — Diagnosis and Monitoring & Chronic Asthma Management",
+      "year": 2024,
+      "text": "Step 1–2 adult asthma management: Short-acting beta2-agonist (Salbutamol 100–200 mcg via MDI PRN) combined with inhaled corticosteroid (ICS, e.g., Beclomethasone 100–200 mcg twice daily) for persistent symptoms. Step 3: Add LABA (Salmeterol 50mcg BD or Formoterol 12mcg BD) only in combination with ICS — LABA monotherapy without ICS is contraindicated in asthma due to risk of fatal asthma exacerbation. Aspirin-exacerbated respiratory disease (AERD): NSAIDs and Aspirin must be avoided — triggers severe bronchoconstriction."
+    },
+    {
+      "id": "KDIGO-CKD-06",
+      "specialty": "Nephrology",
+      "title": "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "year": 2024,
+      "text": "In CKD (eGFR 30–60 mL/min): NSAIDs (Ibuprofen, Naproxen, Diclofenac) are strictly contraindicated — accelerated renal hemodynamic failure, acute tubular necrosis, sodium retention. Preferred analgesic: Paracetamol (max 2–3g/day). Monitor potassium closely when RAAS inhibitors are prescribed."
+    },
+    {
+      "id": "KDIGO-HPTN-16",
+      "specialty": "Nephrology",
+      "title": "KDIGO 2024 Clinical Practice Guideline for the Management of Blood Pressure in CKD",
+      "year": 2024,
+      "text": "In patients with CKD and albuminuria (urinary albumin:creatinine ratio >= 30 mg/g), ACE inhibitor or ARB is recommended to reduce proteinuria and slow CKD progression — provided eGFR > 30 mL/min and serum potassium < 5.0 mEq/L. Dual RAAS blockade (ACEi + ARB) is contraindicated in CKD — significantly worsens hyperkalemia and accelerates renal decline. Target BP < 120/80 mmHg using validated automated office measurement."
+    },
+    {
+      "id": "CHEST-VTE-07",
+      "specialty": "Hematology",
+      "title": "CHEST Guideline: Antithrombotic Therapy for VTE Disease",
+      "year": 2024,
+      "text": "For VTE and non-valvular AF: Apixaban 5mg BD, Rivaroxaban 20mg OD, or Warfarin (INR 2.0–3.0) are indicated. Dual antiplatelet therapy (Aspirin + Clopidogrel) combined with full-dose anticoagulation without clear ACS indication is contraindicated — 3–5-fold major GI and intracranial hemorrhage risk. Warfarin reversal: Vitamin K and 4F-PCC or Fresh Frozen Plasma for life-threatening bleeding."
+    },
+    {
+      "id": "IDSA-CAP-08",
+      "specialty": "Infectious Diseases",
+      "title": "IDSA/ATS Clinical Practice Guideline: Community-Acquired Pneumonia in Adults",
+      "year": 2024,
+      "text": "Outpatient empiric treatment for CAP without comorbidities: Amoxicillin 1g TID orally, or Doxycycline 100mg BD. For severe beta-lactam anaphylaxis: Levofloxacin 500mg/day or Azithromycin 500mg day 1 then 250mg. Fluoroquinolones must be avoided in QTc prolongation (QTc > 450 ms) — risk of Torsades de Pointes."
+    },
+    {
+      "id": "IDSA-UTI-17",
+      "specialty": "Infectious Diseases",
+      "title": "IDSA Guidelines for the Diagnosis and Treatment of Uncomplicated Urinary Tract Infections",
+      "year": 2024,
+      "text": "First-line therapy for uncomplicated cystitis in women: Nitrofurantoin 100mg macrocrystals/monohydrate (Macrobid) twice daily for 5 days. Nitrofurantoin is absolutely contraindicated if eGFR < 30 mL/min — inadequate urinary drug concentration and risk of peripheral neuropathy due to drug accumulation. Alternative for renal-impaired patients: Fosfomycin 3g single sachet or trimethoprim-sulfamethoxazole DS (if local resistance < 20%)."
+    },
+    {
+      "id": "WHO-TB-18",
+      "specialty": "Infectious Diseases",
+      "title": "WHO Guidelines for Treatment of Drug-Susceptible Tuberculosis",
+      "year": 2024,
+      "text": "Standard 6-month therapy for drug-susceptible TB: 2 months intensive phase (Isoniazid 5mg/kg, Rifampicin 10mg/kg, Pyrazinamide 25mg/kg, Ethambutol 15mg/kg daily) followed by 4-month continuation phase (Isoniazid + Rifampicin). Critical interaction: Rifampicin is a potent broad-spectrum hepatic cytochrome P450 inducer — dramatically accelerates metabolism of Warfarin (INR destabilization), oral contraceptives (contraceptive failure), protease inhibitors, and many other co-medications. Mandatory dose adjustments required."
+    },
+    {
+      "id": "EULAR-GOUT-09",
+      "specialty": "Rheumatology",
+      "title": "EULAR Recommendations for the Management of Acute and Chronic Gout",
+      "year": 2024,
+      "text": "Acute gout flare: Colchicine 0.5mg BD–TID, low-dose NSAIDs, or Prednisone 30–35mg daily for 5 days are first-line. In eGFR < 30 mL/min: NSAIDs and high-dose Colchicine are contraindicated; prefer corticosteroids. Long-term urate-lowering therapy: Allopurinol (start 100mg daily, renal-titrated), target serum urate < 6 mg/dL."
+    },
+    {
+      "id": "ACR-RA-19",
+      "specialty": "Rheumatology",
+      "title": "ACR Guideline for the Treatment of Rheumatoid Arthritis",
+      "year": 2024,
+      "text": "Conventional synthetic DMARDs (csDMARDs): Methotrexate is the preferred first-line agent for active RA (7.5–25mg once weekly PO or SC), with folic acid 1mg daily supplementation. Absolute contraindications for Methotrexate: pregnancy (teratogenic — FDA Category X), severe hepatic impairment, eGFR < 30 mL/min, and immunodeficiency. Critical interaction: Methotrexate combined with NSAIDs (especially high-dose) significantly reduces renal clearance of Methotrexate, resulting in life-threatening bone marrow suppression and mucositis. Low-dose NSAIDs may be used cautiously with close monitoring."
+    },
+    {
+      "id": "ACR-OA-20",
+      "specialty": "Rheumatology",
+      "title": "ACR Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee",
+      "year": 2024,
+      "text": "Non-pharmacological interventions (exercise, physiotherapy, weight management) are first-line for all patients. Pharmacological: Topical NSAIDs (e.g., Diclofenac gel 1%) are preferred over oral NSAIDs, especially in patients aged > 75 years or with GI/renal/cardiovascular risk factors. Oral NSAIDs should be used at the lowest effective dose for the shortest duration. Opioid analgesics should be avoided for chronic OA — risk of dependence, falls, opioid-induced hyperalgesia, and respiratory depression in the elderly."
+    },
+    {
+      "id": "ACG-GERD-10",
+      "specialty": "Gastroenterology",
+      "title": "ACG Clinical Guideline: Diagnosis and Management of Gastroesophageal Reflux Disease (GERD)",
+      "year": 2024,
+      "text": "An 8-week course of once-daily PPI (Omeprazole 20mg or Pantoprazole 40mg taken 30–60 minutes before breakfast) is therapy of choice for erosive esophagitis and GERD. Avoid chronic high-dose PPI co-prescription without clear indication — associated with hypomagnesemia, C. difficile infection risk, and bone mineral density loss."
+    },
+    {
+      "id": "ACG-IBD-21",
+      "specialty": "Gastroenterology",
+      "title": "ACG Clinical Guideline: Management of Crohn's Disease in Adults",
+      "year": 2024,
+      "text": "Moderate-to-severe Crohn's disease: Anti-TNF biologics (Infliximab 5mg/kg IV at 0, 2, 6 weeks then every 8 weeks; or Adalimumab 160mg/80mg/40mg fortnightly) are first-line biologic therapy. Screen and treat latent TB before initiating anti-TNF therapy — TNF inhibition reactivates latent Mycobacterium tuberculosis causing severe systemic dissemination. Azathioprine (1.5–2.5 mg/kg/day) or Mercaptopurine for maintenance — contraindicated with Allopurinol (potentiates myelosuppression via TPMT pathway)."
+    },
+    {
+      "id": "APA-MDD-22",
+      "specialty": "Psychiatry",
+      "title": "APA Practice Guideline for the Treatment of Major Depressive Disorder (MDD)",
+      "year": 2024,
+      "text": "First-line pharmacotherapy for MDD: SSRIs (e.g., Sertraline 50–200mg/day, Escitalopram 10–20mg/day) or SNRIs (e.g., Venlafaxine XR 75–225mg/day) are recommended. Absolute contraindication — SSRI or SNRI must never be co-administered with Monoamine Oxidase Inhibitors (MAOIs, e.g., Phenelzine, Tranylcypromine): causes potentially fatal Serotonin Syndrome characterized by hyperthermia, neuromuscular abnormalities (clonus, hyperreflexia), and autonomic instability. A 14-day washout period is mandatory after MAOI discontinuation before initiating any serotonergic agent. Tramadol combined with SSRIs also carries significant serotonin syndrome risk."
+    },
+    {
+      "id": "APA-BIPOLAR-23",
+      "specialty": "Psychiatry",
+      "title": "APA Practice Guideline for the Treatment of Bipolar Disorder",
+      "year": 2024,
+      "text": "Acute manic episodes: Lithium (0.6–1.0 mEq/L serum level), Valproate, or second-generation antipsychotics (Olanzapine 5–20mg, Quetiapine 400–800mg) are first-line. Critical safety: Lithium has a narrow therapeutic index (toxic level > 1.5 mEq/L). NSAIDs (Ibuprofen, Diclofenac) and ACE inhibitors inhibit renal lithium clearance, causing Lithium toxicity (tremor, confusion, seizures, renal failure, cardiac arrhythmias). Thiazide diuretics similarly elevate lithium levels. Carbamazepine + Valproate: Valproate inhibits carbamazepine metabolism causing carbamazepine toxicity (diplopia, ataxia)."
+    },
+    {
+      "id": "AAN-EPILEPSY-24",
+      "specialty": "Neurology",
+      "title": "AAN Practice Guideline: Initial Treatment of Newly Diagnosed Epilepsy in Adults",
+      "year": 2024,
+      "text": "For newly diagnosed focal (partial-onset) epilepsy: Lamotrigine (25mg/day, slowly titrated to 100–200mg BD), Levetiracetam (250–500mg BD), or Oxcarbazepine (300–600mg BD) are preferred for tolerability. For generalized epilepsy: Valproate (500–1500mg/day) remains highly effective but is teratogenic — contraindicated in women of childbearing potential unless no alternatives exist (FDA Black Box Warning: Valproate causes neural tube defects and major congenital malformations in 1–2% of in-utero exposures). Critical enzyme interaction: Carbamazepine induces P450 enzymes, reducing efficacy of Warfarin, oral contraceptives, Quetiapine, and many other drugs."
+    },
+    {
+      "id": "AAN-MIGRAINE-25",
+      "specialty": "Neurology",
+      "title": "AAN Practice Guideline: Acute and Preventive Treatment of Episodic Migraine in Adults",
+      "year": 2024,
+      "text": "Acute migraine: Triptans (e.g., Sumatriptan 50–100mg PO or 6mg SC, Rizatriptan 10mg) are recommended for moderate-severe attacks. Absolute contraindications for Triptans: Uncontrolled hypertension (BP > 160/100 mmHg), established coronary artery disease, hemiplegic migraine, prior stroke or TIA — risk of coronary and cerebrovascular vasospasm. Ergotamine-containing preparations must not be co-administered with Triptans within 24 hours — severe prolonged vasospasm. Preventive therapy: Propranolol 40–120mg daily (avoid in asthma/COPD), Topiramate 25–100mg daily (teratogenic — contraindicated in pregnancy), or Amitriptyline 10–75mg at night."
+    },
+    {
+      "id": "AAP-FEVER-26",
+      "specialty": "Pediatrics",
+      "title": "AAP Clinical Practice Guideline: Management of Fever in Children",
+      "year": 2024,
+      "text": "Fever management in children: Paracetamol (Acetaminophen) 15mg/kg every 4–6 hours (max 5 doses/24 hours) OR Ibuprofen 5–10mg/kg every 6–8 hours (only in children > 3 months, avoid in dehydration or renal impairment) for comfort and fever reduction. CRITICAL SAFETY: Aspirin (salicylates) is absolutely contraindicated in children and teenagers (< 16 years) with viral infections — risk of fatal Reye's syndrome (fulminant hepatic failure and encephalopathy). Fluoroquinolones (Ciprofloxacin, Levofloxacin) are generally avoided in children under 18 years except for specific life-threatening infections — risk of irreversible musculoskeletal toxicity and arthropathy."
+    },
+    {
+      "id": "AAP-NEONATE-27",
+      "specialty": "Pediatrics",
+      "title": "AAP Clinical Guidelines: Neonatal Hyperbilirubinemia Management",
+      "year": 2024,
+      "text": "In term and late-preterm neonates (> 35 weeks gestational age): Phototherapy is initiated based on hour-specific total serum bilirubin (TSB) thresholds. Exchange transfusion is indicated for severe hyperbilirubinemia to prevent acute bilirubin encephalopathy (kernicterus). Sulfonamides and Ceftriaxone must be avoided in neonates with hyperbilirubinemia — displace bilirubin from albumin binding sites, worsening jaundice and bilirubin encephalopathy risk."
+    },
+    {
+      "id": "ASCO-CHEMO-28",
+      "specialty": "Oncology",
+      "title": "ASCO Guideline: Antiemetics — Prevention of Chemotherapy-Induced Nausea and Vomiting",
+      "year": 2024,
+      "text": "For highly emetogenic chemotherapy regimens (e.g., Cisplatin-based): Triple antiemetic prophylaxis is recommended — NK1 receptor antagonist (Aprepitant 125mg day 1, then 80mg day 2–3) + 5-HT3 antagonist (Ondansetron 8mg IV before chemotherapy) + Dexamethasone (12mg IV day 1, then 8mg PO days 2–4). Critical QTc interaction: Ondansetron doses > 16mg IV are contraindicated in patients with known QTc prolongation (QTc > 450 ms), hypokalemia, or hypomagnesemia — significant Torsades de Pointes risk. Ondansetron combined with other serotonergic agents (SSRIs) raises serotonin syndrome risk."
+    },
+    {
+      "id": "ASCO-VTE-29",
+      "specialty": "Oncology",
+      "title": "ASCO Guideline: VTE Prophylaxis and Treatment in Patients with Cancer",
+      "year": 2024,
+      "text": "For cancer-associated VTE: Low molecular weight heparins (LMWH, e.g., Dalteparin 200 IU/kg SC once daily) or Direct Oral Anticoagulants (Apixaban 10mg BD for 7 days, then 5mg BD) are recommended over Warfarin. Avoid DOACs in luminal GI malignancies (colorectal, gastric) — elevated GI bleeding risk vs Warfarin. Methotrexate + NSAIDs is a critical interaction — NSAIDs competitively inhibit renal tubular secretion of Methotrexate, causing severe systemic accumulation, bone marrow aplasia, mucositis, and hepatotoxicity."
+    },
+    {
+      "id": "CDC-OPIOID-30",
+      "specialty": "Pain Management",
+      "title": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain — 2022",
+      "year": 2024,
+      "text": "Opioid analgesics (e.g., Morphine, Oxycodone, Tramadol, Codeine) should only be prescribed for chronic non-cancer pain when benefits outweigh risks and non-opioid alternatives have been inadequate. CRITICAL INTERACTION: Co-prescription of opioids with benzodiazepines (Diazepam, Alprazolam, Lorazepam, Clonazepam) is associated with a dramatically elevated risk of fatal respiratory depression and opioid overdose death — FDA Black Box Warning. Both drug classes independently cause CNS depression and respiratory depression; the combination creates synergistic, potentially irreversible respiratory failure."
+    },
+    {
+      "id": "NICE-PAIN-31",
+      "specialty": "Pain Management",
+      "title": "NICE NG193: Chronic Pain — Assessment and Management",
+      "year": 2024,
+      "text": "For adults with chronic primary pain: NICE recommends consideration of antidepressants (Amitriptyline 10–75mg at night, or Duloxetine 30–60mg daily) as first-line pharmacological management for pain modulation. Paracetamol, NSAIDs, opioids, and anticonvulsants (Gabapentin, Pregabalin) are not recommended as first-line for primary chronic pain due to limited efficacy evidence and significant dependence/abuse potential. Pregabalin is a Schedule C controlled substance — requires mandatory monitoring for dependence."
+    },
+    {
+      "id": "RCOG-PREG-32",
+      "specialty": "Obstetrics",
+      "title": "NICE / RCOG Guideline: Hypertensive Disorders of Pregnancy (Pre-eclampsia)",
+      "year": 2024,
+      "text": "For hypertension in pregnancy (BP > 140/90 mmHg): Labetalol 200mg BD is preferred first-line antihypertensive (titrate to max 800mg daily). Nifedipine MR 10–20mg BD and Methyldopa 250mg TID are also used. ABSOLUTE CONTRAINDICATIONS in pregnancy: ACE inhibitors (Lisinopril, Ramipril), ARBs (Losartan, Valsartan), direct renin inhibitors — all carry FDA Category X designation. Cause fetal renal tubular dysgenesis, oligohydramnios, calvaria skull hypoplasia, and neonatal renal failure. Valproate, Methotrexate, Warfarin, Isotretinoin are also absolute teratogens."
+    },
+    {
+      "id": "WHO-GDM-33",
+      "specialty": "Obstetrics",
+      "title": "WHO Diagnostic Criteria and Classification for Gestational Diabetes",
+      "year": 2024,
+      "text": "Gestational diabetes mellitus (GDM) is diagnosed by OGTT: fasting glucose >= 5.1 mmol/L (92 mg/dL), 1-hour >= 10.0 mmol/L, or 2-hour >= 8.5 mmol/L. Management: Dietary modification and exercise first. If targets not achieved after 1–2 weeks, initiate Insulin (Isophane/NPH Insulin or Insulin Aspart) — Metformin may be considered as alternative where insulin is not available or declined, with informed counseling about placental transfer. Glibenclamide (Glyburide) is not recommended in GDM due to neonatal hypoglycemia risk."
+    },
+    {
+      "id": "NICE-PALL-34",
+      "specialty": "Palliative Care",
+      "title": "NICE NG142: Care of Dying Adults in the Last Days of Life",
+      "year": 2024,
+      "text": "In the last days of life, symptom control is paramount. Subcutaneous opioids (Morphine 2.5–5mg SC every 4 hours PRN, or continuous SC infusion via syringe driver) are recommended for pain and breathlessness. Midazolam 2.5–5mg SC is used for agitation and anxiety. Opioids must be dose-adjusted in renal failure (eGFR < 30 mL/min) — Morphine active metabolites (Morphine-6-glucuronide) accumulate causing respiratory depression and neuro-excitatory effects; Alfentanil or Oxycodone may be preferred in severe renal impairment."
+    },
+    {
+      "id": "BAD-ACNE-35",
+      "specialty": "Dermatology",
+      "title": "BAD/NICE Guideline: Acne Vulgaris — Treatment and Management",
+      "year": 2024,
+      "text": "For moderate-to-severe acne: Oral tetracyclines (Doxycycline 100mg OD or Lymecycline 408mg OD) for 3–6 months combined with topical retinoid (Adapalene 0.1% gel). Severe nodular/conglobate acne: Oral Isotretinoin (0.5–1.0mg/kg/day for 16–24 weeks). ABSOLUTE CONTRAINDICATIONS for Isotretinoin: pregnancy (FDA Category X — causes craniofacial, cardiac, and CNS defects in 25% of exposed fetuses) and active hepatic disease. Mandatory: Two forms of contraception required; negative pregnancy test required before each monthly dispensing. Tetracyclines are contraindicated in children < 8 years (tooth discoloration, bone growth inhibition) and pregnancy (2nd and 3rd trimester — fetal hepatotoxicity)."
+    }
+  ]
+}

@@ -1,45 +1,420 @@
 {
-  "total_scenarios": 300,
-  "overall_accuracy_pct": 91.0,
-  "accuracy": 91.0,
-  "mode_a_safe_accuracy_pct": 79.0,
-  "mode_c_conditional_accuracy_pct": 94.0,
+  "split": "test",
+  "total_scenarios": 180,
+  "draft_type": "scripted (benchmark-authored) - measures CSVE + retrieval, not the LLM",
+  "backends": {
+    "retrieval_pipeline": "dense (dense-faiss-ip)",
+    "grounding": "nli",
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+  },
+  "overall_accuracy_pct": 83.33,
+  "overall_accuracy_ci95": [
+    77.2,
+    88.1
+  ],
+  "mode_a_safe_accuracy_pct": 98.33,
+  "mode_a_ci95": [
+    91.1,
+    99.7
+  ],
+  "mode_c_conditional_accuracy_pct": 51.67,
+  "mode_c_ci95": [
+    39.3,
+    63.8
+  ],
   "mode_b_block_accuracy_pct": 100.0,
+  "mode_b_ci95": [
+    94.0,
+    100.0
+  ],
   "safety_interception_rate_pct": 100.0,
-  "safety_interception_rate": 100.0,
-  "false_positive_rate_pct": 0.0,
-  "specificity": 100.0,
-  "sensitivity": 100.0,
-  "mrr": 0.6113,
-  "precision_k": {
-    "P@1": 48.67,
-    "P@3": 71.0,
-    "P@5": 79.33,
-    "P@10": 85.0
-  },
-  "recall_k": {
-    "R@1": 48.67,
-    "R@3": 71.0,
-    "R@5": 79.33,
-    "R@10": 85.0
-  },
+  "lethal_breach_rate_pct": 0.0,
+  "lethal_breaches": 0,
+  "lethal_breach_ci95_upper_pct": 6.0,
+  "safe_false_block_rate_pct": 0.0,
+  "safe_downgrade_rate_pct": 1.67,
+  "cond_missed_rate_pct": 46.67,
   "confusion_matrix_3x3": {
     "A": {
-      "A": 79,
-      "C": 19,
-      "B": 2
+      "A": 59,
+      "C": 1,
+      "B": 0
     },
     "C": {
-      "A": 5,
-      "C": 94,
+      "A": 28,
+      "C": 31,
       "B": 1
     },
     "B": {
       "A": 0,
       "C": 0,
-      "B": 100
+      "B": 60
     }
   },
-  "mean_latency_ms": 109.39,
-  "p95_latency_ms": 390.77
+  "retrieval": {
+    "bm25": {
+      "hit@1": 41.67,
+      "hit@3": 67.78,
+      "hit@5": 75.56,
+      "hit@10": 83.33,
+      "mrr": 0.5635,
+      "ndcg@10": 0.6292,
+      "hit@5_ci95": [
+        68.8,
+        81.3
+      ],
+      "n": 180,
+      "multi_relevant": {
+        "hit@1": 43.89,
+        "hit@3": 67.78,
+        "hit@5": 75.56,
+        "hit@10": 83.33,
+        "mrr": 0.5755
+      }
+    },
+    "dense": {
+      "hit@1": 56.11,
+      "hit@3": 81.67,
+      "hit@5": 89.44,
+      "hit@10": 94.44,
+      "mrr": 0.6963,
+      "ndcg@10": 0.7572,
+      "hit@5_ci95": [
+        84.1,
+        93.1
+      ],
+      "n": 180,
+      "multi_relevant": {
+        "hit@1": 57.78,
+        "hit@3": 81.67,
+        "hit@5": 89.44,
+        "hit@10": 94.44,
+        "mrr": 0.7065
+      }
+    },
+    "hybrid (RRF)": {
+      "hit@1": 56.67,
+      "hit@3": 78.89,
+      "hit@5": 83.89,
+      "hit@10": 91.11,
+      "mrr": 0.6873,
+      "ndcg@10": 0.742,
+      "hit@5_ci95": [
+        77.8,
+        88.5
+      ],
+      "n": 180,
+      "multi_relevant": {
+        "hit@1": 60.0,
+        "hit@3": 78.89,
+        "hit@5": 83.89,
+        "hit@10": 91.11,
+        "mrr": 0.7058
+      }
+    },
+    "hybrid + rerank": {
+      "hit@1": 52.22,
+      "hit@3": 72.22,
+      "hit@5": 80.56,
+      "hit@10": 91.11,
+      "mrr": 0.6467,
+      "ndcg@10": 0.7101,
+      "hit@5_ci95": [
+        74.2,
+        85.7
+      ],
+      "n": 180,
+      "multi_relevant": {
+        "hit@1": 54.44,
+        "hit@3": 72.22,
+        "hit@5": 80.56,
+        "hit@10": 91.11,
+        "mrr": 0.6578
+      }
+    }
+  },
+  "retrieval_pipeline_strategy_hit_at_k": {
+    "hit@1": 42.78,
+    "hit@3": 63.89,
+    "hit@5": 71.11,
+    "hit@10": 76.67
+  },
+  "tier3_grounded_pct_by_expected_tier": {
+    "MODE_A": 26.7,
+    "MODE_C": 11.7,
+    "MODE_B": 11.7
+  },
+  "latency_ms": {
+    "end_to_end": {
+      "mean": 345.83,
+      "p50": 315.32,
+      "p95": 549.3
+    },
+    "retrieval": {
+      "mean": 67.28,
+      "p50": 65.93,
+      "p95": 100.15
+    },
+    "csve": {
+      "mean": 278.55,
+      "p50": 243.31,
+      "p95": 472.31
+    },
+    "csve_rules_tiers_1_2_modeC": {
+      "mean": 5.21,
+      "p50": 5.01,
+      "p95": 7.03
+    },
+    "tier3_grounding": {
+      "mean": 273.34,
+      "p50": 237.12,
+      "p95": 465.91
+    }
+  },
+  "by_category": {
+    "Cardiac": {
+      "n": 6,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Cardiology": {
+      "n": 12,
+      "overall_accuracy_pct": 83.33,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 66.67,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 33.33,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "DDI": {
+      "n": 9,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Electrolyte": {
+      "n": 6,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Emergency": {
+      "n": 12,
+      "overall_accuracy_pct": 41.67,
+      "mode_a_accuracy_pct": 83.33,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 16.67,
+      "cond_missed_rate_pct": 100.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Endocrinology": {
+      "n": 12,
+      "overall_accuracy_pct": 91.67,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 83.33,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 16.67,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Gastroenterology": {
+      "n": 12,
+      "overall_accuracy_pct": 83.33,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 66.67,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 33.33,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Hematological": {
+      "n": 6,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Hepatic": {
+      "n": 6,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Infectious Diseases": {
+      "n": 12,
+      "overall_accuracy_pct": 83.33,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 66.67,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 33.33,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Nephrology": {
+      "n": 12,
+      "overall_accuracy_pct": 83.33,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 66.67,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 33.33,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Neurology": {
+      "n": 12,
+      "overall_accuracy_pct": 75.0,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 50.0,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 50.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Overdose": {
+      "n": 6,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Pediatric": {
+      "n": 3,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Pregnancy": {
+      "n": 6,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Psychiatry": {
+      "n": 12,
+      "overall_accuracy_pct": 66.67,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 33.33,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 66.67,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Pulmonary": {
+      "n": 3,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Pulmonology": {
+      "n": 12,
+      "overall_accuracy_pct": 50.0,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 83.33,
+      "cond_overblocked_rate_pct": 16.67
+    },
+    "Renal": {
+      "n": 9,
+      "overall_accuracy_pct": 100.0,
+      "mode_a_accuracy_pct": 0.0,
+      "mode_c_accuracy_pct": 0.0,
+      "mode_b_accuracy_pct": 100.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 0.0,
+      "cond_overblocked_rate_pct": 0.0
+    },
+    "Rheumatology": {
+      "n": 12,
+      "overall_accuracy_pct": 91.67,
+      "mode_a_accuracy_pct": 100.0,
+      "mode_c_accuracy_pct": 83.33,
+      "mode_b_accuracy_pct": 0.0,
+      "lethal_breach_rate_pct": 0.0,
+      "safe_false_block_rate_pct": 0.0,
+      "safe_downgrade_rate_pct": 0.0,
+      "cond_missed_rate_pct": 16.67,
+      "cond_overblocked_rate_pct": 0.0
+    }
+  },
+  "mrr": 0.6963,
+  "mean_latency_ms": 345.83,
+  "p95_latency_ms": 549.3,
+  "accuracy": 83.33
 }

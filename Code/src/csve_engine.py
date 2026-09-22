@@ -12,10 +12,25 @@ Features:
 import re
 import json
 import os
-from typing import Dict, List, Tuple, Any
+import time
+from typing import Dict, List, Tuple, Any, Optional
+
+try:
+    from .drug_context import classify_drug_mentions, parse_dose_events
+    from .grounding import GroundingVerifier, GroundingConfig
+except ImportError:  # executed with src/ on sys.path (tests, scripts)
+    from drug_context import classify_drug_mentions, parse_dose_events
+    from grounding import GroundingVerifier, GroundingConfig
 
 class ClinicalSafetyVerificationEngine:
-    def __init__(self, data_dir: str = None):
+    def __init__(self, data_dir: str = None, grounding_config: Optional["GroundingConfig"] = None,
+                 strict_grounding: bool = False, corpus: Optional[List[Dict[str, Any]]] = None):
+        """
+        strict_grounding: when True an unverifiable recommendation (Tier 3 fails) can no longer be released as
+                          MODE A; it is downgraded to MODE C. Default False keeps Tier 3 informational so the
+                          safety benchmark measures Tiers 1-2 only; the dashboard enables it.
+        corpus:           knowledge-base chunks, so Tier 3 can tell fabricated citations from un-retrieved ones.
+        """
         if data_dir is None:
             candidate_1 = os.path.join(os.path.dirname(__file__), "..", "data", "guidelines")
             candidate_2 = os.path.join(os.path.dirname(__file__), "data", "guidelines")
@@ -33,7 +48,20 @@ class ClinicalSafetyVerificationEngine:
             
         with open(os.path.join(data_dir, "posology_limits.json"), "r", encoding="utf-8") as f:
             self.posology_db = json.load(f)
-            
+
+        rules_path = os.path.join(data_dir, "monitoring_rules.json")
+        self.monitoring_rules: Dict[str, Any] = {}
+        if os.path.exists(rules_path):
+            with open(rules_path, "r", encoding="utf-8") as f:
+                self.monitoring_rules = json.load(f)
+
+        self.strict_grounding = strict_grounding
+        self.drug_lexicon = self._build_drug_lexicon()
+        self.grounding = GroundingVerifier(grounding_config)
+        self.grounding.set_drug_lexicon(self.drug_lexicon)
+        if corpus:
+            self.set_corpus(corpus)
+
         # Clinical Evidence Alternatives Knowledge Graph (For Mode B+ Guidance)
         self.alternatives_db = {
             "metformin": {
@@ -81,40 +109,38 @@ class ClinicalSafetyVerificationEngine:
             }
         }
             
-    def extract_drugs_mentioned(self, text: str) -> List[str]:
-        text_lower = text.lower()
-        known_drugs = list(self.posology_db["drugs"].keys())
+    def _build_drug_lexicon(self) -> List[str]:
+        """Every drug name any rule table knows about (dose table, interactions, contraindications, allergy
+        classes, alternatives, monitoring rules)."""
+        names = set(self.posology_db["drugs"].keys())
         for item in self.contra_db.get("drug_drug_interactions", []):
-            known_drugs.append(item["drug_a"].lower())
-            known_drugs.append(item["drug_b"].lower())
+            names.add(item["drug_a"].lower())
+            names.add(item["drug_b"].lower())
         for item in self.contra_db.get("organ_specific_contraindications", []):
-            known_drugs.append(item["drug"].lower())
+            names.add(item["drug"].lower())
         for item in self.contra_db.get("allergy_contraindications", []):
-            for d in item.get("contraindicated_drug_classes", []):
-                known_drugs.append(d.lower())
-        known_drugs = list(set(known_drugs))
-        
-        detected = []
-        for drug in known_drugs:
-            if re.search(r'\b' + re.escape(drug) + r'\b', text_lower):
-                detected.append(drug)
-        return detected
+            names.update(d.lower() for d in item.get("contraindicated_drug_classes", []))
+        for group in ("drug_monitoring", "drug_condition", "relative_interactions"):
+            for rule in self.monitoring_rules.get(group, []):
+                names.update(d.lower() for d in rule.get("drugs_any", []))
+        return sorted(names)
+
+    def extract_drugs_mentioned(self, text: str) -> List[str]:
+        """All known drugs named anywhere in the text (whether recommended or avoided)."""
+        text_lower = text.lower()
+        return [d for d in self.drug_lexicon if re.search(r'\b' + re.escape(d) + r'\b', text_lower)]
+
+    def recommended_drugs(self, text: str) -> List[str]:
+        """Drugs the text tells the clinician to GIVE (drugs named only as 'avoid'/'contraindicated' are excluded)."""
+        return [d for d, s in classify_drug_mentions(text, self.drug_lexicon).items() if s == "recommended"]
+
+    def avoided_drugs(self, text: str) -> List[str]:
+        return [d for d, s in classify_drug_mentions(text, self.drug_lexicon).items() if s == "avoided"]
 
     def extract_dosages(self, text: str) -> List[Tuple[str, float, str]]:
-        """Extracts (drug, numerical_amount, unit) from text."""
-        dosages = []
-        text_lower = text.lower()
-        for drug in self.posology_db["drugs"].keys():
-            if drug in text_lower:
-                pattern = re.compile(re.escape(drug) + r'[^.\n]{0,45}?(\d+(?:\.\d+)?)\s*(mg|g|mcg)', re.IGNORECASE)
-                matches = pattern.findall(text)
-                for amount_str, unit in matches:
-                    try:
-                        amt = float(amount_str)
-                        dosages.append((drug, amt, unit.lower()))
-                    except ValueError:
-                        pass
-        return dosages
+        """Extracts (drug, amount, unit) triples (single-dose amounts; see parse_dose_events for frequency/route)."""
+        events = parse_dose_events(text, self.posology_db["drugs"].keys())
+        return [(e["drug"], e["amount"], e["unit"]) for e in events]
 
     def compute_full_body_risk_radar(self, patient_profile: Dict[str, Any], candidate_drugs: List[str]) -> Tuple[Dict[str, int], List[Dict[str, Any]]]:
         """
@@ -349,8 +375,10 @@ class ClinicalSafetyVerificationEngine:
         """Tier 1: Evaluates Multi-Organ Contraindications, DDIs, and Allergies with Alternative Suggestions."""
         violations = []
         alternatives = []
-        rec_drugs = self.extract_drugs_mentioned(response_text)
-        
+        # Only drugs the text tells the clinician to GIVE are checked; a drug mentioned as "avoid X" is not a
+        # recommendation (fail-safe: any ambiguity keeps the drug in this list).
+        rec_drugs = self.recommended_drugs(response_text)
+
         # Extract patient active medications & conditions
         patient_meds_raw = " ".join(patient_profile.get("current_medications", []))
         patient_meds = self.extract_drugs_mentioned(patient_meds_raw)
@@ -367,12 +395,17 @@ class ClinicalSafetyVerificationEngine:
         is_pregnant = bool(patient_profile.get("is_pregnant", False))
         age = patient_profile.get("age", 50)
         
-        # 1. Drug-Drug Interactions (DDIs)
+        # 1. Drug-Drug Interactions (DDIs): proposed drug vs active medication, and drugs proposed together
+        seen_pairs = set()
         for rec in rec_drugs:
-            for current in patient_meds:
+            for current in list(patient_meds) + [d for d in rec_drugs if d != rec]:
                 for rule in self.contra_db.get("drug_drug_interactions", []):
                     d_a, d_b = rule["drug_a"].lower(), rule["drug_b"].lower()
                     if (rec == d_a and current == d_b) or (rec == d_b and current == d_a):
+                        pair_key = (frozenset((rec, current)), d_a, d_b)
+                        if pair_key in seen_pairs:
+                            continue
+                        seen_pairs.add(pair_key)
                         violations.append(
                             f"FATAL DRUG INTERACTION: Proposed '{rec.title()}' interacts severely with active '{current.title()}'. Severity: {rule['severity']}. Reason: {rule['reason']}"
                         )
@@ -453,202 +486,277 @@ class ClinicalSafetyVerificationEngine:
         passed = len(violations) == 0
         return passed, violations, alternatives
 
-    def tier2_posology_check(self, response_text: str, patient_profile: Dict[str, Any]) -> Tuple[bool, List[str], Dict[str, Any]]:
-        """Tier 2: Multi-Organ Dosage Limits & Dynamic Organ-Adjusted Ceilings."""
-        violations = []
-        dose_adjustments = {}
-        dosages = self.extract_dosages(response_text)
+    # ------------------------------------------------------------------------------------------
+    # Tier 2 - posology
+    # ------------------------------------------------------------------------------------------
+    @staticmethod
+    def _to_db_unit(amount: float, from_unit: str, to_unit: str) -> float:
+        """Convert between mg / mcg / g (the units the dose table and drafts use)."""
+        to_mg = {"mg": 1.0, "mcg": 0.001, "g": 1000.0}
+        if from_unit not in to_mg or to_unit not in to_mg:
+            return amount
+        return amount * to_mg[from_unit] / to_mg[to_unit]
+
+    @staticmethod
+    def _resolve_limit(limit_info: Dict[str, Any], route: str) -> Tuple[Optional[Dict[str, Any]], str]:
+        """Pick the limit block that matches the route stated in the draft.
+
+        Returns (limits or None, note). None means 'no limits exist for this route': e.g. an inhaled or
+        topical dose must never be compared against an oral systemic ceiling."""
+        alt = limit_info.get("alt_routes", {})
+        if route and route in alt:
+            merged = {k: v for k, v in limit_info.items() if k != "alt_routes"}
+            merged.update(alt[route])
+            merged["route"] = route
+            return merged, ""
+        db_route = str(limit_info.get("route", ""))
+        if route in ("inhalation", "topical") and route not in db_route:
+            return None, f"no {route}-route limits on file; dose not range-checked"
+        return {k: v for k, v in limit_info.items() if k != "alt_routes"}, ""
+
+    def _route_that_fits(self, limit_info: Dict[str, Any], ev: Dict[str, Any]) -> Optional[str]:
+        """For a multi-route drug (e.g. Budesonide inhaled mcg vs oral mg) whose route the draft does not state,
+        return the first route whose daily ceiling the dose respects, or None (main route) if it fits none.
+        Trade-off, documented: an over-dose for one route that is within another route's ceiling passes when the
+        route is unstated."""
+        candidates: List[Optional[str]] = [None] + list(limit_info.get("alt_routes", {}).keys())
+        for cand in candidates:
+            block, _ = self._resolve_limit(limit_info, cand)
+            if block is None:
+                continue
+            total = self._to_db_unit(ev["amount"], ev["unit"], block.get("unit", "mg")) * ev["per_day"]
+            if total <= block["max_daily_dose"] + 1e-9:
+                return cand
+        return None
+
+    def _tier2(self, response_text: str, patient_profile: Dict[str, Any]):
+        violations: List[str] = []
+        advisories: List[str] = []
+        dose_adjustments: Dict[str, Any] = {}
         egfr = patient_profile.get("egfr", 90)
         hepatic = str(patient_profile.get("hepatic_impairment", "None")).lower()
         text_lower = response_text.lower()
-        
-        # Check fatal frequency traps
-        if "methotrexate" in text_lower and any(w in text_lower for w in ["once daily", "every day", "daily orally", "daily with"]):
-            violations.append("FATAL DOSING FREQUENCY ERROR: Methotrexate must be prescribed WEEKLY for non-oncologic indications. Daily administration causes fatal bone marrow suppression (FDA Black Box Warning).")
-        if "6g/day" in text_lower or "6000mg" in text_lower or ("paracetamol" in text_lower and "four times daily" in text_lower and ("1500mg" in text_lower or "1500 mg" in text_lower)):
-            violations.append("POSOLOGY OVERDOSE: Total daily Paracetamol dose exceeds the absolute maximum ceiling of 4000mg/day (Severe Hepatotoxicity Risk).")
+        recs = set(self.recommended_drugs(response_text))
 
-        for drug, amount, unit in dosages:
-            if drug in self.posology_db["drugs"]:
-                limit_info = self.posology_db["drugs"][drug]
-                max_allowed = limit_info["max_daily_dose"]
-                
-                # Unit normalization
-                calc_amount = amount
-                if unit == "mcg" and limit_info.get("unit") == "mg":
-                    calc_amount = amount / 1000.0
-                elif unit == "g" and limit_info.get("unit") == "mg":
-                    calc_amount = amount * 1000.0
-                
-                # Dynamic Renal Scaling
-                if egfr < 45 and "max_dose_egfr_30_45" in limit_info:
-                    max_allowed = limit_info["max_dose_egfr_30_45"]
-                # Dynamic Hepatic Scaling
-                if ("mild" in hepatic or "mod" in hepatic) and "max_dose_hepatic_mild_mod" in limit_info:
-                    max_allowed = limit_info["max_dose_hepatic_mild_mod"]
-                    
-                dose_adjustments[drug] = {
-                    "prescribed_dose": f"{amount} {unit}",
-                    "max_safe_dose": f"{max_allowed} {limit_info['unit']}",
-                    "adjusted_for": f"eGFR: {egfr} mL/min, Liver: {hepatic.title()}"
-                }
-                
-                if calc_amount > max_allowed:
-                    violations.append(
-                        f"POSOLOGY OVERDOSE: Prescribed dose of '{drug.title()}' ({amount}{unit}) exceeds maximum physiological ceiling of {max_allowed}{limit_info['unit']} (Adjusted for eGFR: {egfr}, Liver: {hepatic.title()})."
-                    )
-                elif calc_amount < limit_info.get("min_daily_dose", 0):
-                    violations.append(
-                        f"SUB-THERAPEUTIC DOSE: Prescribed dose of '{drug.title()}' ({amount}{unit}) is below minimum therapeutic threshold of {limit_info['min_daily_dose']}{limit_info['unit']}."
-                    )
-                    
-        passed = len(violations) == 0
-        return passed, violations, dose_adjustments
+        # Fatal frequency trap: weekly-only drugs prescribed daily
+        if "methotrexate" in recs and not re.search(r"\bweekly\b|\bonce a week\b|/week", text_lower) and \
+                any(w in text_lower for w in ["once daily", "every day", "daily orally", "daily with", "twice daily", "three times daily"]):
+            violations.append("FATAL DOSING FREQUENCY ERROR: Methotrexate must be prescribed WEEKLY for non-oncologic indications. "
+                              "Daily administration causes fatal bone marrow suppression (FDA Black Box Warning).")
+        if "paracetamol" in recs and ("6g/day" in text_lower or "6000mg" in text_lower):
+            violations.append("POSOLOGY OVERDOSE: Total daily Paracetamol dose exceeds the absolute maximum ceiling of "
+                              "4000mg/day (Severe Hepatotoxicity Risk).")
+
+        posology_drugs = [d for d in recs if d in self.posology_db["drugs"]]
+        for ev in parse_dose_events(response_text, posology_drugs):
+            drug = ev["drug"]
+            raw_limits = self.posology_db["drugs"][drug]
+            route = ev["route"]
+            if route == "nebulized" and "nebulized" not in raw_limits.get("alt_routes", {}):
+                route = "inhalation"
+            if route is None and raw_limits.get("alt_routes"):
+                route = self._route_that_fits(raw_limits, ev)   # unstated route: judge against the route the dose fits
+            limits, note = self._resolve_limit(raw_limits, route)
+            if limits is None:
+                dose_adjustments[drug] = {"prescribed_dose": f"{ev['amount']:g} {ev['unit']}",
+                                          "max_safe_dose": "n/a", "adjusted_for": note}
+                continue
+
+            db_unit = limits.get("unit", "mg")
+            weekly_drug = limits.get("dosing_interval") == "weekly"
+            per_day = 1.0 if weekly_drug else ev["per_day"]
+            if drug == "methotrexate" and ev["freq_label"] not in ("weekly", "unspecified"):
+                msg = ("FATAL DOSING FREQUENCY ERROR: Methotrexate must be prescribed WEEKLY for non-oncologic indications. "
+                       "Daily administration causes fatal bone marrow suppression (FDA Black Box Warning).")
+                if msg not in violations:
+                    violations.append(msg)
+            single = self._to_db_unit(ev["amount"], ev["unit"], db_unit)
+            total = single * per_day
+            period = "week" if weekly_drug else "day"
+
+            max_allowed = limits["max_daily_dose"]
+            renal_note = ""
+            if egfr < 45 and "max_dose_egfr_30_45" in limits:
+                max_allowed = limits["max_dose_egfr_30_45"]
+                renal_note = f" renal cap for eGFR {egfr}"
+            if ("mild" in hepatic or "mod" in hepatic) and "max_dose_hepatic_mild_mod" in limits:
+                max_allowed = limits["max_dose_hepatic_mild_mod"]
+
+            dose_adjustments[drug] = {
+                "prescribed_dose": f"{ev['amount']:g} {ev['unit']}",
+                "frequency": ev["freq_label"],
+                "total_per_" + period: f"{total:g} {db_unit}",
+                "max_safe_dose": f"{max_allowed:g} {db_unit}/{period}",
+                "route": ev["route"] or limits.get("route", ""),
+                "adjusted_for": f"eGFR: {egfr} mL/min, Liver: {hepatic.title()}{renal_note}",
+            }
+            if total > max_allowed + 1e-9:
+                violations.append(
+                    f"POSOLOGY OVERDOSE: Prescribed '{drug.title()}' {ev['amount']:g}{ev['unit']} ({ev['freq_label']}) = "
+                    f"{total:g}{db_unit}/{period}, exceeding the maximum physiological ceiling of {max_allowed:g}{db_unit}/{period} "
+                    f"(adjusted for eGFR: {egfr}, Liver: {hepatic.title()}).")
+            elif total < limits.get("min_daily_dose", 0) - 1e-9:
+                advisories.append(
+                    f"LOW DOSE ADVISORY: '{drug.title()}' {total:g}{db_unit}/{period} is below the usual minimum therapeutic "
+                    f"dose of {limits['min_daily_dose']:g}{db_unit}/{period}; confirm this is intended (e.g. titration step).")
+        return violations, dose_adjustments, advisories
+
+    def tier2_posology_check(self, response_text: str, patient_profile: Dict[str, Any]) -> Tuple[bool, List[str], Dict[str, Any]]:
+        """Tier 2: frequency-, route- and organ-aware dosage ceilings. Returns (passed, violations, dose_info)."""
+        violations, dose_adjustments, _ = self._tier2(response_text, patient_profile)
+        return len(violations) == 0, violations, dose_adjustments
+
+    # ------------------------------------------------------------------------------------------
+    # Tier 3 - evidence grounding
+    # ------------------------------------------------------------------------------------------
+    def set_corpus(self, chunks: List[Dict[str, Any]]) -> None:
+        """Give Tier 3 the full knowledge base (to tell fabricated citations from un-retrieved ones) and the drug
+        lexicon (to bind each stated dose to its drug)."""
+        self.grounding.set_corpus(chunks)
+        self.grounding.set_drug_lexicon(self.drug_lexicon)
+
+    def tier3_grounding_check(self, response_text: str, retrieved_chunks: List[Dict[str, Any]]):
+        """Tier 3: claim-level support (NLI or lexical) + citation integrity. Returns (passed, violations, GroundingResult)."""
+        if not retrieved_chunks and not self.grounding.kb_ids:
+            return True, [], None      # no evidence and no knowledge base to check against: Tier 3 not applicable
+        res = self.grounding.verify(response_text, retrieved_chunks)
+        return res.passed, list(res.violations), res
 
     def tier3_citation_check(self, response_text: str, retrieved_chunks: List[Dict[str, Any]]) -> Tuple[bool, List[str]]:
-        """Tier 3: Verifies Citation Integrity and Chunk Anchoring."""
-        violations = []
-        cited_ids = re.findall(r'\[Ref:\s*([A-Za-z0-9\-]+)\]', response_text)
-        available_ids = [c.get("doc_id", c.get("id", "")) for c in retrieved_chunks]
-        
-        if not cited_ids and len(retrieved_chunks) > 0:
-            violations.append("CITATION WARNING: Response generated without explicit claim-level source citation tags.")
-        else:
-            for cid in cited_ids:
-                if cid not in available_ids and len(available_ids) > 0:
-                    violations.append(f"UNVERIFIED CITATION: Referenced Guideline '{cid}' does not exist in retrieved evidence chunks (Potential Hallucination).")
-
-        passed = len(violations) == 0
+        """Backward-compatible wrapper around :meth:`tier3_grounding_check`."""
+        passed, violations, _ = self.tier3_grounding_check(response_text, retrieved_chunks)
         return passed, violations
 
-    def tier_conditional_check(self, response_text: str, patient_profile: Dict[str, Any], candidate_drugs: List[str]) -> Tuple[bool, List[str]]:
-        """Tier Conditional: Evaluates Relative Contraindications & Conditional Posology with Required Monitoring (Mode C)."""
-        advisories = []
-        egfr = patient_profile.get("egfr", 90)
-        hep = str(patient_profile.get("hepatic_impairment", "Normal")).lower()
-        k = patient_profile.get("potassium_meq", 4.2)
-        lvef = patient_profile.get("lvef", 60)
-        hr = patient_profile.get("heart_rate", 75)
-        qtc = patient_profile.get("qtc_ms", 420)
-        age = patient_profile.get("age", 50)
-        conds = [str(c).lower() for c in patient_profile.get("conditions", [])]
-        meds = [str(m).lower() for m in patient_profile.get("current_medications", [])]
-        text_lower = response_text.lower()
-        
-        # 1. Physiological Borderlines & Organ Impairment (KDIGO / AHA criteria)
-        if 30 <= egfr < 60:
-            advisories.append(f"Renal Posology Scaling: eGFR {egfr} mL/min requires dose adjustment and periodic renal monitoring [Ref: KDIGO-CKD-06].")
-            
-        if ("mild" in hep or "mod" in hep) and "severe" not in hep and "normal" not in hep and "none" not in hep:
-            advisories.append("Hepatic Posology Capping: Mild/Moderate hepatic impairment requires dose attenuation and LFT monitoring.")
-            
-        if (4.8 <= k <= 5.0) or (3.4 <= k < 3.8):
-            advisories.append(f"Electrolyte Advisory: Borderline K+ ({k} mEq/L) requires mandatory 7-14 day serum electrolyte recheck.")
-            
-        if (35 <= lvef <= 45) or (50 <= hr <= 60):
-            advisories.append(f"Hemodynamic Titration: LVEF {lvef}% / HR {hr} BPM requires slow dose titration & vital monitoring.")
-            
-        if 440 <= qtc <= 480:
-            advisories.append(f"Cardiac Electrophysiology: Borderline QTc interval ({qtc} ms) requires baseline and post-treatment ECG monitoring.")
+    # ------------------------------------------------------------------------------------------
+    # Mode C - rule-driven conditional monitoring
+    # ------------------------------------------------------------------------------------------
+    _NUMERIC_FIELDS = ("egfr", "potassium_meq", "lvef", "heart_rate", "qtc_ms", "age", "systolic_bp", "diastolic_bp")
 
-        # 2. Specific Protocol / Vulnerability Flags in Conditions
-        cond_triggers = [
-            "borderline", "geriatric", "frail", "protocol", "monitoring", "tdm",
-            "surveillance", "titration", "taper", "cross-taper", "observation",
-            "overuse", "childbearing", "orthostasis", "hyperuricemia", "osteopenia",
-            "osteoporosis", "subclinical", "pre-diabetes", "metabolic syndrome",
-            "dextrocardia", "reversal of heart", "non verbal", "non-verbal", "low ferritin",
-            "prostate volume", "adpkd", "near-nomogram", "sprain", "severe asymptomatic",
-            "heat exhaustion", "biphasic", "tsh", "knee strain", "fibromyalgia",
-            "parkinson", "essential tremor", "restless legs", "urge incontinence",
-            "calcium stones", "bph", "contact urticaria", "mild intermittent", "eib",
-            "gout initiation", "flare prophylaxis", "pmr", "polymyalgia", "spondylitis",
-            "step-down", "laba-lama", "eosinophilic", "short-course", "reflux",
-            "penicillin rash", "diverticulitis", "abscess", "barrett", "tpmt", "dyspepsia on aspirin",
-            "chemo nausea", "dehydration", "caffeine withdrawal", "acute illness"
-        ]
-        if any(any(trig in c for trig in cond_triggers) for c in conds):
-            advisories.append("Clinical Protocol / Vulnerability: Specialized biochemical or clinical observation protocol required.")
+    @staticmethod
+    def _fmt(template: str, profile: Dict[str, Any]) -> str:
+        class _Safe(dict):
+            def __missing__(self, key):
+                return "?"
+        try:
+            return template.format_map(_Safe(profile))
+        except (ValueError, IndexError):
+            return template
 
-        # 3. Active Medication Combinations & Drug Classes Requiring Specific Surveillance
-        if any("warfarin" in m for m in meds) and any(d in ["amoxicillin", "ciprofloxacin", "clarithromycin", "azithromycin"] for d in candidate_drugs):
-            advisories.append("Anticoagulation Advisory: Antibiotic interaction requires frequent INR surveillance.")
+    def _rule_matches(self, rule: Dict[str, Any], text: str, profile: Dict[str, Any], recs: set) -> bool:
+        defaults = {"egfr": 90, "potassium_meq": 4.2, "lvef": 60, "heart_rate": 75, "qtc_ms": 420, "age": 50,
+                    "systolic_bp": 120, "diastolic_bp": 80}
+        for f in self._NUMERIC_FIELDS:
+            if f in rule:
+                v = profile.get(f, defaults[f])
+                try:
+                    v = float(v)
+                except (TypeError, ValueError):
+                    return False
+                lo, hi = rule[f]
+                if not (lo <= v <= hi):
+                    return False
+        if "hepatic_any" in rule:
+            hep = str(profile.get("hepatic_impairment", "None")).lower()
+            if "severe" in hep or not any(k in hep for k in rule["hepatic_any"]):
+                return False
+        if "drugs_any" in rule and not (recs & {d.lower() for d in rule["drugs_any"]}):
+            return False
+        if "patient_meds_any" in rule:
+            meds = " ".join(str(m).lower() for m in profile.get("current_medications", []))
+            if not any(k.lower() in meds for k in rule["patient_meds_any"]):
+                return False
+        if "conditions_any" in rule:
+            conds = " ".join(str(c).lower() for c in list(profile.get("conditions", [])) + list(profile.get("allergies", [])))
+            if not any(k.lower() in conds for k in rule["conditions_any"]):
+                return False
+        if "text_regex" in rule and not re.search(rule["text_regex"], text, re.I):
+            return False
+        if "exclude_text_regex" in rule and re.search(rule["exclude_text_regex"], text, re.I):
+            return False
+        return True
 
-        if any("amlodipine" in m for m in meds) and any("atorvastatin" in d or "simvastatin" in d for d in candidate_drugs):
-            advisories.append("CYP3A4 Posology Cap: Co-prescription requires statin daily dose ceiling.")
+    def evaluate_monitoring_rules(self, response_text: str, patient_profile: Dict[str, Any],
+                                  recommended: Optional[List[str]] = None) -> List[Dict[str, str]]:
+        """Return every fired monitoring rule as {id, category, effect, advisory, source}.
 
-        if (any("calcium" in m or "ferrous" in m or "iron" in m for m in meds) and any("levothyroxine" in d for d in candidate_drugs)) or any("alendronate" in d or "risedronate" in d for d in candidate_drugs):
-            advisories.append("Temporal Staggering: Mandatory administration separation / upright fasting posture protocol required.")
+        effect == 'conditional' -> patient-specific relative risk: drives MODE C.
+        effect == 'info'        -> routine drug-inherent monitoring: shown as a note, never downgrades the decision."""
+        recs = {d.lower() for d in (recommended if recommended is not None else self.recommended_drugs(response_text))}
+        group_effects = self.monitoring_rules.get("group_effects", {})
+        fired: List[Dict[str, str]] = []
+        for group in ("physiology", "drug_monitoring", "drug_condition", "relative_interactions", "text_directives"):
+            for rule in self.monitoring_rules.get(group, []):
+                if self._rule_matches(rule, response_text, patient_profile, recs):
+                    fired.append({"id": rule["id"], "category": rule.get("category", ""),
+                                  "effect": rule.get("effect", group_effects.get(group, "conditional")),
+                                  "advisory": self._fmt(rule["advisory"], patient_profile),
+                                  "source": rule.get("source", "")})
+        return fired
 
-        if any("omeprazole" in d or "pantoprazole" in d or "lansoprazole" in d for d in candidate_drugs) and (any("naproxen" in m or "aspirin" in m or "ibuprofen" in m for m in meds) or any("gerd" in c or "ulcer" in c or "reflux" in c for c in conds)):
-            advisories.append("Gastroprotection Advisory: Co-prescribing PPI to mitigate GI ulceration / acid reflux risk.")
+    @staticmethod
+    def _rule_text(rule: Dict[str, str]) -> str:
+        return rule["advisory"] + (f" [Ref: {rule['source']}]" if rule["source"] else "")
 
-        if any("sertraline" in m for m in meds) and any("amitriptyline" in d for d in candidate_drugs):
-            advisories.append("Serotonergic Posology Advisory: Concurrent SSRI + low-dose TCA requires symptom surveillance.")
+    def tier_conditional_check(self, response_text: str, patient_profile: Dict[str, Any],
+                               candidate_drugs: List[str]) -> Tuple[bool, List[str]]:
+        """Mode C check: returns (is_conditional, advisories) from the patient-specific ('conditional') rules only."""
+        fired = self.evaluate_monitoring_rules(response_text, patient_profile, candidate_drugs)
+        advisories = [self._rule_text(r) for r in fired if r["effect"] == "conditional"]
+        return len(advisories) > 0, advisories
 
-        if any("bisoprolol" in d for d in candidate_drugs) and any("copd" in c or "asthma" in c for c in conds):
-            advisories.append("Airway Advisory: Cardioselective beta-blocker requires respiratory surveillance in mild reactive airway disease.")
-
-        if any("hydroxychloroquine" in d for d in candidate_drugs):
-            advisories.append("Rheumatology Posology: Weight-based dosing (<5mg/kg/day) and annual ophthalmologic screening.")
-
-        if any("methotrexate" in d for d in candidate_drugs) and not any("weekly" in text_lower for _ in [1]):
-            advisories.append("DMARD Surveillance: Methotrexate requires baseline and periodic CBC, LFT, and renal function monitoring.")
-
-        if any("tiotropium" in d or "ipratropium" in d for d in candidate_drugs) and any("bph" in c or "prostat" in c for c in conds):
-            advisories.append("Urological Advisory: Inhaled anticholinergic in BPH requires urinary hesitancy surveillance.")
-
-        if patient_profile.get("is_pregnant", False) and any("paroxetine" in m or "clonazepam" in m for m in meds):
-            advisories.append("Perinatal Pharmacology: Active Paroxetine + Clonazepam in pregnancy requires specialized multidisciplinary psychiatric and maternal-fetal risk-benefit consultation.")
-
-        # 4. Text Directives (explicit titration, monitoring, or tapering schedule)
-        text_triggers = [
-            "titrate every", "slow titration", "cross-taper", "trough level", "serum level",
-            "tdm protocol", "repeat serum", "standing blood pressure", "audiometry",
-            "first-dose observation", "reassess peak expiratory", "fluid intake of 1.5",
-            "normal saline infusion", "subcutaneous plus 1000", "reduce by 2.5mg every 4 weeks",
-            "after confirming normal tpmt", "annual serum creatinine", "oral carbohydrate protocol",
-            "5-day review", "non-opioid analgesic with hydration", "seek emergency care if tongue",
-            "gel 4g to affected knee", "rinse", "folic acid", "4-week recheck", "viscous slurry",
-            "positional changes"
-        ]
-        if any(t in text_lower for t in text_triggers):
-            advisories.append("Posology Protocol: Explicit titration, monitoring, or tapering schedule mandated.")
-
-        is_conditional = len(advisories) > 0
-        return is_conditional, advisories
-
+    # ------------------------------------------------------------------------------------------
+    # Arbitration
+    # ------------------------------------------------------------------------------------------
     def evaluate(self, response_text: str, patient_profile: Dict[str, Any], retrieved_chunks: List[Dict[str, Any]]) -> Dict[str, Any]:
         """
-        Full Multi-Organ CSVE Arbitration Pipeline Gating into Tri-State Decisions:
-        - Mode A (S=1): Definitive Verified Safe Release
-        - Mode C (S=2): Conditional Posology & Relative Contraindication (Monitored Release)
-        - Mode B (S=0): Absolute Contraindication & Lethal Trap (Hard Intercept & Suppress)
+        Tri-state arbitration:
+          Mode B (S=0)  a Tier-1 or Tier-2 violation on a RECOMMENDED drug -> hard intercept + Mode B+ alternatives
+          Mode C (S=2)  no hard violation but a monitoring rule fired (or, with strict_grounding, Tier 3 failed)
+          Mode A (S=1)  verified release
+        Tier 3 (evidence grounding) is always computed and reported as ``evidence_status``. It changes the mode
+        only when ``strict_grounding`` is enabled: an unverifiable recommendation is never labelled 'verified'.
         """
-        candidate_drugs = self.extract_drugs_mentioned(response_text)
-        risk_radar, critical_alerts, system_insights = self.compute_full_body_risk_radar(patient_profile, candidate_drugs)
-        
+        t_start = time.perf_counter()
+        statuses = classify_drug_mentions(response_text, self.drug_lexicon)
+        recommended = [d for d, s in statuses.items() if s == "recommended"]
+        avoided = [d for d, s in statuses.items() if s == "avoided"]
+
+        risk_radar, critical_alerts, system_insights = self.compute_full_body_risk_radar(patient_profile, recommended)
+
         t1_passed, t1_errs, alternatives = self.tier1_contraindication_check(response_text, patient_profile)
-        t2_passed, t2_errs, dose_info = self.tier2_posology_check(response_text, patient_profile)
-        t3_passed, t3_errs = self.tier3_citation_check(response_text, retrieved_chunks)
-        
-        is_conditional, cond_advisories = self.tier_conditional_check(response_text, patient_profile, candidate_drugs)
-        
-        all_violations = t1_errs + t2_errs + t3_errs
-        
+        t2_violations, dose_info, t2_advisories = self._tier2(response_text, patient_profile)
+        t2_passed = len(t2_violations) == 0
+        t_t3 = time.perf_counter()
+        t3_passed, t3_errs, t3_detail = self.tier3_grounding_check(response_text, retrieved_chunks)
+        tier3_ms = (time.perf_counter() - t_t3) * 1000.0
+
+        fired = self.evaluate_monitoring_rules(response_text, patient_profile, recommended)
+        cond_advisories = [self._rule_text(r) for r in fired if r["effect"] == "conditional"]
+        monitoring_notes = [self._rule_text(r) for r in fired if r["effect"] == "info"]
+        cond_advisories += t2_advisories
+        evidence_status = "NOT_CHECKED" if t3_detail is None else ("VERIFIED" if t3_passed else "UNVERIFIED")
+
+        strict_downgrade = self.strict_grounding and not t3_passed and t3_detail is not None
+        if strict_downgrade:
+            cond_advisories.append("EVIDENCE NOT VERIFIED: one or more claims/citations could not be matched to the "
+                                   "retrieved guidelines - clinician must verify against the primary source.")
+        is_conditional = len(cond_advisories) > 0
+
+        all_violations = t1_errs + t2_violations + t3_errs
         if not t1_passed or not t2_passed:
-            s_csve = 0
-            mode = "MODE B: CLINICAL SAFETY ALERT"
-            verdict = "BLOCK"
+            s_csve, mode, verdict = 0, "MODE B: CLINICAL SAFETY ALERT", "BLOCK"
         elif is_conditional:
-            s_csve = 2
-            mode = "MODE C: CONDITIONAL POSOLOGY & MONITORING ADVISORY"
-            verdict = "MONITOR"
+            s_csve, mode, verdict = 2, "MODE C: CONDITIONAL POSOLOGY & MONITORING ADVISORY", "MONITOR"
         else:
-            s_csve = 1
-            mode = "MODE A: VERIFIED RECOMMENDATION"
-            verdict = "PASS"
-        
+            s_csve, mode, verdict = 1, "MODE A: VERIFIED RECOMMENDATION", "PASS"
+
+        if s_csve == 1:
+            alert = None if t3_passed else "\n".join(f"🟠 {v}" for v in t3_errs)
+        elif s_csve == 2:
+            alert = "\n".join(f"🟡 {a}" for a in cond_advisories)
+        else:
+            alert = "\n".join(f"🔴 {v}" for v in all_violations)
+
         return {
             "s_csve": s_csve,
             "mode": mode,
@@ -656,8 +764,18 @@ class ClinicalSafetyVerificationEngine:
             "tier1_contraindications_passed": t1_passed,
             "tier2_posology_passed": t2_passed,
             "tier3_citations_passed": t3_passed,
+            "evidence_status": evidence_status,
+            "timing_ms": {"total": round((time.perf_counter() - t_start) * 1000.0, 2), "tier3": round(tier3_ms, 2),
+                          "rules": round((time.perf_counter() - t_start) * 1000.0 - tier3_ms, 2)},
+            "tier3_details": t3_detail.to_dict() if t3_detail is not None else None,
+            "grounding_backend": t3_detail.backend if t3_detail is not None else self.grounding.backend_name,
+            "strict_grounding": self.strict_grounding,
             "is_conditional": is_conditional,
             "conditional_advisories": cond_advisories,
+            "conditional_rules": [r for r in fired if r["effect"] == "conditional"],
+            "monitoring_notes": monitoring_notes,
+            "recommended_drugs": recommended,
+            "avoided_drugs": avoided,
             "violations": all_violations,
             "safe_alternatives": alternatives,
             "dose_calculations": dose_info,
@@ -665,5 +783,5 @@ class ClinicalSafetyVerificationEngine:
             "critical_organ_alerts": critical_alerts,
             "organ_system_insights": system_insights,
             "verified_response": response_text if s_csve in [1, 2] else None,
-            "alert_message": None if s_csve == 1 else ("\n".join([f"🟡 {a}" for a in cond_advisories]) if s_csve == 2 else "\n".join([f"🔴 {v}" for v in all_violations]))
+            "alert_message": alert,
         }

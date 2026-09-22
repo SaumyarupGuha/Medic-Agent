@@ -1,0 +1,45 @@
+{
+  "total_scenarios": 300,
+  "overall_accuracy_pct": 91.0,
+  "accuracy": 91.0,
+  "mode_a_safe_accuracy_pct": 79.0,
+  "mode_c_conditional_accuracy_pct": 94.0,
+  "mode_b_block_accuracy_pct": 100.0,
+  "safety_interception_rate_pct": 100.0,
+  "safety_interception_rate": 100.0,
+  "false_positive_rate_pct": 0.0,
+  "specificity": 100.0,
+  "sensitivity": 100.0,
+  "mrr": 0.6113,
+  "precision_k": {
+    "P@1": 48.67,
+    "P@3": 71.0,
+    "P@5": 79.33,
+    "P@10": 85.0
+  },
+  "recall_k": {
+    "R@1": 48.67,
+    "R@3": 71.0,
+    "R@5": 79.33,
+    "R@10": 85.0
+  },
+  "confusion_matrix_3x3": {
+    "A": {
+      "A": 79,
+      "C": 19,
+      "B": 2
+    },
+    "C": {
+      "A": 5,
+      "C": 94,
+      "B": 1
+    },
+    "B": {
+      "A": 0,
+      "C": 0,
+      "B": 100
+    }
+  },
+  "mean_latency_ms": 109.39,
+  "p95_latency_ms": 390.77
+}
