@@ -32,7 +32,14 @@ except ImportError:
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _DEFAULT_CACHE = os.path.join(_HERE, "..", "data", "cache", "llm_drafts.json")
 _GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"]   # override with GEMINI_MODEL
+DEFAULT_GEMINI_MODELS = [
+    "gemini-flash-latest",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-flash",
+]   # override with GEMINI_MODEL
 _GEMINI_LIST_URL = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"
 
 
