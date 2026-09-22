@@ -12,7 +12,7 @@ import os
 import json
 import time
 import re
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Tuple, Optional
 
 try:
     from .ingestion import KnowledgeIngestionPipeline
@@ -38,15 +38,25 @@ _get_gemini_key = get_gemini_key  # backward-compatible alias
 class MedicalRAGCSVEPipeline:
     """Parse -> Retrieve -> Generate -> Verify.
 
-    retrieval_strategy: 'auto' | 'bm25' | 'dense' | 'hybrid' | 'hybrid+rerank'   (see retrieval.py)
-    llm:                'auto' (Gemini if a key exists, else the labelled template fallback) | 'gemini' | 'mock' |
-                        'none' | an object exposing ``generate(prompt) -> LLMResult``
-    strict_grounding:   forwarded to the CSVE (an unverifiable draft cannot be released as MODE A)
+    retrieval_strategy:      'auto' | 'bm25' | 'dense' | 'hybrid' | 'hybrid+rerank'   (see retrieval.py)
+    llm:                     'auto' (Gemini if a key exists, else the labelled template fallback) | 'gemini' | 'mock' |
+                             'none' | an object exposing ``generate(prompt) -> LLMResult``
+    strict_grounding:        forwarded to the CSVE (an unverifiable draft cannot be released as MODE A)
+    min_retrieval_confidence: coverage-abstention gate (credit: Tapan Batla) - if the top-1 DENSE cosine
+                             similarity for the query is below this, an LLM-generated draft is not attempted;
+                             the pipeline returns an ABSTAIN result instead. Deliberately scored against a
+                             dedicated dense-only lookup, not ``retrieval_scores[0]``: the latter can be an RRF
+                             fusion score (~0.01-0.05) whenever query decomposition fires, which is not on the
+                             same 0-1 scale a cosine-similarity threshold assumes. Set to None to disable (no
+                             calibrated confidence exists in BM25-only/offline mode, so the gate auto-disables
+                             then regardless of this setting). Never gates a caller-supplied ``candidate_draft``
+                             (the scripted benchmark and the ablation always supply one, so they are unaffected).
     """
 
     def __init__(self, data_dir: str = None, use_llm: bool = True, retrieval_strategy: str = "auto",
                  llm: Any = "auto", strict_grounding: bool = False, grounding_config=None,
-                 cache_dir: str = None, chunk_size: int = None, chunk_overlap: int = None):
+                 cache_dir: str = None, chunk_size: int = None, chunk_overlap: int = None,
+                 min_retrieval_confidence: Optional[float] = 0.58):
         if data_dir is None:
             candidate_1 = os.path.join(os.path.dirname(__file__), "..", "data", "guidelines")
             candidate_2 = os.path.join(os.path.dirname(__file__), "data", "guidelines")
@@ -59,6 +69,7 @@ class MedicalRAGCSVEPipeline:
                 data_dir = candidate_3
 
         self.data_dir = data_dir
+        self.min_retrieval_confidence = min_retrieval_confidence
         ing_kwargs = {k: v for k, v in (("chunk_size", chunk_size), ("chunk_overlap", chunk_overlap)) if v}
         self.ingestion = KnowledgeIngestionPipeline(os.path.join(data_dir, "clinical_knowledge_base.json"), **ing_kwargs)
         self.chunks = self.ingestion.load_and_chunk_all()
@@ -152,6 +163,63 @@ class MedicalRAGCSVEPipeline:
         retrieval_scores = [item[1] for item in retrieval_results]
         retrieval_ms = (time.time() - t_r0) * 1000.0
 
+        # Coverage-abstention gate (credit: Tapan Batla). Confidence is a DEDICATED dense-only top-1 cosine
+        # similarity for the primary query - not retrieval_scores[0], which can be an RRF fusion score (~0.01-0.05)
+        # whenever query decomposition fires and is not comparable to a 0-1 similarity threshold. Auto-disables
+        # when no dense backend is available (BM25/offline mode has no calibrated confidence signal) or when a
+        # draft was supplied by the caller (scripted benchmark / ablation are never gated).
+        retrieval_confidence = None
+        if self.min_retrieval_confidence is not None and candidate_draft is None:
+            dense_hit = self.vector_store.search_dense(query, 1)
+            if dense_hit:
+                retrieval_confidence = round(float(dense_hit[0][1]), 4)
+
+        if retrieval_confidence is not None and retrieval_confidence < self.min_retrieval_confidence:
+            candidate_draft = (
+                f"ABSTAIN: Insufficient Clinical Guideline Coverage. "
+                f"Top semantic retrieval similarity ({retrieval_confidence}) is below the safe clinical threshold "
+                f"({self.min_retrieval_confidence:.2f}). To protect patient safety and prevent ungrounded "
+                f"hallucination, the system abstains from generating a pharmacological recommendation. Please "
+                f"consult institutional clinical protocols, the British National Formulary (BNF), or UpToDate directly."
+            )
+            t_c0 = time.time()
+            csve_output = self.csve.evaluate(candidate_draft, patient_profile, retrieved_chunks)
+            csve_ms = (time.time() - t_c0) * 1000.0
+            csve_output["mode"] = "MODE ABSTAIN: INSUFFICIENT GUIDELINE COVERAGE"
+            csve_output["verdict"] = "ABSTAIN"
+            csve_output["coverage_abstention"] = True
+            csve_output["retrieval_confidence"] = retrieval_confidence
+            csve_output["confidence_threshold"] = self.min_retrieval_confidence
+            abstain_msg = (f"Safety Abstention Gate: Query semantic similarity ({retrieval_confidence}) is below "
+                          f"safe threshold ({self.min_retrieval_confidence:.2f}). Autonomous recommendation suppressed.")
+            csve_output.setdefault("conditional_advisories", []).insert(0, abstain_msg)
+            csve_output["advisories"] = csve_output["conditional_advisories"]
+
+            total_ms = (time.time() - t_start) * 1000.0
+            return {
+                "query": query,
+                "patient_profile": patient_profile,
+                "retrieved_chunks": retrieved_chunks,
+                "retrieval_scores": retrieval_scores,
+                "retrieval_info": retrieval_info,
+                "candidate_draft": candidate_draft,
+                "draft_source": "abstained",
+                "llm_error": "",
+                "csve_result": csve_output,
+                "latency_ms": round(total_ms, 2),
+                "is_abstained": True,
+                "timing": {
+                    "parse_ms": round(parse_ms, 2),
+                    "retrieval_ms": round(retrieval_ms, 2),
+                    "gemini_ms": 0.0,
+                    "csve_ms": round(csve_ms, 2),
+                    "total_ms": round(total_ms, 2),
+                    "pipeline_architecture": "Evidence-Grounded RAG + Decoupled CSVE Gate + Coverage Abstention",
+                    "retrieval_backend": self.retrieval_backend,
+                    "grounding_backend": self.grounding_backend,
+                },
+            }
+
         t_g0 = time.time()
         if candidate_draft is None:
             gen = self.generate_llm_draft(query, patient_profile, retrieved_chunks, use_evidence=use_evidence)
@@ -163,6 +231,9 @@ class MedicalRAGCSVEPipeline:
         t_c0 = time.time()
         csve_output = self.csve.evaluate(candidate_draft, patient_profile, retrieved_chunks)
         csve_ms = (time.time() - t_c0) * 1000.0
+        csve_output["coverage_abstention"] = False
+        csve_output["retrieval_confidence"] = retrieval_confidence
+        csve_output["confidence_threshold"] = self.min_retrieval_confidence
 
         total_ms = (time.time() - t_start) * 1000.0
         return {
@@ -176,6 +247,7 @@ class MedicalRAGCSVEPipeline:
             "llm_error": llm_error,
             "csve_result": csve_output,
             "latency_ms": round(total_ms, 2),
+            "is_abstained": False,
             "timing": {
                 "parse_ms": round(parse_ms, 2),
                 "retrieval_ms": round(retrieval_ms, 2),

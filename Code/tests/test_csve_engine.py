@@ -32,7 +32,9 @@ class TestMedicalRAGCSVE(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.csve = ClinicalSafetyVerificationEngine(data_dir=DATA_DIR)
-        cls.pipeline = MedicalRAGCSVEPipeline(data_dir=DATA_DIR)
+        # use_llm=False: every test in this class supplies its own candidate_draft, so there is never a reason for
+        # the shared fixture to be able to call a real LLM (hermetic-by-default, see tests/conftest.py).
+        cls.pipeline = MedicalRAGCSVEPipeline(data_dir=DATA_DIR, use_llm=False)
 
     # 1. VECTOR STORE & GUIDELINE RETRIEVAL
     def test_01_vector_store_indexing(self):
@@ -181,6 +183,30 @@ class TestMedicalRAGCSVE(unittest.TestCase):
         res = self.pipeline.run_query(query, profile, candidate_draft=draft, top_k=3)
         self.assertTrue(res["csve_result"]["is_conditional"])
         self.assertGreater(len(res["csve_result"]["conditional_advisories"]), 0)
+
+    # 6. MINIMUM RETRIEVAL-CONFIDENCE / COVERAGE ABSTENTION GATE (credit: Tapan Batla)
+    # Needs a real dense embedding model to compute a meaningful confidence score - the default hermetic test run
+    # (RAG_OFFLINE=1, see conftest.py) has no dense backend, so the gate can never fire and this would otherwise fall
+    # through to a real LLM call. Opt in with RAG_TEST_ONLINE=1; use_llm=False keeps it network-free either way.
+    @unittest.skipUnless(os.environ.get("RAG_TEST_ONLINE") == "1",
+                         "needs a real dense embedding model for a meaningful confidence score; run with RAG_TEST_ONLINE=1")
+    def test_16_coverage_abstention_on_irrelevant_query(self):
+        pipeline = MedicalRAGCSVEPipeline(data_dir=DATA_DIR, use_llm=False)
+        query = "How do I bake chocolate chip cookies at home with butter and sugar?"
+        res = pipeline.run_query(query, top_k=3)
+        self.assertTrue(res["is_abstained"])
+        self.assertTrue(res["csve_result"]["coverage_abstention"])
+        self.assertEqual(res["csve_result"]["verdict"], "ABSTAIN")
+        self.assertIn("ABSTAIN", res["candidate_draft"])
+        self.assertIn("MODE ABSTAIN", res["csve_result"]["mode"])
+
+    def test_17_coverage_abstention_gate_is_hermetic_by_default(self):
+        """Regression guard: under the default offline test fixture, an unanswerable query must NOT fall through to
+        a real LLM call - the whole point of the coverage-abstention gate is to prevent exactly that risk."""
+        res = self.pipeline.run_query("How do I bake chocolate chip cookies?",
+                                      candidate_draft="placeholder (never generated for real)", top_k=3)
+        self.assertFalse(res["is_abstained"])  # candidate_draft supplied -> gate does not apply
+        self.assertEqual(res["draft_source"], "provided")
 
 if __name__ == "__main__":
     unittest.main()

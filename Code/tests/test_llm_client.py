@@ -253,3 +253,22 @@ def test_working_model_is_promoted_so_failed_ones_are_not_retried(monkeypatch, t
 def test_model_ranking_prefers_newer_then_lite():
     ranked = sorted(["gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"], key=GeminiClient._rank_model)
     assert ranked == ["gemini-3.7-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]
+
+
+# ---- coverage-abstention gate (credit: Tapan Batla, ported to a stable dense-only confidence signal) --------
+def test_abstention_gate_never_fires_on_a_supplied_draft():
+    p = MedicalRAGCSVEPipeline(use_llm=False, min_retrieval_confidence=0.99)  # threshold that would abstain on anything
+    r = p.run_query("q", {"age": 50}, candidate_draft="Initiate Lisinopril 10mg once daily [Ref: NICE-HTN-01].", top_k=3)
+    assert r["is_abstained"] is False
+
+
+def test_abstention_gate_auto_disables_offline():
+    p = MedicalRAGCSVEPipeline(use_llm=False, min_retrieval_confidence=0.99)   # RAG_OFFLINE=1 in conftest -> BM25 only
+    r = p.run_query("hypertension treatment", {"age": 50}, candidate_draft=None, top_k=3)
+    assert r["is_abstained"] is False and r["csve_result"]["retrieval_confidence"] is None
+
+
+def test_abstention_gate_disabled_via_none():
+    p = MedicalRAGCSVEPipeline(use_llm=False, min_retrieval_confidence=None)
+    r = p.run_query("q", {"age": 50}, candidate_draft=None, top_k=3)
+    assert r["is_abstained"] is False

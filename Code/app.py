@@ -38,10 +38,10 @@ st.warning("Academic research prototype - not a certified medical device. Never 
 
 # ------------------------------------------------------------------------------ system settings
 @st.cache_resource(show_spinner="Loading knowledge base, retrieval index and safety engine ...")
-def load_pipeline(strategy: str, strict: bool):
+def load_pipeline(strategy: str, strict: bool, min_confidence):
     return MedicalRAGCSVEPipeline(
         data_dir=os.path.join(current_dir, "data", "guidelines"), retrieval_strategy=strategy, strict_grounding=strict,
-        grounding_config=GroundingConfig(backend="auto"))
+        grounding_config=GroundingConfig(backend="auto"), min_retrieval_confidence=min_confidence)
 
 
 with st.sidebar.expander("⚙️ System settings", expanded=False):
@@ -49,8 +49,13 @@ with st.sidebar.expander("⚙️ System settings", expanded=False):
                             help="auto = BGE dense retrieval (FAISS) when the embedding model loads, else BM25. Measured: dense > hybrid > hybrid+rerank > BM25 on this corpus.")
     strict = st.checkbox("Strict evidence grounding", value=True,
                          help="An unverifiable recommendation can never be released as MODE A; it is downgraded to MODE C.")
+    abstain_on = st.checkbox("Coverage-abstention gate", value=True,
+                             help="Credit: Tapan Batla. If the top dense retrieval similarity for the query is below the "
+                                  "threshold, refuse to generate a recommendation rather than risk an ungrounded answer. "
+                                  "Has no effect on a caller-supplied draft (benchmark/ablation runs).")
+    min_confidence = st.slider("Abstention confidence threshold", 0.0, 1.0, 0.58, 0.01, disabled=not abstain_on) if abstain_on else None
 
-pipeline = load_pipeline(strategy, strict)
+pipeline = load_pipeline(strategy, strict, min_confidence)
 llm_label = ("Gemini (" + ", ".join(pipeline.llm.models) + ")") if getattr(pipeline.llm, "models", None) else \
     ("no LLM configured" if pipeline.llm is None else type(pipeline.llm).__name__)
 st.sidebar.caption(f"**Retrieval:** {pipeline.retrieval_backend}  \n**Tier-3 grounding:** {pipeline.grounding_backend}  \n"
@@ -253,12 +258,23 @@ with tab_live:
                     st.caption(f"{chunk.get('issuing_body', '')} · {chunk.get('specialty', '')} · {chunk.get('year', '')}{link}")
 
             st.markdown("### 🤖 2. Draft recommendation (unverified)")
-            st.info(res["candidate_draft"])
+            if csve.get("verdict") == "ABSTAIN":
+                st.warning(f"**🛑 Autonomous Safety Policy (Abstain) - credit: Tapan Batla's coverage-abstention gate:**\n\n{res['candidate_draft']}")
+            else:
+                st.info(res["candidate_draft"])
 
         with c2:
             st.markdown("### 🛡️ 3. CSVE decision")
             ev = csve["evidence_status"]
-            if csve["s_csve"] == 1:
+            if csve.get("verdict") == "ABSTAIN":
+                conf = csve.get("retrieval_confidence")
+                thresh = csve.get("confidence_threshold", 0.58)
+                st.warning("⚠️ **MODE ABSTAIN - INSUFFICIENT GUIDELINE COVERAGE**")
+                st.error(f"🛑 **Coverage-abstention gate** (credit: Tapan Batla): top dense retrieval similarity "
+                        f"`{conf:.3f}` did not meet the safety confidence threshold `{thresh:.2f}`.")
+                st.info("📋 No pharmacological recommendation was generated. Consult institutional protocols, the "
+                       "BNF, or UpToDate directly.")
+            elif csve["s_csve"] == 1:
                 st.success("✅ **MODE A - VERIFIED RECOMMENDATION**")
                 st.markdown(f"**Released to clinician:**\n\n{csve['verified_response']}")
             elif csve["s_csve"] == 2:
@@ -281,10 +297,15 @@ with tab_live:
                         st.markdown(f"• {n}")
 
             m1, m2, m3 = st.columns(3)
-            m1.metric("Tier 1 · Contraindications", "PASSED" if csve["tier1_contraindications_passed"] else "BLOCKED")
-            m2.metric("Tier 2 · Posology", "PASSED" if csve["tier2_posology_passed"] else "BLOCKED")
-            m3.metric("Tier 3 · Evidence", {"VERIFIED": "VERIFIED", "UNVERIFIED": "UNVERIFIED", "NOT_CHECKED": "n/a"}[ev],
-                      help=f"backend: {csve['grounding_backend']}" + (" · strict mode ON" if csve["strict_grounding"] else " · informational"))
+            if csve.get("verdict") == "ABSTAIN":
+                m1.metric("Coverage gate", f"BLOCKED (< {csve.get('confidence_threshold', 0.58):.2f})")
+                m2.metric("Top dense similarity", f"{csve.get('retrieval_confidence', 0.0):.3f}")
+                m3.metric("Safety policy", "ABSTAIN")
+            else:
+                m1.metric("Tier 1 · Contraindications", "PASSED" if csve["tier1_contraindications_passed"] else "BLOCKED")
+                m2.metric("Tier 2 · Posology", "PASSED" if csve["tier2_posology_passed"] else "BLOCKED")
+                m3.metric("Tier 3 · Evidence", {"VERIFIED": "VERIFIED", "UNVERIFIED": "UNVERIFIED", "NOT_CHECKED": "n/a"}[ev],
+                          help=f"backend: {csve['grounding_backend']}" + (" · strict mode ON" if csve["strict_grounding"] else " · informational"))
 
         # ------------------------------------------------------------------ explainability
         st.markdown("### 🔎 Why this decision?")
