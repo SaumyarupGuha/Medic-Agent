@@ -24,3 +24,8 @@ Desktop.ini
 .DS_Store
 *_backup.docx
 *.backup*
+
+# Non-code project folders (reports, figures, literature survey)
+/Documents/
+/figures/
+/Literature Survey/

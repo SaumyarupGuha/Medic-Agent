@@ -1,5 +1,5 @@
 """
-Draw the current system architecture (figures/fig1_system_architecture_v2.png).
+Draw the current system architecture (docs/architecture.png).
 
 The v1 figure (fig1_system_architecture.png) predates the v2 system and shows an IVF-PQ index, 768/1536-d embeddings,
 512-token chunks and a two-mode arbitrator; this one matches the code. Run from Code/:
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "..", "figures", "fig1_system_architecture_v2.png")
+OUT = os.path.join(HERE, "..", "..", "docs", "architecture.png")
 
 
 def box(ax, x, y, w, h, title, body="", fc="#e8f0fa", ec="#1f4e79", tc="#12324f", fs=9.5):

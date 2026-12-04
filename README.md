@@ -27,7 +27,7 @@ free-text note ─► note parser ─► retriever ─► LLM draft ─► ┌�
                                                           │ Mode C  monitoring rule engine│
                                                           └───────────────────────────────┘
 ```
-Architecture figure: [`figures/fig1_system_architecture_v2.png`](figures/fig1_system_architecture_v2.png).
+![System architecture](docs/architecture.png)
 
 | Component | What it does | File |
 |---|---|---|
@@ -157,7 +157,6 @@ generalisation; unknown drugs are not checked.
 | **Authentic Verbatim Corpus (Completed)** | 33 primary clinical guidelines extracted into 2,234 concept-bounded chunks with SHA-256 character-level slicing provenance and verified publisher registry | Integrated in `Code/data/guidelines/clinical_knowledge_base_authentic_2234.json`, `Code/data/extracted_text/`, `Code/src/official_sources.py`, and verified via `tests/test_verbatim_provenance.py` |
 | **Fill the manual audit** | Quantifies the ablation judge's error | Label `results/ablation/ablation_manual_audit.csv` |
 | **Review the 39 flagged retrieval labels** | Automated overlap heuristics, not clinical judgement | `data/benchmark/retrieval_relevance.json`, entries with `primary_looks_mismatched: true` |
-| Update the Word reports / slide decks | `Documents/` still quotes the old 91% / 38-guideline / FAISS-L2 numbers | Regenerate from `results/RESULTS.md` |
 
 The first run downloads three small models (~350 MB) from Hugging Face; later runs use the local cache with no network calls.
 
@@ -187,9 +186,7 @@ Useful switches: `RAG_OFFLINE=1` (never load models), `RAG_EMBED_MODEL`, `GEMINI
 ```
 Healthcare-Project/
 ├── README.md
-├── figures/                         architecture diagrams (fig1_..._v2.png is current; the un-suffixed ones predate v2)
-├── Documents/                       reports, decks, patent draft (written before v2 - numbers are stale)
-├── Literature Survey/
+├── docs/                            architecture diagram (regenerate: python Code/scripts/make_architecture_figure.py)
 └── Code/
     ├── app.py                       Streamlit dashboard
     ├── run_all.py                   one-command reproduction -> results/RESULTS.md
