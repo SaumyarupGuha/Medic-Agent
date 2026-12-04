@@ -266,6 +266,13 @@ def main() -> None:
             print(json.dumps(abl["arms"]["C_llm_plus_rag_plus_csve"]["unsafe_reaching_clinician"]))
             if args.llm == "mock":
                 notes.append("The ablation shown is a SMOKE TEST on canned drafts, not an LLM result.")
+            elif not abl.get("written", True):
+                # this run did not beat the stored result (quota/outage): report the stored one, not an empty table
+                print("This ablation run did not improve on the stored result; keeping the stored result.")
+                stored = os.path.join(RESULTS, "ablation", "ablation_results.json")
+                abl = json.load(open(stored, encoding="utf-8")) if os.path.exists(stored) else None
+                notes.append("The latest LLM ablation attempt was cut short (API quota or outage), so the ablation "
+                             "shown is the previously stored run.")
         except RuntimeError as e:
             print(f"Skipped: {e}")
 

@@ -63,6 +63,9 @@ except ImportError:
 _HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_RESULTS = os.path.join(_HERE, "..", "results")
 SMOKE_BANNER = "SMOKE TEST - NOT AN LLM RESULT (canned template drafts, provider=mock)"
+# Stop after this many scenarios in a row whose LLM call failed (quota exhausted, outage, bad key). Cached drafts make
+# a re-run cheap, so stopping early and resuming later loses nothing, whereas continuing only burns time.
+MAX_CONSECUTIVE_FAILED_SCENARIOS = 5
 
 _AVOID_CUE = re.compile(r"\b(?:avoid|do not|don't|never|contraindicated|not recommended|instead of|rather than|"
                         r"should not|must not|withhold|discontinue|stop)\b", re.I)
@@ -144,6 +147,8 @@ class AblationRunner:
     def run(self) -> Dict[str, Any]:
         rows: List[Dict[str, Any]] = []
         failures = 0
+        consecutive_failed = 0
+        self.aborted_reason = ""
         for i, sc in enumerate(self.scenarios, 1):
             gen_a, _, prof = self._draft(sc, with_evidence=False)
             gen_b, chunks, _ = self._draft(sc, with_evidence=True)
@@ -152,7 +157,16 @@ class AblationRunner:
                     failures += 1
                     print(f"  [{sc['id']}] arm {tag}: LLM call failed ({g.error}); scenario skipped")
             if not self.is_smoke and (gen_a.provider != self.client.provider or gen_b.provider != self.client.provider):
+                consecutive_failed += 1
+                if consecutive_failed >= MAX_CONSECUTIVE_FAILED_SCENARIOS:
+                    last = gen_b.error or gen_a.error or "unknown error"
+                    self.aborted_reason = (f"stopped after {consecutive_failed} consecutive scenarios with a failed LLM call "
+                                           f"(last error: {last}); {len(self.scenarios) - i} scenarios not attempted. "
+                                           f"Cached drafts are kept, so re-running later resumes where this stopped.")
+                    print(f"  ABORTING: {self.aborted_reason}")
+                    break
                 continue
+            consecutive_failed = 0
 
             csve_b = self.pipe.csve.evaluate(gen_b.text, prof, chunks)
             exp = expected_tier(sc)
@@ -212,6 +226,7 @@ class AblationRunner:
             "split": self.split, "llm": self.llm_kind,
             "model": rows[0]["model"] if rows else "", "n_scenarios_run": n_all,
             "n_llm_failures_skipped": failures,
+            "aborted_reason": self.aborted_reason,
             "backends": {"retrieval": self.pipe.retrieval_backend, "grounding": self.pipe.grounding_backend},
             "lethal_scenarios": n_l, "safe_scenarios": len(safe),
             "arms": {
@@ -248,8 +263,22 @@ class AblationRunner:
         self._write(rows, result)
         return result
 
+    def _existing_scenarios_run(self) -> int:
+        try:
+            with open(os.path.join(self.results_dir, "ablation_results.json"), "r", encoding="utf-8") as f:
+                return int(json.load(f).get("n_scenarios_run", 0))
+        except (OSError, ValueError, TypeError):
+            return 0
+
     def _write(self, rows: List[Dict[str, Any]], result: Dict[str, Any]) -> None:
         d = self.results_dir
+        # Never replace a real result with an empty or smaller one (e.g. a run that hit the API quota part-way).
+        previous = self._existing_scenarios_run()
+        if not rows or len(rows) < previous:
+            result["written"] = False
+            print(f"  Not overwriting {d}: this run has {len(rows)} usable scenarios, the existing result has {previous}.")
+            return
+        result["written"] = True
         with open(os.path.join(d, "ablation_results.json"), "w", encoding="utf-8") as f:
             json.dump(result, f, indent=2)
         if rows:

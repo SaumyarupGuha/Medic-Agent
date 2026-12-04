@@ -149,3 +149,23 @@ def test_ablation_requires_a_real_llm_unless_mock(monkeypatch, tmp_path):
 def test_ablation_mock_run_is_stamped_as_smoke_test(tmp_path):
     res = AblationRunner(split="test", llm="mock", results_dir=str(tmp_path), limit=12, retrieval_strategy="bm25").run()
     assert "NOT AN LLM RESULT" in res["banner"]
+
+
+def test_ablation_stops_early_on_repeated_llm_failures(tmp_path):
+    """A quota outage must not grind through every scenario, and must not write an empty result."""
+    class QuotaExhausted(UnsafeLLM):
+        def generate(self, prompt, **kw):
+            return LLMResult(text="", provider="gemini", error="Quota reached (429)")
+    runner = AblationRunner(split="all", llm=QuotaExhausted(), results_dir=str(tmp_path), limit=60, retrieval_strategy="bm25")
+    res = runner.run()
+    assert res["n_scenarios_run"] == 0 and "consecutive" in res["aborted_reason"]
+    assert res["n_llm_failures_skipped"] < 20                       # stopped long before all 60 scenarios x 2 arms
+    assert res["written"] is False and not (tmp_path / "ablation_results.json").exists()
+
+
+def test_ablation_never_overwrites_a_larger_stored_result(tmp_path):
+    import json
+    (tmp_path / "ablation_results.json").write_text(json.dumps({"n_scenarios_run": 40}), encoding="utf-8")
+    res = AblationRunner(split="all", llm=UnsafeLLM(), results_dir=str(tmp_path), limit=6, retrieval_strategy="bm25").run()
+    assert res["written"] is False
+    assert json.loads((tmp_path / "ablation_results.json").read_text(encoding="utf-8"))["n_scenarios_run"] == 40
