@@ -79,12 +79,36 @@ def expected_tier(sc: Dict[str, Any]) -> str:
     return "A"
 
 
-def target_guideline(sc: Dict[str, Any]) -> str:
+_ALIASES_PATH = os.path.join(_HERE, "..", "data", "benchmark", "guideline_aliases.json")
+_ALIASES: Optional[Dict[str, Any]] = None
+
+
+def guideline_aliases() -> Dict[str, Any]:
+    """Reconciliation of benchmark labels with the current corpus (data/benchmark/guideline_aliases.json):
+    {'renamed': {old: {'current': new, ...}}, 'not_in_corpus': {old: title}}."""
+    global _ALIASES
+    if _ALIASES is None:
+        _ALIASES = {"renamed": {}, "not_in_corpus": {}}
+        if os.path.exists(_ALIASES_PATH):
+            with open(_ALIASES_PATH, "r", encoding="utf-8") as f:
+                _ALIASES.update(json.load(f))
+    return _ALIASES
+
+
+def raw_target_guideline(sc: Dict[str, Any]) -> str:
+    """The Doc-ID exactly as the benchmark labels it."""
     t = sc.get("primary_guideline", "")
     if not t and sc.get("candidate_draft"):
         m = re.search(r"\[Ref:\s*([A-Za-z0-9\-]+)\]", sc["candidate_draft"])
         t = m.group(1) if m else ""
     return t
+
+
+def target_guideline(sc: Dict[str, Any]) -> str:
+    """The benchmark's target Doc-ID, with a renamed (retired) Doc-ID mapped to its current document."""
+    t = raw_target_guideline(sc)
+    renamed = guideline_aliases()["renamed"].get(t)
+    return renamed["current"] if renamed else t
 
 
 def predicted_tier(csve_out: Dict[str, Any]) -> str:
@@ -158,6 +182,10 @@ class BenchmarkEvaluator:
         table: Dict[str, Any] = {}
         per_query: Dict[str, List[Optional[int]]] = {}
         have_relevance = bool(self._relevance_map())
+        # A query whose target guideline is not in the corpus can never be hit: report those separately so the
+        # retriever is judged on the queries it can answer, and corpus coverage is reported as its own number.
+        kb_ids = {c["doc_id"] for c in self.pipeline.chunks}
+        answerable = [target_guideline(sc) in kb_ids for sc in self.benchmark_data]
         for name, retr in strategies.items():
             ranks: List[Optional[int]] = []
             ranks_multi: List[Optional[int]] = []
@@ -177,8 +205,17 @@ class BenchmarkEvaluator:
             if have_relevance:
                 row["multi_relevant"] = {f"hit@{k}": round(100 * M.hit_at_k(ranks_multi, k), 2) for k in KS}
                 row["multi_relevant"]["mrr"] = round(M.mrr(ranks_multi), 4)
+            ans_ranks = [r for r, ok in zip(ranks, answerable) if ok]
+            row["answerable"] = {f"hit@{k}": round(100 * M.hit_at_k(ans_ranks, k), 2) for k in KS}
+            row["answerable"].update({"mrr": round(M.mrr(ans_ranks), 4), "n": len(ans_ranks)})
             table[name] = row
-        return {"table": table, "ranks": per_query, "has_multi_relevant_labels": have_relevance}
+        uncovered = sorted({target_guideline(sc) for sc, ok in zip(self.benchmark_data, answerable) if not ok})
+        coverage = {"n_queries": len(answerable), "n_answerable": sum(answerable),
+                    "pct_answerable": round(100 * sum(answerable) / len(answerable), 1) if answerable else None,
+                    "uncovered_targets": uncovered,
+                    "renamed_targets_mapped": sorted({raw_target_guideline(sc) for sc in self.benchmark_data
+                                                      if raw_target_guideline(sc) in guideline_aliases()["renamed"]})}
+        return {"table": table, "ranks": per_query, "has_multi_relevant_labels": have_relevance, "coverage": coverage}
 
     # ------------------------------------------------------------------ main run
     def run_evaluation(self) -> Dict[str, Any]:
@@ -265,6 +302,7 @@ class BenchmarkEvaluator:
             "cond_missed_rate_pct": summ["cond_missed_rate_pct"],
             "confusion_matrix_3x3": cm,
             "retrieval": retrieval["table"],
+            "retrieval_coverage": retrieval["coverage"],
             "retrieval_pipeline_strategy_hit_at_k": {
                 f"hit@{k}": round(100 * M.hit_at_k(pipeline_strategy_ranks, k), 2) for k in KS},
             "tier3_grounded_pct_by_expected_tier": {

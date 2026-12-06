@@ -40,7 +40,7 @@
         5.0
       ],
       "advisory": "Electrolyte advisory: upper-borderline K+ ({potassium_meq} mEq/L) - recheck serum potassium within 7-14 days.",
-      "source": "KDIGO-HPTN-16"
+      "source": "KDIGO-CKD-06"
     },
     {
       "id": "MON-K-LOW-BORDER",
@@ -50,7 +50,7 @@
         3.79
       ],
       "advisory": "Electrolyte advisory: lower-borderline K+ ({potassium_meq} mEq/L) - recheck serum potassium and magnesium within 7-14 days.",
-      "source": "ASCO-CHEMO-28"
+      "source": ""
     },
     {
       "id": "MON-LVEF-BORDER",
@@ -80,7 +80,7 @@
         480
       ],
       "advisory": "Cardiac electrophysiology: borderline QTc ({qtc_ms} ms) - baseline and post-treatment ECG; correct K+/Mg2+.",
-      "source": "ASCO-CHEMO-28"
+      "source": ""
     },
     {
       "id": "MON-AGE-GERIATRIC",
@@ -384,7 +384,7 @@
         130
       ],
       "advisory": "Hypoglycemia-prone agent in an older adult (age {age}): relaxed glycemic target and hypoglycemia education.",
-      "source": "ADA-DM2-04"
+      "source": "ADA-DM2-03"
     },
     {
       "id": "MON-LEVODOPA-ORTHOSTASIS",
@@ -458,7 +458,7 @@
         500
       ],
       "advisory": "Ondansetron with borderline QTc: single IV dose no greater than 16 mg; correct electrolytes; ECG.",
-      "source": "ASCO-CHEMO-28"
+      "source": ""
     },
     {
       "id": "MON-LEVODOPA-ORTHOSTASIS-COND",
@@ -523,7 +523,7 @@
         "chronic migraine"
       ],
       "advisory": "Triptan with frequent attacks / overuse risk: cap use below 10 days per month and counsel on medication-overuse headache.",
-      "source": "AAN-MIGRAINE-25"
+      "source": "AAN-MIGRAINE-18"
     },
     {
       "id": "MON-THIAZIDE-COMORBIDITY",
@@ -542,7 +542,7 @@
         "hypokal"
       ],
       "advisory": "Thiazide with gout, diabetes, stone disease or electrolyte disorder: recheck sodium, potassium, calcium, urate and glucose within 4-6 weeks.",
-      "source": "KDIGO-HPTN-16"
+      "source": "KDIGO-CKD-06"
     }
   ],
   "relative_interactions": [
@@ -706,7 +706,7 @@
       "category": "directive",
       "text_regex": "\\b(?:monitor(?:ing)?|re-?check|repeat (?:serum|inr|tsh|cbc|ecg|blood|renal|liver)|serum (?:level|potassium|creatinine|trough|magnesium)|trough|tdm|surveillance|periodic (?:review|monitoring|ecg|check)|annual (?:serum|renal|review|screening|ophth)|follow-?up in|baseline (?:and )?(?:periodic )?(?:renal|cbc|ecg|retinal|lft|liver)|cbc checks?|blood counts?|check (?:pulse|inr|tsh|renal|liver|cbc)|hold (?:the )?dose|review of (?:serum|magnesium))\\b",
       "advisory": "The draft itself prescribes monitoring/follow-up: release conditional on the stated monitoring being arranged.",
-      "source": "AAN-MIGRAINE-25"
+      "source": "AAN-MIGRAINE-18"
     },
     {
       "id": "MON-TEXT-TITRATION",

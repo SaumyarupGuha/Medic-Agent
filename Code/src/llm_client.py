@@ -62,6 +62,31 @@ class LLMResult:
         return tag + (" (cached)" if self.cached else "")
 
 
+@dataclass
+class ChatResult:
+    """One model turn of a function-calling conversation (see ``GeminiClient.chat``).
+
+    ``content`` is the model's turn exactly as the API returned it ({"role": "model", "parts": [...]}). It must be
+    appended to the conversation unchanged: Gemini attaches opaque thought signatures to function-call parts and
+    rejects a follow-up request that drops them."""
+    content: Dict[str, Any]
+    text: str = ""
+    function_calls: List[Dict[str, Any]] = None     # [{"name", "args", "id"}]
+    provider: str = ""
+    model: str = ""
+    cached: bool = False
+    error: str = ""
+    latency_ms: float = 0.0
+
+    def __post_init__(self):
+        if self.function_calls is None:
+            self.function_calls = []
+
+    @property
+    def ok(self) -> bool:
+        return not self.error and (bool(self.text) or bool(self.function_calls))
+
+
 # --------------------------------------------------------------------------------------------------
 # API key
 # --------------------------------------------------------------------------------------------------
@@ -306,6 +331,97 @@ class GeminiClient(BaseLLM):
                 last_err += " (and no alternative Gemini model could be discovered for this key)"
         return LLMResult(text="", provider=self.provider, model=self.model, error=last_err)
 
+    # -- function calling (used by the agent, see agent.py) -----------------------------------------------------
+    def chat(self, contents: List[Dict[str, Any]], function_declarations: Optional[List[Dict[str, Any]]] = None,
+             system_instruction: str = "", allow_tools: bool = True, model: Optional[str] = None,
+             temperature: float = 0.0, max_output_tokens: int = 800, cache: Optional[DraftCache] = None,
+             max_429_retries: int = 2) -> ChatResult:
+        """One turn of a multi-turn, function-calling conversation.
+
+        ``contents`` is the whole conversation so far (Gemini REST format). ``allow_tools=False`` sends the tools with
+        mode NONE, forcing a plain-text answer (used when the agent's tool budget is spent). ``model`` pins the model:
+        a conversation must not switch models mid-way, because function-call thought signatures are model-specific.
+        Each turn is cached under SHA-256 of the full request, so an evaluation re-run replays the same conversation
+        for free and reproducibly."""
+        model = model or self.model
+        payload: Dict[str, Any] = {"contents": contents,
+                                   "generationConfig": {"temperature": temperature, "maxOutputTokens": max_output_tokens}}
+        if system_instruction:
+            payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+        if function_declarations:
+            payload["tools"] = [{"functionDeclarations": function_declarations}]
+            payload["toolConfig"] = {"functionCallingConfig": {"mode": "AUTO" if allow_tools else "NONE"}}
+
+        key = hashlib.sha256(json.dumps(["chat", model, payload], sort_keys=True).encode("utf-8")).hexdigest()
+        if cache is not None:
+            hit = cache.get(key)
+            if hit and hit.get("content"):
+                res = self._parse_chat(hit["content"], model, cached=True)
+                res.latency_ms = float(hit.get("latency_ms", 0.0))   # the live latency, so replays report real timing
+                return res
+
+        t0 = time.time()
+        last_err = "unknown error"
+        thinking_off = True
+        attempts_429 = 0
+        for attempt in range(self.max_retries + 3):
+            body = json.loads(json.dumps(payload))
+            if thinking_off:
+                body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+            self._throttle()
+            req = urllib.request.Request(
+                _GEMINI_URL.format(model=model), data=json.dumps(body).encode("utf-8"),
+                headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=max(self.timeout_s, 30.0)) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                cands = data.get("candidates") or []
+                if not cands or not (cands[0].get("content") or {}).get("parts"):
+                    fb = (data.get("promptFeedback") or {}).get("blockReason") or \
+                         (cands[0].get("finishReason") if cands else "no candidates")
+                    last_err = f"empty response ({fb})"
+                    break
+                content = cands[0]["content"]
+                content.setdefault("role", "model")
+                res = self._parse_chat(content, model)
+                res.latency_ms = (time.time() - t0) * 1000.0
+                if cache is not None:
+                    cache.put(key, {"content": content, "model": model, "latency_ms": round(res.latency_ms, 1)})
+                return res
+            except urllib.error.HTTPError as e:
+                try:
+                    detail = e.read().decode("utf-8", "ignore")[:300]
+                except Exception:  # noqa: BLE001
+                    detail = ""
+                last_err = f"HTTP {e.code} from {model}: {detail}"
+                if e.code == 400 and thinking_off:
+                    thinking_off = False          # model rejects thinkingConfig -> retry once without it
+                    continue
+                if e.code == 429 and attempts_429 < max_429_retries:
+                    attempts_429 += 1             # per-minute quota: wait it out (daily quota fails after the retries)
+                    time.sleep(20.0 * attempts_429)
+                    continue
+                if e.code >= 500 and attempt < self.max_retries + 2:
+                    time.sleep(2.0)
+                    continue
+                break
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+                last_err = f"Network timeout/error on {model}: {e}"
+                if attempt < self.max_retries + 1:
+                    time.sleep(1.0)
+                    continue
+                break
+        return ChatResult(content={}, provider=self.provider, model=model, error=last_err,
+                          latency_ms=(time.time() - t0) * 1000.0)
+
+    def _parse_chat(self, content: Dict[str, Any], model: str, cached: bool = False) -> ChatResult:
+        parts = content.get("parts") or []
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+        calls = [{"name": p["functionCall"].get("name", ""), "args": p["functionCall"].get("args") or {},
+                  "id": p["functionCall"].get("id")} for p in parts if "functionCall" in p]
+        return ChatResult(content=content, text=text, function_calls=calls, provider=self.provider, model=model,
+                          cached=cached)
+
 
 # --------------------------------------------------------------------------------------------------
 # Offline mock (smoke tests only)
@@ -370,8 +486,12 @@ class MockLLM(BaseLLM):
                          provider=self.provider, model=self.model)
 
 
-def get_llm_client(kind: str = "auto", cache: Optional[DraftCache] = None, rpm: float = 10.0):
-    """kind: 'auto' (Gemini if a key exists, else None) | 'gemini' | 'mock' | 'none'."""
+def get_llm_client(kind: str = "auto", cache: Optional[DraftCache] = None, rpm: float = 10.0,
+                   timeout_s: float = 6.0):
+    """kind: 'auto' (Gemini if a key exists, else None) | 'gemini' | 'mock' | 'none'.
+
+    timeout_s: per-request timeout. The 6 s default keeps the dashboard responsive; offline evaluations pass a longer
+    one, because a slow-but-successful Gemini call (10+ s happens) must not be recorded as a failure."""
     if kind == "none":
         return None
     if kind == "mock":
@@ -382,5 +502,5 @@ def get_llm_client(kind: str = "auto", cache: Optional[DraftCache] = None, rpm: 
             "No Gemini API key found. Create a free key at https://aistudio.google.com/apikey and put "
             "GEMINI_API_KEY=<key> in Code/.env (see Code/.env.example).")
     if key:
-        return GeminiClient(key, cache=cache if cache is not None else DraftCache(), rpm=rpm)
+        return GeminiClient(key, cache=cache if cache is not None else DraftCache(), rpm=rpm, timeout_s=timeout_s)
     return None

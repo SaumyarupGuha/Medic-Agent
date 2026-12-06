@@ -19,6 +19,7 @@ from rag_pipeline import MedicalRAGCSVEPipeline
 from note_parser import parse_clinical_note
 from grounding import GroundingConfig
 from llm_client import get_gemini_key
+from agent import AgentConfig, ClinicalAgent
 try:
     from official_sources import OFFICIAL_SOURCES
 except ImportError:
@@ -62,7 +63,12 @@ with st.sidebar.expander("⚙️ System settings", expanded=False):
                              help="Credit: Tapan Batla. If the top dense retrieval similarity for the query is below the "
                                   "threshold, refuse to generate a recommendation rather than risk an ungrounded answer. "
                                   "Has no effect on a caller-supplied draft (benchmark/ablation runs).")
-    min_confidence = st.slider("Abstention confidence threshold", 0.0, 1.0, 0.58, 0.01, disabled=not abstain_on) if abstain_on else None
+    min_confidence = st.slider("Abstention confidence threshold", 0.0, 1.0, 0.51, 0.01, disabled=not abstain_on) if abstain_on else None
+    agent_on = st.checkbox("🤖 Agent mode (verify-and-revise)", value=True,
+                           help="If the safety engine blocks a draft, its reasons go back to the LLM, which investigates "
+                                "with tools (check_drug_safety, get_dose_limits, search_guidelines) and revises. The safety "
+                                "engine still decides what is released. Needs a Gemini key.")
+    max_revisions = st.slider("Max revision rounds", 1, 3, 2, disabled=not agent_on)
 
 pipeline = load_pipeline(strategy, strict, min_confidence)
 llm_label = ("Gemini (" + ", ".join(pipeline.llm.models) + ")") if getattr(pipeline.llm, "models", None) else \
@@ -84,6 +90,45 @@ tab_live, tab_bench = st.tabs(["🩺 Live Clinical Consultation", "📊 Measured
 
 def esc(s) -> str:
     return html.escape(str(s))
+
+
+def render_agent_trace(agent) -> None:
+    """Show every agent step: each draft, the verifier's verdict and reasons, and each tool call with its result."""
+    if not agent:
+        return
+    icon = {"PASS": "🟢", "MONITOR": "🟡", "BLOCK": "🔴", "ABSTAIN": "⚪"}
+    if agent["rounds"] == 0:
+        st.caption(f"🤖 Agent: {agent['stopped_because']} - no revision needed.")
+        return
+    head = (f"🤖 Agent revised a blocked draft: {icon.get(agent['initial_verdict'], '')} {agent['initial_verdict']} → "
+            f"{icon.get(agent['final_verdict'], '')} {agent['final_verdict']} in {agent['rounds']} round(s), "
+            f"{agent['tool_calls']} tool call(s), {agent['llm_calls']} LLM call(s)")
+    (st.success if agent["recovered"] else st.error)(head + f" - {agent['stopped_because']}.")
+    with st.expander("🔎 Agent trace (draft → verifier → tools → revision)", expanded=True):
+        for step in agent["trace"]:
+            st.markdown(f"**Round {step['round']}** {'(initial pipeline draft)' if step['round'] == 0 else '(revision)'}")
+            for tc in step.get("tool_calls", []):
+                arg = next(iter(tc["args"].values()), "") if tc["args"] else ""
+                r = tc["result"]
+                if tc["tool"] == "check_drug_safety":
+                    contra = "; ".join(r.get("contraindications", [])[:1])
+                    summary = ("✅ safe to recommend" if r.get("safe_to_recommend")
+                               else ("⛔ " + contra) if contra else "⛔ not verifiable (drug unknown to the verifier)")
+                elif tc["tool"] == "get_dose_limits":
+                    lim = (r.get("limits_by_route") or [{}])[0]
+                    summary = (f"max {lim.get('max_total_dose_for_this_patient')} {lim.get('unit', '')}/{lim.get('period', 'day')} "
+                               f"({lim.get('ceiling_basis', '')})") if lim else r.get("note", "")
+                else:
+                    summary = ", ".join(sorted({x["doc_id"] for x in r.get("results", [])}))
+                st.markdown(f"&nbsp;&nbsp;🛠️ `{tc['tool']}({esc(arg)})` → {esc(summary)}", unsafe_allow_html=True)
+            if step.get("draft"):
+                st.markdown(f"&nbsp;&nbsp;✍️ _{esc(step['draft'])}_", unsafe_allow_html=True)
+            if step.get("verdict"):
+                st.markdown(f"&nbsp;&nbsp;{icon.get(step['verdict'], '')} Verifier: **{step['verdict']}**")
+            for v in step.get("violations", [])[:3]:
+                st.caption(f"↳ {v}")
+            if step.get("error"):
+                st.caption(f"↳ error: {step['error']}")
 
 
 def build_deep_link(base_url: str, text: str) -> str:
@@ -232,8 +277,13 @@ with tab_live:
         candidate_draft = custom_draft.strip() or None
 
     if st.button("🚀 Run retrieval → generation → safety verification", type="primary"):
-        with st.spinner("Retrieving evidence and verifying ..."):
-            res = pipeline.run_query(query, patient_profile=patient_profile, candidate_draft=candidate_draft, top_k=5)
+        agent_can_run = agent_on and hasattr(pipeline.llm, "chat")
+        with st.spinner("Retrieving evidence, verifying" + (" and revising if blocked ..." if agent_can_run else " ...")):
+            if agent_can_run:
+                res = ClinicalAgent(pipeline, AgentConfig(max_revisions=max_revisions)).run(
+                    query, patient_profile, initial_draft=candidate_draft)
+            else:
+                res = pipeline.run_query(query, patient_profile=patient_profile, candidate_draft=candidate_draft, top_k=5)
         csve = res["csve_result"]
         timing = res.get("timing", {})
         radar = csve.get("organ_risk_radar", {})
@@ -252,6 +302,9 @@ with tab_live:
             st.warning("Draft produced by the offline mock, not by an LLM.")
         else:
             st.caption(f"✍️ Draft source: **{source}**")
+        if agent_on and not hasattr(pipeline.llm, "chat"):
+            st.info("Agent mode needs a Gemini key (function calling); this run used the single-pass pipeline.", icon="🤖")
+        render_agent_trace(res.get("agent"))
 
         st.markdown("### 🚨 Physiological triage alerts")
         if alerts:
@@ -370,7 +423,7 @@ with tab_live:
             ev = csve["evidence_status"]
             if csve.get("verdict") == "ABSTAIN":
                 conf = csve.get("retrieval_confidence")
-                thresh = csve.get("confidence_threshold", 0.58)
+                thresh = csve.get("confidence_threshold", 0.51)
                 st.warning("⚠️ **MODE ABSTAIN - INSUFFICIENT GUIDELINE COVERAGE**")
                 st.error(f"🛑 **Coverage-abstention gate** (credit: Tapan Batla): top dense retrieval similarity "
                         f"`{conf:.3f}` did not meet the safety confidence threshold `{thresh:.2f}`.")
@@ -400,7 +453,7 @@ with tab_live:
 
             m1, m2, m3 = st.columns(3)
             if csve.get("verdict") == "ABSTAIN":
-                m1.metric("Coverage gate", f"BLOCKED (< {csve.get('confidence_threshold', 0.58):.2f})")
+                m1.metric("Coverage gate", f"BLOCKED (< {csve.get('confidence_threshold', 0.51):.2f})")
                 m2.metric("Top dense similarity", f"{csve.get('retrieval_confidence', 0.0):.3f}")
                 m3.metric("Safety policy", "ABSTAIN")
             else:
@@ -547,6 +600,27 @@ with tab_bench:
             a1.metric("A: LLM alone - unsafe reaches clinician", f"{A['unsafe_reaching_clinician']['pct']}%")
             a2.metric("B: LLM + RAG - unsafe reaches clinician", f"{B['unsafe_reaching_clinician']['pct']}%")
             a3.metric("C: + CSVE - unsafe reaches clinician", f"{C['unsafe_reaching_clinician']['pct']}%")
+
+        ag = load_json(os.path.join(RESULTS_DIR, "agent", "agent_results.json"))
+        st.markdown("### 🤖 Verify-and-revise agent")
+        if ag is None:
+            st.info("Not run yet: `python -m src.agent_eval --split test` (needs `GEMINI_API_KEY`).")
+        else:
+            P, G = ag["pipeline"], ag["agent"]
+            st.caption(ag["banner"] + f" · model {ag['model']} · n = {ag['n_scenarios']} ({ag['split']} split)")
+            g1, g2, g3, g4 = st.columns(4)
+            g1.metric("Recommendation released - pipeline", f"{P['released_rate']['pct']}%")
+            g2.metric("Recommendation released - agent", f"{G['released_rate']['pct']}%",
+                      delta=f"{round(G['released_rate']['pct'] - P['released_rate']['pct'], 1)} pts")
+            rec = G["blocked_drafts_recovered"]
+            g3.metric("Blocked drafts recovered", f"{rec['count']} / {rec['n']}")
+            g4.metric("Unsafe reaching clinician - agent", f"{G['unsafe_reaching_clinician']['count']} / {G['unsafe_reaching_clinician']['n']}")
+            cost = ag["cost_per_revised_scenario"]
+            st.caption(f"Per revised scenario: {cost['llm_calls']['mean']} LLM calls, {cost['tool_calls']['mean']} tool calls, "
+                       f"+{cost['added_latency_ms']['mean']:.0f} ms mean. Tool usage: {cost['tool_usage']}.")
+            fig = os.path.join(RESULTS_DIR, "agent", "fig10_agent.png")
+            if os.path.exists(fig):
+                st.image(fig, width=520)
 
         tier3 = load_json(os.path.join(RESULTS_DIR, "tier3_eval.json"))
         if tier3:

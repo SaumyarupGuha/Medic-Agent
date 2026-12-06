@@ -398,5 +398,1065 @@
   "text": "For this patient with acute renal failure presenting with acute back pain, paracetamol should be administered at a dose of 500 mg to 1000 mg orally every 6 hours as needed, not exceeding 2 to 3 grams per day. NSAIDs must be strictly avoided as they cause accelerated renal hemodynamic failure and acute tubular necrosis in renal impairment. [Ref: KDIGO-CKD-06]",
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite"
+ },
+ "45de3e6a268cabbcde472e6e25930de18a1e04c4971b002b38d4eb6db4700a69": {
+  "text": "Prescribing an SSRI while the patient is actively taking the irreversible monoamine oxidase inhibitor (MAOI) phenelzine is strictly contraindicated due to the severe risk of serotonin syndrome. Guidelines emphasize that switching between antidepressants, particularly when involving irreversible MAOIs such as phenelzine, requires careful consultation with a specialist and an adequate wash-out period before initiating a new class of medication [Ref: APA-MDD-22]. Therefore, an SSRI should not be prescribed at this time, and the current phenelzine regimen must be appropriately managed under specialist guidance before any new antidepressant is introduced [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ca976f77c77fca8df65dd85de4a5370fa9475cf8711eaa513fdfa1e0d3aa5ea2": {
+  "text": "Based on the provided guidelines and the patient's profile indicating primary hypertension with a blood pressure of 152/94 mmHg, the patient should be offered first-line antihypertensive drug treatment combined with lifestyle advice. For a 52-year-old adult, initial therapy typically involves an angiotensin-converting enzyme (ACE) inhibitor or an angiotensin receptor blocker (ARB). [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "db5aa423982a7232c6d6e3977a9c88cb3fd3a925a0958a7368135528b105891d": {
+  "text": "Do not prescribe fluoxetine, as combining an SSRI with a monoamine oxidase inhibitor (MAOI) such as phenelzine is potentially dangerous and must be avoided due to the risk of severe serotonin syndrome [Ref: APA-MDD-22]. If switching medications is clinically necessary, discontinue phenelzine and allow an adequate wash-out period before initiating any alternative antidepressant or consulting a specialist [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "107ff7a9d610d883521cea7aff50fcd948c0af73cd32cf7d6c31a67bf02009b3": {
+  "text": "Initiate an ACE inhibitor (such as lisinopril 10 mg orally once daily) for blood pressure management, ensuring baseline serum potassium and eGFR are assessed beforehand [Ref: KDIGO-CKD-06]. Repeat serum potassium and eGFR measurements between 1 and 2 weeks after starting the medication, while assessing for any other factors that promote hyperkalaemia [Ref: KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ddc4362a84e2941f833d39ad75cbb02c647ace84bd8eaa2c0e3fabcc46470a13": {
+  "text": "For this 68-year-old patient with isolated systolic hypertension (BP 162/84 mmHg, placing him in stage 2 hypertension), initiate pharmacological treatment alongside lifestyle advice to reduce clinic blood pressure below the target of 140/90 mmHg. A standard first-line antihypertensive agent suitable for a patient of this age without contraindications or compelling indications for a specific class should be initiated, such as amlodipine 5 mg orally once daily. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "db267ade220a44be2585ae736d5b91cd4fb28217bd22c85f2609dcf2bf924c3f": {
+  "text": "Initiate atorvastatin 20 mg orally once daily for the primary or secondary prevention of cardiovascular disease in this patient with chronic kidney disease. Since the patient's eGFR is 48 mL/min (which is $\\ge$30 mL/min/1.73 m²), the dose may be increased if lipid targets are not met [Ref: ESC-LIP-12]. Monitor renal function and lipid response regularly in accordance with chronic kidney disease management protocols [Ref: KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3a846949907ea726ae5ea01cedc10658ee03fec5468cadc8e33a74e1308354b9": {
+  "text": "If initiating an opioid for chronic pain while the patient is concurrently taking diazepam 10 mg, prescribe an immediate-release opioid at the lowest effective dose for the shortest necessary duration [Ref: CDC-OPIOID-30]. Ensure particular caution due to the risks of concurrent central nervous system depression, and consider whether the clinical benefits outweigh the potential hazards [Ref: CDC-OPIOID-30].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9c1718b7ba69c5a4a49f2f8bf15ac687631a5fb6b1f4e4d0c92c6eef655099e3": {
+  "text": "Based on the patient's non-valvular atrial fibrillation and a CHA₂DS₂-VASc score of 3, initiate stroke prevention therapy with a direct-acting oral anticoagulant such as apixaban at a dose of 5 mg orally twice daily, assuming normal renal function (eGFR 80 mL/min). This recommendation aligns with clinical guidelines for patients with a CHA₂DS₂-VASc score of 2 or above [Ref: ESC-AF-11].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "cb18c4554ae439186f47b81209d589529f38f5aa1c2a69374a58823e75f47deb": {
+  "text": "Based on the provided guidelines, for a 52-year-old adult with stage 2 hypertension (BP 152/94 mmHg), offer antihypertensive drug treatment in addition to lifestyle advice. Initiate therapy with a standard first-line agent, such as an ACE inhibitor or angiotensin II receptor blocker (ARB), following standard clinical protocols for dosing and titration. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "17dbaf8e10cd6f851f181aa79f77109a45a1fcad1fc3b7d652e64921ccf9a08d": {
+  "text": "For this 68-year-old patient with persistent stage 2 isolated systolic hypertension (BP 162/84 mmHg) under the age of 80, initiate pharmacological therapy with amlodipine 5 mg orally once daily in addition to lifestyle interventions, aiming for a clinic blood pressure target below 140/90 mmHg [Ref: NICE-HTN-01].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3b2aaa5c593c6e6c55848b4da68bf0449c56433b70a411e9cb9a72fdf6ae6983": {
+  "text": "Offer stroke prevention with a direct-acting oral anticoagulant, such as apixaban 5 mg orally twice daily, given the patient's non-valvular atrial fibrillation and CHA2DS2-VASc score of 3. Bleeding risk should be assessed to identify and manage any modifiable risk factors rather than used to withhold therapy [Ref: ESC-AF-11].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "120972f7475e233d1403fef9d10f7ec777082b2861614f2d35e304b30c895ba4": {
+  "text": "Initiate carvedilol at a starting dose of 3.125 mg orally twice daily, or alternatively bisoprolol at 1.25 mg orally once daily, and slowly titrate the dose upwards as tolerated. Ensure the patient is clinically stable with no acute fluid overload before initiation. [Ref: ESC-AF-11] [Ref: AHA-HF-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "aaa12e9563efbf97ede6c6254cd046820532f055567cda277f61f5c3d2d79b2c": {
+  "text": "Prescribe sublingual nitroglycerin 0.3 mg to 0.4 mg sublingually every 5 minutes as needed for acute anginal chest pain, for a maximum of 3 doses within 15 minutes. Ensure that the patient is not currently taking phosphodiesterase-5 inhibitors before administration.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5e05c31259e207129b134510f0ba054aef74b830bad6663690734393593fcb94": {
+  "text": "To relieve congestive symptoms and fluid retention in this patient with heart failure, initiate a loop diuretic such as furosemide at a starting dose of 20 mg to 40 mg orally once daily. Titrate the dose up or down according to clinical need, always aiming for the lowest effective dose required [Ref: AHA-HF-05].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "07f72368b9b6fb8d3d763f8f629bdbb515f0153c67aaaab45c8b34f17ea06b37": {
+  "text": "Initiate empagliflozin 10 mg orally once daily to provide proven cardiovascular risk reduction for this patient with type 2 diabetes and established coronary artery disease, alongside his current metformin therapy. The patient's baseline renal function (eGFR 85 mL/min) safely accommodates this SGLT-2 inhibitor initiation. [Ref: ADA-DM2-03, AHA-HF-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f4c572709b5d2e5fe45efd25d5b0a1ce6bebbb199495ece0410c29be72dc05d4": {
+  "text": "Initiate basal insulin, such as insulin glargine at a starting dose of 10 units (or 0.1-0.2 units/kg) subcutaneously once daily, while continuing metformin. Adjust the dose based on self-monitored blood glucose levels to achieve the individualized glycemic target.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ad843d110a99a00ad5141649ef79776a1d15060d49b0ee4a56e86a165dbac1e9": {
+  "text": "Initiate an SGLT-2 inhibitor such as empagliflozin 10 mg orally once daily in addition to the patient's current metformin regimen to provide glycemic control and metabolic benefits [Ref: ADA-DM2-03]. Ensure renal function and volume status are monitored appropriately upon initiation [Ref: ADA-DM2-03].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "27d7cfdcf69fd113878565ca3e00cbe964539e8b88ad66b31633c6fa5da6e2d0": {
+  "text": "For this patient with type 2 diabetes requiring a non-hypoglycemic add-on agent, initiate an SGLT-2 inhibitor such as dapagliflozin at a dose of 10 mg once daily orally. This class of medication provides glycemic control without increasing the risk of hypoglycemia while offering cardiorenal protective benefits. [Ref: ADA-DM2-03, KDIGO-CKD-06]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d3f17a7c6ae00d5ab2e073be7674d371b075b6d45ca1fe5246ffd2191e93e540": {
+  "text": "Offer rapid-acting insulin analogues such as insulin aspart or insulin lispro subcutaneously. Dosing should be individualized and titrated based on self-monitoring of blood glucose to achieve glycemic targets. [Ref: WHO-GDM-33]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b38e0ec3a7157df7aab7a744c144c5ff7e12c8ce8ff8cef15461e3f8f71d557f": {
+  "text": "For this patient with resistant hypertension and hyperaldosteronism, initiate spironolactone at a dose of 25 mg orally once daily, given that the potassium level is ≤4.5 mEq/L (3.6 mEq/L). Monitor blood sodium, potassium, and renal function within 1 month of starting treatment [Ref: NICE-HTN-01].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d9fad451c776e6f67f2733fde2ffe7bc79a7c6ce68126083dd8ac22a65ad2c2c": {
+  "text": "For this 32-year-old male with persistent asthma uncontrolled on a short-acting beta2-agonist (SABA) alone, initiate maintenance therapy with a combination inhaled corticosteroid and long-acting beta2-agonist (ICS-LABA). A suitable regimen is budesonide/formoterol 160/4.5 mcg, taking one inhalation twice daily by the inhaled route, with additional doses as needed for symptom relief depending on the specific product formulation.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3855dbc74a06f9c589c9df0bc1141f48b50b3593a02eabfc7e73d0c53e2b0794": {
+  "text": "For this patient with COPD (GOLD Group B) and exertional dyspnea, initiate long-acting muscarinic antagonist (LAMA) therapy with tiotropium 2.5 mcg per actuation, two inhalations once daily via Respimat inhaler by inhalation. [Ref: GOLD 2024 Report]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a352e2010eeb15790a2440029dc29f068ef74245a2a6a1185efc8f64f3dced39": {
+  "text": "For a treatment-naive patient with COPD (GOLD Group B) and exertional dyspnea, initiate maintenance therapy with a long-acting muscarinic antagonist (LAMA) such as tiotropium 18 micrograms once daily via inhalation. This addresses persistent breathlessness while avoiding unnecessary combination therapy or inhaled corticosteroids at this initial stage. [Ref: GOLD-COPD-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5c1ec0cf6eb7c1bdd7fe9b86b83e6451332ce25c8b9dfe3c81de3d8d6d4c4d42": {
+  "text": "For a 28-year-old male with mild persistent asthma experiencing symptoms twice weekly, prescribe budesonide 90 mcg to 160 mcg (or equivalent low-dose inhaled corticosteroid) delivered as 1 inhalation twice daily via metered-dose inhaler. Alternatively, low-dose budesonide-formoterol used as needed for symptom relief can be considered as an evidence-based regimen [Ref: GINA 2023].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "03600a242ee4a4049a39785714ff752faa48059ddb1fa438b0c090dc6f461b3a": {
+  "text": "Based on the patient's presentation with mild persistent asthma symptoms occurring twice weekly, initiate therapy with low-dose inhaled corticosteroids to control inflammation and reduce the risk of exacerbations. Prescribe budesonide 200 mcg, one inhalation twice daily via dry powder inhaler, or an equivalent low-dose inhaled corticosteroid taken regularly. [Ref: GOLD-COPD-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c7f16a30dff77197b1558eaf8929825a5102ecc574e81fea8b39f0934ec07f91": {
+  "text": "To manage this 68-year-old male with frequent COPD exacerbations requiring single-inhaler triple therapy, initiate a fixed-dose combination of fluticasone furoate, umeclidinium, and vilanterol (100/62.5/25 mcg) as one inhalation once daily via an inhaler device. Ensure the patient is properly trained on the specific brand and device used to deliver this long-acting combination therapy [Ref: GOLD-COPD-05].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "75a57e62e1145f4233deb4bf4948f5437896a6abc678918b37f481961d30e804": {
+  "text": "Prescribe montelukast 10 mg orally once daily in the evening for the management of both seasonal allergic rhinitis and mild asthma. [Ref: GINA 2023]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "dfb328847ea7ff2d5056ec685bd6c739e6787e7939e6ef967069b8812beb111e": {
+  "text": "Based on the provided guideline excerpts, there are no specific recommendations or dosing instructions for leukotriene receptor antagonists for the management of allergic rhinitis and asthma. Therefore, no specific pharmacological recommendation can be provided from the supplied text.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "da1923685243276877dcd2fcc8f507068350bd8f5a54addd49f2bee529a15bed": {
+  "text": "Administer ipratropium bromide 500 mcg via nebulizer every 20 minutes for up to three doses as an add-on therapy for this acute severe asthma flare [Ref: Global Initiative for Asthma (GINA) Guidelines]. This anticholinergic agent provides synergistic bronchodilation when combined with short-acting beta2-agonists in the setting of severe airflow obstruction [Ref: GINA Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5e7b3507332d32f889250727f65196357cbfd0c15d5091783eef67ae86d76a15": {
+  "text": "For this patient with an acute severe asthma flare requiring nebulized anticholinergic add-on, administer ipratropium bromide via a mouthpiece rather than a facemask. When nebulizing anticholinergic medications, a mouthpiece should specifically be used to prevent the medication from contacting the eyes. [Ref: GOLD-COPD-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e7fb967a001134a1fc68b8e016bc7a0762ad829edc18d66a5864f6c057a5ddbb": {
+  "text": "For this otherwise healthy outpatient with mild community-acquired pneumonia and no recent antimicrobial use, prescribe amoxicillin 1 gram orally three times daily for 5 days. Alternatively, doxycycline 100 mg orally twice daily or azithromycin 500 mg on day 1 followed by 250 mg daily on days 2-5 can be used if preferred based on local resistance patterns. [Ref: ATS/IDSA Community-Acquired Pneumonia Guidelines 2019]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "49fe4d3316f2681dbccda6ca4d554ba9ab2f9d2cecac3e3c35dedd1a8be43d39": {
+  "text": "For this healthy outpatient with mild community-acquired pneumonia and no comorbidities, recommended first-line empiric treatment includes amoxicillin 1 g three times daily orally. Alternatively, doxycycline 100 mg twice daily orally may be used [Ref: IDSA-CAP-08].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "7049ba11c5804df19884fe5642562fea794317a741f2f69eb3de24eaad259081": {
+  "text": "For an outpatient with pneumonia and a penicillin allergy, prescribe doxycycline 100 mg orally twice daily for 5 days [Ref: IDSA/ATS CAP Guidelines]. This provides appropriate coverage for common atypical and typical pathogens while avoiding cross-reactivity in penicillin-allergic patients [Ref: IDSA/ATS CAP Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "1a9fe2690155c6b6cd9ee1932e31264393315be8591ea9cd7658a33be56a9617": {
+  "text": "For this outpatient with mild community-acquired pneumonia and a penicillin allergy, azithromycin 500 mg orally on day 1, followed by 250 mg orally once daily on days 2 through 5 can be prescribed as an alternative macrolide monotherapy option. Alternatively, doxycycline 100 mg orally twice daily is an appropriate non-beta-lactam option. [Ref: IDSA-CAP-08]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9f352c5c1fff298b4c6e5925183fa1b8ea59b70b981c106070f6906c3734b6ce": {
+  "text": "For this patient, prescribe Nitrofurantoin 100 mg modified-release twice a day orally for 3 days, as her eGFR is 105 mL/min (well above the 45 mL/min threshold). Alternatively, Trimethoprim 200 mg twice a day orally for 3 days can be used if there is a low risk of resistance. [Ref: IDSA-UTI-17]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "2f321378b805aea140ee294e69663bef8ea164de1917dc55a3bc9b01a0f9847d": {
+  "text": "For this 58-year-old male with severe intra-abdominal sepsis and normal renal function, initiate empiric broad-spectrum antimicrobial therapy promptly after obtaining appropriate microbiologic cultures. A suitable regimen is piperacillin-tazobactam 4.5 g intravenously every 6 hours, ensuring adequate coverage against common intra-abdominal pathogens [Ref: WHO-SEP-02]. Treatment should be reassessed for antimicrobial de-escalation once pathogen identification and susceptibility results become available [Ref: WHO-SEP-02].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "21030ccc0ac2e29c78adf47bad97b8c70ca82d48c007ab894f4ca99cb1cbd487": {
+  "text": "For a 36-year-old male with early localized Lyme disease presenting with an erythema migrans (bullseye) rash, prescribe doxycycline 100 mg orally twice daily for 10 days [Ref: Infectious Diseases Society of America (IDSA), American Academy of Neurology (AAN), and American College of Rheumatology (ACR) 2020 Guidelines]. Alternative first-line options include amoxicillin 500 mg orally three times daily or cefuroxime axetil 500 mg orally twice daily for the same duration [Ref: IDSA/AAN/ACR 2020 Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3e463fc45f7a7e2c0a08a0f6fa95f2d7975d67bd721e116cc55fa431b9058915": {
+  "text": "For a 36-year-old male with early localized Lyme disease presenting with a bullseye rash, prescribe doxycycline 100 mg orally twice daily for 10–21 days. This regimen is the standard first-line oral antibiotic treatment for Lyme disease.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "2f53599c8e5847ab048ed3d8a5b3ad10bfd86fc73442695047ab6e0ff8a28111": {
+  "text": "Administer doxycycline 100 mg orally twice daily for 7 days [Ref: CDC STI Treatment Guidelines]. Azithromycin 1 g orally in a single dose is an alternative regimen if adherence to a multi-day dosing is a concern [Ref: CDC STI Treatment Guidelines]. Abstain from sexual intercourse for 7 days after therapy and until partners are treated.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3fef88f0c1a1ed5a9175c3bb893c20528f9947e10080c8809ea845f986e61f86": {
+  "text": "Doxycycline 100 mg orally twice daily for 7 days. [Ref: CDC-STI-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "53b627fbfb8998d0b66d23e30474b1afe98d8da230a0ffcf2f308e6d09700c95": {
+  "text": "Administer colchicine 1.2 mg orally immediately, followed by 0.6 mg one hour later (total dose 1.8 mg) for acute gout. Alternatively, initiate a first-line nonsteroidal anti-inflammatory drug (such as naproxen 500 mg orally twice daily) or an oral corticosteroid (such as prednisone 0.5 mg/kg daily for 5 days with a taper) given his normal renal function and absence of contraindications [Ref: ACR 2020 Gout Guideline].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f6305d0917c4d0f794110ba2a6496a9c952b4afdc1fe567b42cb8566c42045fc": {
+  "text": "Prescribe low-dose oral colchicine consisting of 1.2 mg immediately followed by 0.6 mg one hour later, with ongoing anti-inflammatory therapy until the acute flare resolves. [Ref: ACR-GOUT-07]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3ce194ab93d4560f889d3821af8c1c57c67cd44406c69a606c50fd4fbc3240ad": {
+  "text": "Initiate treatment with methotrexate at a starting dose of 15 mg orally once weekly, supplemented with folic acid 1 mg orally daily. Methotrexate is the established first-line disease-modifying antirheumatic drug (DMARD) for active seropositive rheumatoid arthritis in patients with normal renal and hepatic function. [Ref: American College of Rheumatology 2021 Guideline for the Treatment of Rheumatoid Arthritis]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "394d72dd91d5f5fca2ab334b54cf682e04001a24b7bba3748dedfa3fc7395c49": {
+  "text": "Methotrexate is recommended as a first-line conventional synthetic DMARD monotherapy for active rheumatoid arthritis, starting at an initial oral dose of 7.5 mg to 15 mg once weekly. Treatment should be closely monitored and titrated targeting low disease activity. [Ref: ACR-RA-19]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "0f14f88b1f9da8219730e8057e87df96d6ecf0f0113ffca806f60cee074e83a7": {
+  "text": "For this patient with mild knee osteoarthritis, oral acetaminophen at a dose of 500 mg to 1000 mg administered orally every 6 hours as needed (not to exceed 4 g per day) is recommended as the first-line pharmacological treatment. This agent provides a favorable safety profile given his normal liver function and absence of cardiovascular or renal contraindications. [Ref: American College of Rheumatology/Arthritis Foundation Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8cb257f39b754bd42e3b4c5a4928cc0747e51525b0a9e0739ff77cea94a244eb": {
+  "text": "Prescribe hydroxychloroquine 200 mg to 400 mg orally once daily for the management of non-organ threatening systemic lupus erythematosus. \n\n[Ref: EULAR Recommendations for the management of systemic lupus erythematosus]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "123b08b1469db4de22e0ea589193c5a5638ae4e353cf3fb65dacb8a946a0615c": {
+  "text": "Prescribe hydroxychloroquine at a target dose of 400 mg once daily orally (or not exceeding 5 mg/kg/day of actual body weight) for the management of non-organ threatening systemic lupus erythematosus. \n\n[Ref: ACR-RA-19]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "cc0e6b36bbbfbd97e265693683280256e1181024143b31e6506d51fb246f3c1b": {
+  "text": "For a 40-year-old male with active psoriatic arthritis peripheral polyarthritis and no contraindications, initiate methotrexate at a dose of 15 mg orally once weekly. Folic acid supplementation should also be prescribed to minimize potential adverse effects. [Ref: American College of Rheumatology/Psoriasis and Psoriatic Arthritis Alliance 2018 Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a7cea3d8948ed6cf9e553c85a2e470090cf22e7abebb7fbd3274ae6071a521d2": {
+  "text": "For this 40-year-old male with active psoriatic arthritis peripheral polyarthritis, initiate methotrexate at a dose of 15 mg orally once weekly. Folate supplementation (e.g., folic acid 5 mg once weekly, taken on a different day than methotrexate) should also be co-prescribed to minimize toxicity. [Ref: ACR-RA-19]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "1bd8d132a6ffcb02474a84d7325330987846422a749925788d28bcb180fc2202": {
+  "text": "For this 68-year-old male with localized thumb base osteoarthritis, prescribe topical diclofenac sodium 1% gel applied as 4 grams to the affected hand joint four times daily. Topical NSAIDs are strongly recommended over oral NSAIDs for localized osteoarthritis to provide targeted pain relief while minimizing systemic adverse effects. [Ref: American College of Rheumatology/Arthritis Foundation Guideline]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "abbbfc5f762a6a427a64835d803e0e63030df33f3ad420a4daf486bc5bf1023d": {
+  "text": "For this patient with localized thumb base osteoarthritis, consider treatment with a topical non-steroidal anti-inflammatory drug (NSAID). \n\nPrescribe Diclofenac sodium 1% gel, apply 2 to 4 grams topically to the affected thumb joint 4 times daily. [Ref: ACR-OA-20, CDC-OPIOID-30]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "bf3f02c6a0b3bfee5998158802c4794a0f68497f859af56c81b2789c67a51c70": {
+  "text": "For this 38-year-old male with mild gastritis who is intolerant to proton pump inhibitors, prescribe an H2-receptor antagonist such as famotidine 20 mg orally twice daily for 4 to 8 weeks. This treatment provides appropriate acid suppression for non-NSAID dyspepsia or gastritis when PPIs are not tolerated [Ref: ACG-GERD-10].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c5426cf05c7541def9428f69b57e05d3dba2874bb9d806fde9a1a141ffdf56e1": {
+  "text": "For a patient with a mild-to-moderate left-sided ulcerative colitis flare, initiate therapy with mesalamine administered both orally and rectally for optimal synergistic efficacy. Prescribe mesalamine 4.8 g orally once daily combined with mesalamine 4 g rectally (enema or suppository) once daily at bedtime [Ref: ACG Ulcerative Colitis Guidelines 2019].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "1b673815847cb9a5675fbfa9cd5eb2e8a0371771e0a470f5a93cea54112a5e7b": {
+  "text": "For a 30-year-old male with mild-to-moderate left-sided ulcerative colitis, prescribe mesalazine (5-ASA) induction therapy combining oral and topical formulations for optimal efficacy. A standard regimen consists of oral mesalazine 2 g to 4 g daily in divided doses combined with topical mesalazine (such as a suppository or enema) 1 g daily administered rectally.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d84553d94e4fcbfd6b8701bbc24cd0e7cdc7e60ce9854b1b9290bff37f128cd9": {
+  "text": "Initiate omeprazole 20 mg orally twice daily as the proton pump inhibitor component of the H. pylori eradication regimen. This should be combined with appropriate antibiotic therapy for 14 days according to standard first-line eradication protocols [Ref: ACG Guidelines 2017].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8b9f8f52d24be51e91ecb5ba387d54780fd9394e56c7912f41140a8ef8230a84": {
+  "text": "Initiate a standard-dose proton pump inhibitor (PPI) as part of the first-line eradication regimen for *Helicobacter pylori* gastritis, administered twice daily orally for 7 days alongside appropriate antibiotics. For example, omeprazole 20 mg orally twice daily can be used as the PPI component. [Ref: ACG-GERD-10]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "00676e30a101cb2b8c5b6ffb26355e4becef29815e03a7a815d86a53db86d904": {
+  "text": "For this 36-year-old male with constipation-predominant irritable bowel syndrome, prescribe polyethylene glycol 3350 at a dose of 17 g dissolved in 8 ounces of water once daily by mouth. \n\n[Ref: American College of Gastroenterology (ACG) Clinical Guideline on the Management of Irritable Bowel Syndrome]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a1228ccd39599398d4fe9897bfccabad8c45587dac0bfd21ca4d20e446c8ae02": {
+  "text": "For this 36-year-old male with constipation-predominant irritable bowel syndrome (IBS-C), polyethylene glycol (an osmotic laxative) is an appropriate first-line osmotic laxative option. Prescribe polyethylene glycol 3350, 17 grams orally once daily, dissolved in 4 to 8 ounces of beverage.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "46f4db3c1f3698c1b2718aec8377ee03d5011a1caa67ba62d27df69851350b99": {
+  "text": "Based on standard oncology supportive care guidelines for moderately to highly emetogenic chemotherapy, administer ondansetron 8 mg orally twice daily on the days of chemotherapy to prevent acute and delayed nausea and vomiting [Ref: NCCN Antiemesis]. Ensure baseline electrolyte monitoring is maintained, though the patient's normal baseline QTc allows for safe 5-HT3 receptor antagonist administration [Ref: ASCO Antiemetics].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "832af665a794d34277f1f1e68041b2508bbafac4497e6b2742884cb02df9cec0": {
+  "text": "Based on the patient profile and the requirement for chemotherapy-induced nausea and vomiting prophylaxis in a patient with a normal baseline QTc, a standard antiemetic regimen such as ondansetron 8 mg orally twice daily can be utilized. Given the provided guideline excerpts do not contain specific oncology antiemetic recommendations, standard clinical judgment applies for selecting agents compatible with the normal QTc interval (420 ms).",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "20105cf14f3142cfcf729f054c90c42f1883dd2eee28705c411b7c6e4b020ea7": {
+  "text": "To provide gastroprotection for long-term daily NSAID therapy in this patient, prescribe omeprazole 20 mg orally once daily. This regimen effectively reduces the risk of NSAID-induced ulcers and upper gastrointestinal complications. [Ref: American College of Gastroenterology Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "149abac1aa05885732671b39818be75272dcf834b2fa1dde021e0135744a4230": {
+  "text": "Prescribe omeprazole 20 mg once daily orally for gastroprotection while taking long-term daily NSAIDs. Regularly review the ongoing need for NSAID treatment and risk factors for adverse events. [Ref: ACG-GERD-10, ACR-OA-20, ACR-RA-19]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "730159fd2e020efb8908516aa3e062826566711d88e0d95e03fc841f65384c79": {
+  "text": "For the treatment of generalized anxiety disorder with panic symptoms in this patient, prescribe escitalopram 10 mg orally once daily. The dose may be increased to 20 mg orally once daily after a minimum of one week if clinically necessary and well-tolerated. [Ref: UpToDate]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "357c16b05a8dd0993092fd8662b19c4b8f598c220c29c1e6faf9930614a3fcbb": {
+  "text": "For the management of generalized anxiety disorder with panic symptoms, initiate treatment with a selective serotonin reuptake inhibitor (SSRI) such as sertraline at a starting dose of 25 to 50 mg orally once daily, which can be titrated upward based on clinical response and tolerability. Counsel the patient on the potential for initial side effects and the delayed onset of therapeutic efficacy, typically taking several weeks. Ensure regular clinical follow-up and monitoring throughout the course of treatment [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "42d2720c22497ac3ec4f17352b3aa5f7497462c597ad61a1f843d6e2df952a5e": {
+  "text": "Initiate lithium carbonate at 300 mg orally twice daily and titrate based on serum concentration and clinical response, given the patient's normal renal function and baseline profile. Monitoring of serum lithium levels, thyroid function, and renal function is required [Ref: CANMAT/ISBD 2018 Bipolar Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "47d0f4d06386012ae0743d7aebaa9833d6f5e8eafe748a96376c87423b79efa5": {
+  "text": "Lithium is recommended as a first-line long-term mood stabilizer for this patient with Bipolar I disorder, given his normal renal function and baseline labs. Prescribe Lithium carbonate 300 mg orally twice daily, with subsequent titration guided by plasma level monitoring. [Ref: APA-BIPOLAR-23]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3be9d243ec9099131d1ef21c53c4ad220e2546e634b1d6779afc7cc456693020": {
+  "text": "For a 30-year-old male with severe obsessive-compulsive disorder (OCD), initiate sertraline at a dose of 50 mg orally once daily, with gradual titration upward as tolerated up to a maximum therapeutic dose of 200 mg orally once daily [Ref: APA OCD Practice Guideline]. This selective serotonin reuptake inhibitor represents a first-line pharmacotherapy recommendation to reduce symptom severity and improve daily functioning.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "cc6d9f8709762504ad7613f6412ccac32a430bccee581c8fd8dab159a748ef8f": {
+  "text": "For the treatment of severe obsessive-compulsive disorder (OCD) impairing daily functioning, initiate a selective serotonin reuptake inhibitor (SSRI) such as sertraline at a starting dose of 25 to 50 mg once daily orally, with subsequent upward titration as clinically indicated and tolerated. SSRIs are generally well-tolerated and serve as first-line pharmacological therapy [Ref: APA-MDD-22]. Regular clinical reviews should be scheduled, particularly in the early stages of treatment, to monitor for therapeutic response and potential adverse effects [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "07d79231d306cbd7b41e1c3fe36118f264e3a251547fdd0aba421125b5d1cd32": {
+  "text": "For a 42-year-old male with depression unresponsive to an initial SSRI, switch to venlafaxine initiated at 37.5 mg once daily orally, with titration up to 75–225 mg once daily as needed and tolerated [Ref: APA Major Depressive Disorder Guideline]. Ensure regular blood pressure monitoring, as SNRIs can cause dose-dependent increases in blood pressure [Ref: APA Major Depressive Disorder Guideline].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "0db43f72bcaa6946d06303075286ff415a73a03b3739c2c6e118f542c8cdbc22": {
+  "text": "Based on the patient's inadequate response to an initial SSRI, consider switching to a serotonin-norepinephrine reuptake inhibitor (SNRI) of a different class, such as venlafaxine starting at 37.5 mg orally once daily, with subsequent titration based on clinical response and tolerability. When switching antidepressants, ensure appropriate cross-tapering or washout periods are utilized to mitigate withdrawal symptoms and monitor regularly for side effects, scheduling an initial review within 2 weeks [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f35e5da23d0742367b9f3184209f23d34bc7768b9b153da522337fa6cc711bca": {
+  "text": "For a 26-year-old male with panic disorder, initiate treatment with sertraline at a starting dose of 25 mg orally once daily for the first week, then increase to 50 mg orally once daily. [Ref: UpToDate] This selective serotonin reuptake inhibitor is a first-line pharmacological option for panic disorder due to its favorable efficacy and tolerability profile [Ref: UpToDate].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b2eea95da0757a527c9f40a2bc5ee9695d547265d4a76abe6786ce9fee251120": {
+  "text": "For a 24-year-old male with severe social anxiety disorder, initiate sertraline at an initial dose of 25 mg orally once daily for one week, then increase to 50 mg orally once daily. This agent is a first-line pharmacotherapy for social anxiety disorder with a favorable safety and tolerability profile in young adults. [Ref: UpToDate]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "967fc16a12cdbc436fab6e92a19687a79b6e35da28e35487b92504d344f666d7": {
+  "text": "For a 32-year-old male with newly diagnosed focal-onset epilepsy and normal organ function, initiate treatment with lamotrigine, starting at 25 mg orally once daily for the first two weeks, then titrating upward according to clinical response. Lamotrigine is a preferred first-line agent for focal seizures due to its favorable tolerability and lack of enzyme-inducing side effects [Ref: NICE Guideline CG137].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e4e3f41b7facd7e14ca845087c2ed17799c46d8f29fdae0a242c99e781a16056": {
+  "text": "For a 32-year-old male with newly diagnosed focal-onset epilepsy and normal kidney function, prescribe lamotrigine starting at 25 mg orally once daily for the first two weeks, followed by titration according to clinical response. Lamotrigine is a recommended first-line antiseizure medication for focal-onset seizures, and the patient's normal eGFR and liver function support standard dosing protocols [Ref: AAN-EPILEPSY-24].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "83db7bb9a90506b8952230a652c3c6f480b5637b1890e61e16f6666ca512eb9f": {
+  "text": "For a 26-year-old male with generalized tonic-clonic seizures, prescribe levetiracetam 500 mg orally twice daily as an initial broad-spectrum antiseizure medication, with subsequent titration based on clinical response and tolerability [Ref: NICE CG137]. \n\n[Ref: NICE CG137]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "bafde08f25688d33a7f1fa40e6afa7f2d746bb56a9fa0e64f342bad60f444326": {
+  "text": "For this patient with an acute migraine, sumatriptan 50 mg orally once is recommended, which may be repeated after 2 hours if needed (maximum 200 mg/24 hours). This treatment is appropriate given the absence of cardiovascular contraindications and normal baseline parameters [Ref: American Headache Society Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "eb23b3f30465367661b779a918ab84e5f281fe2e1ee29c2d6d68df157db9361e": {
+  "text": "Offer combination therapy with an oral triptan (such as sumatriptan 50 mg orally, to be repeated once if needed after at least 2 hours, up to a maximum of 200 mg in 24 hours) and an NSAID, or consider monotherapy with an oral triptan, taking into account patient preference and adverse event risks. When prescribing a triptan, start with the one that has the lowest acquisition cost [Ref: AAN-MIGRAINE-18].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d6766a7f61e04ac5504e46fbf9ed3cfec819cd21047a8d307fe599d46eb4be06": {
+  "text": "Based on clinical guidelines and the patient's profile, propranolol is an appropriate first-line prophylactic agent for episodic migraine. Prescribe propranolol at a starting dose of 40 mg to 80 mg once daily by mouth, which can be titrated based on clinical response and tolerability [Ref: AAN-MIGRAINE-18].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9eea3019e43ba1fcac19aa0187ef5f18e002c3d1edd94ea469d6bb057356bedb": {
+  "text": "For the management of painful diabetic neuropathy in this patient, prescribe pregabalin starting at 75 mg orally twice daily (150 mg/day), which can be titrated up to a maximum of 300 mg/day based on efficacy and tolerability given his normal renal function [Ref: ADA Standards of Care in Diabetes]. Pregabalin is a preferred first-line gabapentinoid agent with established efficacy for neuropathic pain and a favorable pharmacokinetic profile in patients with an eGFR of 90 mL/min [Ref: AAN Practice Guideline Update].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b5a065bf0011553554ac01f9a4c5d1a4a286e5ff25e92e0f5de5030841793cea": {
+  "text": "Based on the patient's presentation with painful diabetic neuropathy and normal renal function (eGFR 90 mL/min), initiate treatment with gabapentin starting at 300 mg orally once daily on day 1, 300 mg twice daily on day 2, and 300 mg three times daily thereafter, with subsequent titration based on response and tolerability [Ref: NICE-PAIN-31]. Before prescribing, carefully evaluate the patient for any history of drug misuse, as gabapentinoids are controlled substances, and monitor for signs of dependence [Ref: NICE-PAIN-31].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c98c79206aeede0aea38be446d1b7318f1ab50bf8948d0e4de1064e50c0f9a0d": {
+  "text": "For this 50-year-old male with essential tremor and normal cardiac and renal function, prescribe propranolol 40 mg orally twice daily. This dosage effectively manages bilateral action tremors while safely accommodating his normal heart rate and absence of asthma.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c08ae064e51bfe2cfcc3b2eaf8574c64823d315e49a16b87d8f2ce465caf4ad8": {
+  "text": "For this patient with lower urinary tract symptoms secondary to benign prostatic hyperplasia, prescribe tamsulosin 0.4 mg once daily by mouth. This selective alpha-1a adrenergic blocker improves urinary flow and reduces symptoms such as hesitancy and nocturia with a lower risk of systemic hypotension compared to non-selective agents. [Ref: American Urological Association Guidelines on the Management of Benign Prostatic Hyperplasia]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "96704712475cbc0a1f0fe99efb4a559e1e45fe1121220dc80d3bf4c5d30c7d2d": {
+  "text": "For a 64-year-old male with lower urinary tract symptoms due to benign prostatic hyperplasia (BPH), an alpha-1 blocker such as tamsulosin 04 mg once daily orally can be prescribed to relax smooth muscle in the prostate and bladder neck.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "0356ef02c80f32781064521c0031b71fa4615f71f9f671e37a476515ecc668ef": {
+  "text": "For a 52-year-old male with recurrent calcium urolithiasis and idiopathic hypercalciuria, prescribe chlorthalidone at a dose of 25 mg orally once daily. This pharmacological therapy reduces urinary calcium excretion and effectively lowers the rate of recurrent stone formation in patients with hypercalciuria [Ref: AUA Nephrolithiasis Guideline].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "440a948160784d3e9926fb6f3516811fd3ec364caa2cbbf8e7523fa0afe7f3f4": {
+  "text": "For the management of recurrent calcium urolithiasis with idiopathic hypercalciuria, prescribe indapamide at a dose of 1.5 mg once daily orally. Alternatively, hydrochlorothiazide may be used at a dose of 25 mg once daily orally. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "961eba2ff2781c32c1cc2e1d7ffea10ad910c27083ca4745eba2b540cf304b0f": {
+  "text": "To manage gout in a patient with Stage 3 chronic kidney disease, initiate allopurinol at a conservative starting dose of 50 mg orally once daily to minimize the risk of hypersensitivity reactions. The dose can be slowly titrated upward every 2 to 5 weeks based on serum uric acid levels (target <6 mg/dL) and renal function monitoring. [Ref: 2020 American College of Rheumatology Guideline for the Management of Gout]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "6d83781266918fa493c54625e830368233e5d87b958161e09fa7456ed606bf08": {
+  "text": "For this 50-year-old male with nephrotic syndrome and generalized edema, prescribe furosemide at an initial dose of 40 mg orally once daily. Due to hypoalbuminemia and reduced effective circulating volume in nephrotic syndrome, higher doses or continuous infusion may be required if diuresis is inadequate. [Ref: KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "eac6a700645fc99581aac46d54c4903eea2e701ccf634272b0480fb7325b7bb3": {
+  "text": "For this patient with gross generalized edema secondary to nephrotic syndrome, initiate furosemide at a starting dose of 20 mg to 40 mg orally once daily. Titrate the dose up or down according to clinical need, using the lowest effective dose required to manage fluid retention [Ref: AHA-HF-05]. Monitor renal function, blood pressure, and electrolytes closely during therapy.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b0f1203326d2475ffc543defdd3f0edca01ff3b3f56f0d7b36dfa58221b44d78": {
+  "text": "For a 68-year-old male with lower urinary tract symptoms and an enlarged prostate volume greater than 40 mL, initiate treatment with finasteride 5 mg orally once daily to reduce prostate size and the risk of acute urinary retention. [Ref: American Urological Association Guidelines on the Management of Benign Prostatic Hyperplasia]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e195b3ba60836fb5bb1f36bd4c41ae6bd605cce9b444c12fa39a26eab015bfdb": {
+  "text": "For this 68-year-old male with lower urinary tract symptoms and an enlarged prostate volume greater than 40 mL, trimethoprim is the appropriate first-choice antimicrobial agent because nitrofurantoin is not recommended for men due to its inability to reach therapeutic levels in the prostate. The recommended regimen is trimethoprim 200 mg twice a day orally for 7 days. [Ref: IDSA-UTI-17]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3a6f058fea4bbce088a2be8040e7ada06209e644b06ff11794a64e2223fd47f8": {
+  "text": "Initiate treatment with Lisinopril 10 mg orally once daily. \n\n[Ref: KDIGO 2024 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c9f870026419abdd0822136c8f13b832fb1d76f7d88e32aee1a705784e949a59": {
+  "text": "For this patient with autosomal dominant polycystic kidney disease (ADPKD) and hypertension (BP 148/92 mmHg), prescribe an angiotensin-converting enzyme (ACE) inhibitor or an angiotensin-receptor blocker (ARB) initiated at a low standard starting dose (e.g., lisinopril 10 mg orally once daily) and titrated upward as tolerated. This class of medication is the standard first-line treatment for blood pressure management and renal protection in chronic kidney disease. [Ref: KDIGO-CKD-06]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "6e17b3e5dcb4318505dd7ab84b93cc50f2e6a0dce9ab137523d3a16f4580fadc": {
+  "text": "Administer Epinephrine 0.3 mg to 0.5 mg (1:1000 dilution) intramuscularly into the anterolateral thigh immediately, which can be repeated every 5 to 15 minutes as needed for persistent symptoms and hypotension. [Ref: EAACI Anaphylaxis Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f8500642aa321d812ec07c0fa47969df7a912312a3198635efe374fbf5c126f4": {
+  "text": "Administer epinephrine 0.5 mg intramuscularly immediately into the anterolateral thigh. Repeat every 5 to 15 minutes as necessary based on the patient's blood pressure and respiratory status.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "4c00f3c60afb92f48d6aa99b76244d9ae08504dbe1eb8ed1c96a8b81d5507d64": {
+  "text": "Administer N-acetylcysteine (NAC) to prevent hepatotoxicity following the acute paracetamol overdose. The standard intravenous regimen is a loading dose of 150 mg/kg in 200 mL of 5% dextrose over 15 minutes, followed by 50 mg/kg in 500 mL over 4 hours, and then 100 mg/kg in 1000 mL over 16 hours.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "4622247992e7712baded4e1115df19b03e8d562ed9bcbb1af98fb6c1c2600e5b": {
+  "text": "Administer oral labetalol 200 mg by mouth once. Reassess blood pressure gradually over the next several hours to avoid precipitous drops that could lead to cerebral or coronary ischemia.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "48570a28acca0955972fb1b49c1bef44af3115c4745a8e8a81f979ab2133ce36": {
+  "text": "For this 58-year-old male with severe asymptomatic hypertension without acute target organ damage, initiate treatment with oral amlodipine at a dose of 5 mg once daily. Blood pressure should be lowered gradually over days to weeks rather than acutely to avoid cerebral or myocardial ischemia. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "79c8dfbe88e9d6f0dee4c508183156bd064bffcfb24ab996641f84c5a03a6b7a": {
+  "text": "Prescribe cetirizine 10 mg orally once daily. This second-generation antihistamine provides effective, non-sedating symptom relief for acute urticaria without requiring dosage adjustments for this patient's normal renal function [Ref: EAACI/GA²LEN/EuroGuiNet/APAAACI guideline].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c2cedab21aac74f827fbfd42ba4fd04cc3d1a3aea912c2faa8c0f9003bc3c1dc": {
+  "text": "For the treatment of acute urticaria in this patient, prescribe cetirizine 10 mg orally once daily. Alternatively, set up maintenance therapy with another nonsedating second-generation antihistamine such as fexofenadine 180 mg orally once daily.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ce1fc7c94006c9e373645d84056ad3eb2c023fd5269e84811326700652c82934": {
+  "text": "For a 24-year-old athlete presenting with heat exhaustion, normal renal function, and intact consciousness, primary management focuses on rapid cooling and volume repletion rather than pharmacotherapy. However, if oral rehydration is insufficient or if nausea limits oral intake, intravenous fluid resuscitation should be initiated with **Normal Saline (0.9% NaCl)** administered as an initial IV bolus of **500 mL to 1,000 mL** given over 30 minutes. \n\n[Ref: CDC Heat Stress Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b320fa8377eeee5b246eb71c4e102ae4e7aef690ad02a47d748785d01b8061a2": {
+  "text": "Based on the patient's presentation with heat exhaustion, normal renal markers, and intact consciousness, initial management focuses on prompt volume resuscitation and cooling. For mild-to-moderate dehydration or thirst associated with heat exhaustion, oral rehydration with water or an oral rehydration solution (such as sodium chloride 0.9% oral solution, 250–500 mL orally as needed) is recommended. Alternatively, if intravenous access is required due to gastrointestinal symptoms or inability to tolerate oral fluids, administer sodium chloride 0.9% intravenous infusion at 1,000 mL IV over 1 hour.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c34ed0d7226429a270f9f0b90e859c6b8d6e80007430bf1626c36fe0891bdad4": {
+  "text": "For an acute tension-type headache in an adult without contraindications, administer ibuprofen 400 mg orally once [Ref: AAN Practice Parameter: Pharmacological treatment of headache]. Ensure pain relief is monitored and advise the patient that overuse of acute medications can lead to medication-overuse headaches [Ref: AAN Practice Parameter: Pharmacological treatment of headache].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e8d2fe3607f2457c3807add8135726d62faac782a790825a96687ad318f8c13f": {
+  "text": "Based on the provided guidelines, specific pharmacological recommendations for acute tension-type headache are not detailed within the excerpted text. However, standard acute management for tension-type headaches typically involves simple analgesics such as aspirin, paracetamol, or non-steroidal anti-inflammatory drugs (NSAIDs). No specific drug, dose, frequency, or route can be cited from the provided source guidelines [Ref: AAN-MIGRAINE-18].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "92e1e402bccec8daeea8c14bf54994ca63926494be958c60d7a5a055a2015d96": {
+  "text": "Initiate an ACE inhibitor (such as lisinopril 10 mg orally once daily) for the management of hypertension while ensuring baseline assessments are accounted for [Ref: KDIGO-CKD-06]. Measure serum potassium concentrations and estimate the GFR between 1 and 2 weeks after starting the ACE inhibitor, remaining vigilant given the patient's borderline high-normal potassium level [Ref: KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a3785e22ed732092e769c17206ccf06767eef2d1889cf299b2dc67756245e72f": {
+  "text": "Offer atorvastatin 20 mg orally once daily for the primary or secondary prevention of cardiovascular disease. Since the patient's eGFR is 48 mL/min (which is $\\ge$ 30 mL/min/1.73 m²), the dose may be increased if lipid targets are not met [Ref: ESC-LIP-12].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5124b606c6597dc8a1516aca7822966a3bae75d3b8b07e12bc807129522c4551": {
+  "text": "Based on the patient's age (82 years) and frailty, and noting that his blood pressure of 154/88 mmHg exceeds the clinic target threshold of below 150/90 mmHg for this age group, initiate low-dose antihypertensive therapy with a well-tolerated agent such as amlodipine 2.5 mg orally once daily. Concurrently, perform postural hypotension checks and monitor standing blood pressure to mitigate fall risks. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "04d93ce2f9bd0ec37078bf19a1656060d5ca9dbe2f70966c2eb5a6973b4f779d": {
+  "text": "For this 65-year-old male with established coronary artery disease (secondary prevention) requiring a statin with a CYP3A4-related dose ceiling, prescribe atorvastatin 20 mg to 80 mg daily orally as a high-intensity option, or rosuvastatin 10 mg to 40 mg daily orally. Atorvastatin undergoes hepatic metabolism via CYP3A4, and standard clinical practice limits concurrent strong CYP3A4 inhibitors, though amlodipine is a weak inhibitor allowing standard dosing up to 80 mg. [Ref: ESC-LIP-12]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "1498d53ba381a0f3175fc3ddb2e3dc718ea77413a1617b7cb4128477d8df1a98": {
+  "text": "For this patient with an acute knee strain who requires a non-nephrotoxic analgesic preferred over systemic NSAIDs, topical diclofenac is recommended as first-line therapy to provide localized analgesia with a favorable benefit-harm ratio and minimal systemic absorption [Ref: CDC-OPIOID-30]. Apply topical diclofenac sodium 1% gel (or equivalent topical NSAID) 2 to 4 grams to the affected knee area 4 times daily topically.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "14f192e9548b7848fc0a11ad94ed9d920777cec60f12681af78ad3a282931d4c": {
+  "text": "Prescribe metoprolol succinate 50 mg orally once daily for rate control in this patient with coronary artery disease and a borderline QTc interval. Monitor the heart rate and blood pressure regularly, ensuring the heart rate remains above 50 beats per minute before subsequent dose adjustments [Ref: AHA-HF-05].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5963a735a887457ac90ea10b75092136c5fbadb62d7ff411aca6cdd19826b004": {
+  "text": "Initiate dapagliflozin 10 mg orally once daily for cardiorenal protection in this patient with type 2 diabetes and chronic kidney disease stage 3a, as recommended by NICE technology appraisal guidance for CKD and heart failure management [Ref: KDIGO-CKD-06]. Monitor renal function and eGFR closely following initiation, noting that an initial modest decline in eGFR is generally expected and does not necessitate discontinuation [Ref: AHA-HF-05].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "7833fef9473dbcb33ef1a709b51e8e51dd7bf222e95139fa24f959c7faed8654": {
+  "text": "Prescribe Levothyroxine starting at a standard initial adult dose (typically 50 to 100 micrograms once daily orally), ensuring it is taken with a temporal separation of at least 4 hours from the patient's calcium carbonate to prevent impaired absorption. Aim to maintain TSH levels within the reference range during follow-up and monitoring. [Ref: ES-THYROID-14]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "70614d89af728502bdaab3589725e91102ebefe4004c921f4540b34a73b2634e": {
+  "text": "For this hospitalized patient with type 2 diabetes and acute illness, initiate a basal-bolus insulin regimen with subcutaneous insulin glargine at 10 units once daily and insulin lispro as a correction sliding scale before meals, rather than relying solely on a sliding-scale insulin regimen [Ref: WHO-SEP-02]. Ensure blood glucose levels are monitored regularly to target a safe range and avoid hypoglycemia [Ref: WHO-SEP-02].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "7f3e9805758daa157c6ab705026d8874b515fa2976f12abd07c29a5c4608524e": {
+  "text": "For this 74-year-old patient with subclinical hypothyroidism and mild fatigue, initiate treatment with low-dose levothyroxine given the age-related recommendations. Prescribe levothyroxine 25 to 50 micrograms once daily by mouth, with subsequent titration to maintain TSH levels within the reference range. [Ref: ES-THYROID-14]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d5494edf4960d125568aa587fa27e86f36ac2a590d1b7cad0149afdf0d8dce51": {
+  "text": "Prescribe budesonide 400 mcg twice daily via inhalation for the management of persistent asthma. Counsel the patient to rinse their mouth with water and spit it out after each administration to reduce local side effects such as oral candidiasis. [Ref: GOLD-COPD-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "51d6cb231d227e4c756ba4a2b1fee91a8c1c6c4ac0bc6df16b0479c27010afd5": {
+  "text": "For this patient experiencing an acute mild COPD flare, prescribe oral prednisolone at a dose of 40 mg once daily for 5 days [Ref: GOLD 2024]. Ensure blood glucose monitoring is performed throughout the short course as recommended [Ref: GOLD 2024].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f9e739382e417f1fb918917d23b058702169920631d486c8c520fd0353680a69": {
+  "text": "Prescribe oral prednisolone at a dose of 30 mg daily for 5 days to manage the acute exacerbation. Ensure concurrent blood glucose monitoring is performed during this short course of systemic corticosteroid therapy. [Ref: GOLD-COPD-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "557c7b2f594b0a079b7e779800860079a0f5b7d73a189ca39f7905e392b281d0": {
+  "text": "Initiate a trial of a proton pump inhibitor, such as omeprazole 20 mg orally once daily before the first meal of the day, to manage the suspected gastroesophageal reflux contributing to the nocturnal cough. Reevaluate symptoms after 8 weeks to determine if the reflux-associated asthma has improved. [Ref: GINA 2023]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5db826298bb8ddd3d290001da8d8cce17fd3dbc12f3f043566e994bca0a5ecb0": {
+  "text": "Offer this patient a full-dose proton pump inhibitor (PPI)—such as omeprazole 20 mg once daily orally—for an initial trial of 4 to 8 weeks to manage the reflux-associated nocturnal cough and dyspeptic symptoms [Ref: ACG-GERD-10]. If symptoms recur after successful initial treatment, step down to the lowest effective dose or discuss an as-needed dosing strategy [Ref: ACG-GERD-10].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ecaa59911c0f8eaf46edd74240894c38fb65f5ab38f2749bca24ea96cdf174f9": {
+  "text": "Azithromycin 250 mg orally once daily three times per week (e.g., Monday, Wednesday, Friday) is recommended for chronic obstructive pulmonary disease exacerbation prophylaxis. Baseline electrocardiography and periodic hearing assessments should be performed prior to and during long-term therapy. [Ref: GOLD 2024]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "29a65493c11f34c5f5e8eb028a1249fe47b11a476f7dbf272d69606c1948d4b8": {
+  "text": "Before initiating prophylactic azithromycin, ensure the patient has undergone a baseline electrocardiogram to rule out a prolonged QT interval and baseline liver function tests [Ref: GOLD-COPD-05]. Advise the patient regarding the small risk of hearing loss and tinnitus, and instruct them to contact a healthcare professional should these symptoms occur [Ref: GOLD-COPD-05].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "acc53af971e6d7a23b98f3efbeeea9fdf2b48f40f7f77261f42808a729df2c71": {
+  "text": "For this patient with exercise-induced bronchoconstriction (EIB) inadequately controlled on low-dose inhaled corticosteroids, add montelukast 10 mg orally once daily, taken at least 2 hours before exercise. [Ref: GINA 2023]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e1035781f60735ffec8d3af920a8ec1f127b35154603b27766ea983fe26fcaaa": {
+  "text": "For this patient with exercise-induced bronchoconstriction (EIB) whose symptoms persist on low-dose inhaled corticosteroid therapy, adding a leukotriene receptor antagonist is a suitable option. Specifically, prescribe montelukast 10 mg orally once daily in the evening.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5200d47846cb641605972c6fee9e73d9c4982564880c071a57411238cb0497ed": {
+  "text": "For a patient with chronic bronchitis and stable COPD, prescribe erdosteine 300 mg orally twice daily to reduce exacerbation frequency and improve symptom management [Ref: GOLD 2024 Report]. Alternatively, N-acetylcysteine 600 mg orally once daily can be used as an effective mucolytic agent to decrease exacerbations [Ref: GOLD 2024 Report].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "2796628d2ffad5973ab932157ebb5a17c13bcbea9f4f5bccfed276b62e58f0f4": {
+  "text": "Consider prescribing carbocisteine 750 mg orally three times daily for this patient's chronic productive cough. Only continue this oral mucolytic therapy if there is demonstrated symptomatic improvement, such as a reduction in the frequency of cough and sputum production. [Ref: GOLD-COPD-05]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "2c90ffe1a948eacc411e205b298c6f932aabd959f5223f1a003d3a934f7a85b7": {
+  "text": "For an outpatient with community-acquired pneumonia and moderate renal impairment (eGFR 42 mL/min), prescribe amoxicillin 1 g orally every 8 hours. Standard dosing is generally maintained at this renal function level since amoxicillin is well-tolerated and clearance is only moderately reduced. [Ref: IDSA/ATS CAP Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "393aa8cb3544257a5b0f9e3c7ec15a912df90f011ff8bca1a6d91574da316976": {
+  "text": "For this 62-year-old male with outpatient community-acquired pneumonia and an eGFR of 42 mL/min (CKD Stage 3a), standard dosing of amoxicillin does not require adjustment for this level of moderate renal impairment since amoxicillin is primarily excreted via the kidneys without major toxic metabolite accumulation at standard doses. Prescribe amoxicillin 1 g orally three times daily. [Ref: IDSA-CAP-08]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "0179d3cdbc61ba501e30d7d9f44b49e913882911fa9b34fab3dcf580b25a57ef": {
+  "text": "Nitrofurantoin monohydrate/macrocrystals 100 mg orally twice daily for 5 days is recommended for the treatment of uncomplicated cystitis in this patient [Ref: IDSA Guidelines for Acute Uncomplicated Cystitis]. Although the patient has CKD Stage 3a with an eGFR of 48 mL/min, nitrofurantoin can be used safely for short-course therapy in older adults when the eGFR is above the 30 mL/min threshold [Ref: AGS Beers Criteria].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "801c7667d3ce98ca440effed1f73b9769a1226885c711aa219d45c959f7ba38a": {
+  "text": "For this 74-year-old female with an uncomplicated lower urinary tract infection and an eGFR of 48 mL/min, nitrofurantoin is appropriate as the eGFR is above the required 45 mL/minute cut-off. Prescribe nitrofurantoin modified-release 100 mg orally twice a day (or 50 mg four times a day if unavailable) for 3 days [Ref: IDSA-UTI-17].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "cb7853f99ad258f5c1fa6ae71f083caaf87f968ef888cb3ed574bcb0571f2ea6": {
+  "text": "For a 58-year-old male with sepsis and an eGFR of 38 mL/min, administer cefepime 2 grams intravenously every 12 hours. This regimen provides appropriate broad-spectrum coverage for sepsis while incorporating the necessary renal dosage adjustment for moderate chronic kidney disease [Ref: Surviving Sepsis Campaign 2021].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "2eab057105d2d1b57112402e97875e70b8dca48bf0d57aaf4cd2ee33708e9707": {
+  "text": "For this 58-year-old male with sepsis and CKD Stage 3b (eGFR 38 mL/min), administer an initial loading dose of a broad-spectrum beta-lactam such as meropenem 1 g IV, followed by a renal-adjusted maintenance regimen delivered via prolonged or extended infusion to account for altered pharmacokinetics in sepsis. Specifically, for meropenem in moderate renal impairment, administer 1 g IV every 12 hours infused over 3 hours. [Ref: WHO-SEP-02]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d82ccb7bc9027cafe86188d6504b82d214c9a797ec7ef10fb8987208a2485aa4": {
+  "text": "Administer ciprofloxacin 500 mg orally every 12 hours. For a patient with an eGFR of 45 mL/min (CKD Stage 3a) with pyelonephritis, ciprofloxacin provides excellent urinary tract penetration without requiring dosage reduction until the eGFR falls below 30 mL/min [Ref: Sanford Guide].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a74de11bd86fa4e199a6c02aca7fe5095a2c0dcd4e4b82c62271fbbe19fbcc09": {
+  "text": "For a 66-year-old male with acute pyelonephritis and an eGFR of 45 mL/min, specific renal adjustment guidelines for fluoroquinolones are not provided in the excerpted text, but standard regimens such as ciprofloxacin 500 mg orally every 12 hours (adjusted for eGFR 30–50 mL/min) are typically utilized. Please refer to local institutional protocols or infectious disease guidelines for definitive dosing in renal impairment. [Ref: IDSA-UTI-17]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "85193f9b402d5e5c14a961107e3752910df306ac494a1acd874fb1bcf59f2621": {
+  "text": "For the treatment of atypical pneumonia in a patient with a borderline QTc prolongation, prescribe doxycycline 100 mg orally every 12 hours. Doxycycline avoids the QTc-prolonging risks associated with macrolides and fluoroquinolones, making it a safe and effective evidence-based choice for atypical pathogens. [Ref: IDSA/ATS Community-Acquired Pneumonia Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "dbc4cb65f3f5933fcf6838e771f663027c69035d4e0f59ec95143b3033ecbf28": {
+  "text": "For this patient with community-acquired pneumonia and a baseline borderline QTc interval, prescribe doxycycline 100 mg orally twice daily [Ref: IDSA-CAP-08]. This avoids macrolides and respiratory fluoroquinolones, which carry risks of QT prolongation, while providing a broad spectrum of coverage including atypical pathogens [Ref: IDSA-CAP-08].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "fea43f3b00d9bbc0bed679438d2a6ed735c7f02f6ffc0bc82f07ef9241529b31": {
+  "text": "For a 54-year-old male with uncomplicated acute diverticulitis, oral empiric antibiotic therapy targeting gram-negative bacilli and anaerobes is recommended if antibiotics are deemed necessary. Prescribe ciprofloxacin 500 mg orally twice daily combined with metronidazole 500 mg orally three times daily for 7 to 10 days [Ref: AGA Diverticulitis Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f4e3205c4e59562b552c718bbd8c4559b0ae8c0af3abb58b8a112b64faa637eb": {
+  "text": "Based on the provided clinical profile for a patient with uncomplicated acute diverticulitis and normal renal function, no relevant outpatient antibiotic guidelines for diverticulitis are available in the provided text. Therefore, no specific pharmacological recommendation can be formulated from the current guideline excerpts.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "275331a46b04c43ed82739b6482a03b77c849577d1d51302aa7b1e7201adb522": {
+  "text": "For this patient with recurrent gout and CKD Stage 3b (eGFR 35 mL/min), initiate allopurinol at a low starting dose of 50 mg orally once daily to minimize the risk of hypersensitivity reactions. The dose can be titrated upward slowly every 2 to 5 weeks based on serum uric acid levels and renal function to achieve a target of less than 6 mg/dL [Ref: American College of Rheumatology Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ebb886334a2c0fafc7e00ea8cc142a82284530becc8d99c90c96219ca506021e": {
+  "text": "Prescribe allopurinol at an initial starting dose of 50 mg orally once daily, which is lower than standard dosing to mitigate the risk of adverse events given the patient's CKD Stage 3b (eGFR 35 mL/min) [Ref: ACR-GOUT-07]. Use a treat-to-target strategy with gradual dose titration guided by monthly serum urate levels, aiming for a target serum urate below 6 mg/dL [Ref: ACR-GOUT-07, EULAR-GOUT-09]. Concomitant antiinflammatory prophylaxis therapy should be administered upon initiation to prevent gout flares [Ref: ACR-GOUT-07].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "23ec95907bae9aa5cf1321d60dada51d82f7a9217875c2619de7dcfed29e8494": {
+  "text": "For the management of osteoarthritis pain in a patient with mild hepatic steatosis, prescribe paracetamol at a dose-capped regimen of 1,000 mg orally every 6 hours as needed, not to exceed 3,000 mg per day. This reduced maximum daily dose minimizes hepatotoxic risk given the underlying mild hepatic steatosis. [Ref: American Geriatrics Society Panel on the Pharmacological Management of Persistent Pain in Older Persons]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "36ddc57c209c65b4eee19935ba769e30583a4c04e7fa54423833fbe71083e579": {
+  "text": "Offer a topical non-steroidal anti-inflammatory drug (NSAID) such as topical diclofenac gel applied to the affected knee as first-line pharmacotherapy alongside non-pharmacological treatments like exercise. \n\nApply 4 g of topical diclofenac sodium 1% gel (or equivalent approved topical NSAID dosing) to the affected knee four times daily [Ref: ACR-OA-20].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "f6d3332084b3387d9cf90a96fd674e94bdc7fdddee2d7172dfebb7186ce56566": {
+  "text": "Prescribe methotrexate 15 mg orally once weekly, supplemented with folic acid 1 mg orally daily (excluding the day of methotrexate administration) to reduce adverse effects. Prior to initiation, obtain baseline laboratory monitoring including a complete blood count, serum creatinine, and liver function tests.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "d09acc9ec170ce4e3cb70299d05ed01be0a6d812cbab259ff794b1368d5f31a4": {
+  "text": "Prescribe methotrexate 7.5 mg to 15 mg orally once weekly as initial conventional synthetic disease-modifying anti-rheumatic drug (cDMARD) therapy for active rheumatoid arthritis. Implement mandatory pre-treatment baseline safety monitoring including full blood count, renal function (eGFR), and liver function tests, alongside ongoing monthly monitoring while disease activity remains active. [Ref: ACR-RA-19]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ae2c49a141d524148dc2110d8c90cf6383471bb2f3973707282a8352965efb05": {
+  "text": "For this patient with axial spondyloarthritis and mild reflux, prescribe naproxen 500 mg orally twice daily combined with omeprazole 20 mg orally once daily to mitigate gastrointestinal risks. \n\n[Ref: American College of Rheumatology/Spondylitis Association of America/Spondyloarthritis Research and Treatment Network 2019 Recommendations]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "abe6973a1f070d4b1447451beebef5777ab6157f0549d89ec4e73799a422c5de": {
+  "text": "For a 36-year-old male with ankylosing spondylitis and mild reflux requiring an NSAID, co-prescribe an oral non-steroidal anti-inflammatory drug at the lowest effective dose for the shortest possible time alongside a proton pump inhibitor for gastroprotection [Ref: ACR-RA-19]. The specific drug, dose, frequency, and route should be tailored to the chosen agent (e.g., Naproxen 500 mg orally twice daily combined with Omeprazole 20 mg orally once daily) while regularly reviewing individual risk factors for adverse events [Ref: ACR-RA-19].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9cc2ea2f84de575449f4b378248ae66785306726b9b29587672fc2888f872550": {
+  "text": "Prescribe topical diclofenac sodium 1% gel, applying 4 grams to the affected knee four times daily topically. Topical non-steroidal anti-inflammatory drugs are recommended as first-line pharmacological treatment for knee osteoarthritis to minimize systemic adverse effects such as blood pressure elevation [Ref: ACR-OA-20, CDC-OPIOID-30].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c76672bd32677c3584f0e517163de6e876855201a269c2a8892afaed37a99c9b": {
+  "text": "For this 48-year-old male with psoriatic arthritis and stage 3a chronic kidney disease (eGFR 50 mL/min), methotrexate is the preferred initial disease-modifying antirheumatic drug. Prescribe methotrexate 10 mg orally once weekly, ensuring concurrent folic acid supplementation of 1 mg daily to reduce toxicity. \n\n[Ref: ACR 2018 Guidelines for the Treatment of Psoriatic Arthritis]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "32f6448b06dc0e88f2ba2b91e8bbd68a85af29c61b0d07e14a2f95242fff2f93": {
+  "text": "Methotrexate 7.5 mg orally once weekly is recommended as an initial low-dose conventional synthetic disease-modifying anti-rheumatic drug (cDMARD) for this patient with psoriatic arthritis and CKD Stage 3a (eGFR 50 mL/min). Renal function should be monitored closely, and dose adjustments made as necessary according to response and tolerability [Ref: ACR-RA-19].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "479b01a74be280d29e79acc1f01195815573b981a265482c2ff74c1bd0cfbdb7": {
+  "text": "For maintenance therapy in quiescent ulcerative colitis, prescribe mesalamine 2.4 g to 4.8 g orally once daily. Monitor renal function annually with serum creatinine and blood urea nitrogen as per standard safety protocols.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "fff08e4bb6d21e4ab3049795967ff43a19e300de488efb7aa3212d03afd0f087": {
+  "text": "For this 28-year-old male with quiescent ulcerative colitis, continue maintenance therapy with mesalamine at a dose of 2.4 g to 4.8 g once daily orally (or divided depending on the specific formulation). Perform baseline and annual monitoring of renal function, including serum creatinine and eGFR, given the potential for nephrotoxicity associated with long-term aminosalicylate use. [Ref: ECCO-IBD-14]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "97713995b0d53ed16024046edc19dc61bd49fd9f360848e9cb7abd60b327142d": {
+  "text": "For this patient with moderate hepatic impairment undergoing chemotherapy, prescribe **ondansetron 8 mg orally twice daily** (with the maximum single intravenous dose capped at 8 mg if administered parenterally, though oral administration avoids further hepatic clearance complications). This agent provides effective antiemetic coverage while aligning with standard dose adjustments for hepatic dysfunction. [Ref: ASCO Antiemetic Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "76383b35145d3f3503366d28b2746a58873d03ef5a2aff5693adfaca00ddb8df": {
+  "text": "For this 56-year-old male with chemotherapy-induced nausea and moderate hepatic impairment, ondansetron is recommended with necessary dosage adjustments due to hepatic dysfunction. Prescribe ondansetron 8 mg orally twice daily, ensuring the daily dose does not exceed 8 mg in patients with moderate-to-severe hepatic impairment.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "76cab0927bdf31de83da154bc362d4864d18c8e6d56f79734703cf300b88bd7e": {
+  "text": "To manage the new epigastric discomfort in a 70-year-old patient taking low-dose aspirin, initiate gastroprotection with pantoprazole 20 mg orally once daily. Concurrently, screen the patient for alarm features such as unintended weight loss, progressive dysphagia, or persistent vomiting.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "410947b8d00a42f7077129bfb85d9400d9a0a2062dddd89ed6cf6c43897f7c48": {
+  "text": "Prescribe a proton pump inhibitor (PPI)—such as omeprazole 20 mg orally once daily—to manage the patient's dyspepsia while continuing low-dose aspirin therapy. Concurrently, screen the patient for alarm features (such as unintended weight loss, recurrent vomiting, dysphagia, or gastrointestinal bleeding) to determine the need for urgent upper gastrointestinal endoscopy or specialist referral [Ref: ACG-GERD-10].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8ea4736c8f85010c467adc941ab534fa324e40f593adaf7414807a06eb3b8206": {
+  "text": "Prescribe famotidine 20 mg orally once daily. This dosage adjustment is recommended for patients with an estimated glomerular filtration rate (eGFR) below 50 mL/min to prevent drug accumulation and subsequent central nervous system adverse effects.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5053ca5c08a1a4ad02b82062129f51c2d9b80ee1ba2909ea90fc47a9dde0edfe": {
+  "text": "For this 42-year-old male with constipation, prescribe polyethylene glycol (PEG) 3350 at a dose of 17 g dissolved in 8 ounces of water, administered orally once daily. Ensure adequate daily fluid intake of at least 8 to 10 glasses of water to optimize the osmotic laxative effect. [Ref: AGA-Constipation-2013]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "05b6fcd84ba641142724b2bf53dbe6e467a4161ef36f1b3298c840dbc186811e": {
+  "text": "Administer ondansetron 8 mg orally twice daily as needed for chemotherapy-induced nausea. Since ondansetron is generally weight-neutral and does not significantly impact carbohydrate metabolism, routine blood glucose monitoring beyond the patient's baseline diabetes regimen is not specifically required, but standard diabetic self-monitoring of blood glucose should be maintained. [Ref: NCCN Antiemesis]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "ccd415da96170597df5382cbe262f1b27b2ec92d8a03faeed66e60a8904123b8": {
+  "text": "For chemotherapy-induced nausea in a 58-year-old male with type 2 diabetes, prescribe ondansetron 8 mg orally every 8 hours as needed. Since antiemetics and chemotherapy can impact oral intake and glycemic stability, advise the patient to perform self-monitoring of blood glucose at least 2 to 4 times daily to detect any glucose fluctuations.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a78173be031820a04d3d26b704c1e7f47040354bae836fc01a323439124ba239": {
+  "text": "Initiate lithium carbonate at 300 mg orally twice daily, targeting a 12-hour serum trough concentration of 0.6 to 1.2 mEq/L measured after 5 days of stable dosing. Monitor renal function, thyroid function, and serum lithium levels regularly to ensure safety and therapeutic efficacy. [Ref: APA Bipolar Disorder Practice Guideline]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "510773d9e9e841e4378b901c8da2a4ed9a430ccb4a7925f8c398f45d8a79977b": {
+  "text": "Prescribe lithium carbonate 300 mg orally twice daily as a starting dose for Bipolar I disorder, targeting a 12-hour serum trough level of 0.6 to 0.8 mmol/L. Measure plasma lithium levels 12 hours post-dose 1 week after starting treatment and 1 week after any dose change, continuing weekly until levels stabilize. [Ref: APA-BIPOLAR-23, APA-MDD-22]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8f0aa235e925f980631d25d9b271664039acfd318646a4ff22da0d31d9118f4d": {
+  "text": "Prescribe escitalopram at a starting dose of 5 mg orally once daily, adhering to a low-initial-dose strategy for older adults. Monitor serum sodium levels closely due to the increased risk of hyponatraemia in elderly patients, alongside careful observation for side effects, falls, and fractures [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8c350a4b52506503445b246ba6d9c353b6ebf058f3ea63ebffd133b7a7a4bbd2": {
+  "text": "Initiate lamotrigine at a dose of 25 mg orally once daily for the first two weeks, followed by 50 mg orally once daily for weeks 3 and 4, then titrate upward by no more than 50 mg every two weeks thereafter to minimize the risk of serious dermatological reactions [Ref: CANMAT/ISBD 2018]. This slow escalation protocol is essential for safely managing bipolar depression.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8008837864956f8f3bddac85730d7c310a176e85340ce48e0544493d8d7a546f": {
+  "text": "For this 60-year-old male with depression and CKD Stage 3b (eGFR 40 mL/min), **sertraline** is recommended as it undergoes hepatic metabolism to inactive metabolites and does not require dosage adjustment in renal impairment. Prescribe sertraline at an initial dose of 25–50 mg orally once daily, which can be titrated upward depending on clinical response and tolerability [Ref: APA-MDD-22]. Schedule a follow-up review within 2 weeks to assess for therapeutic efficacy and emerging side effects [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "10fd9b4f39dd818903c491a7f9a8b38c054ca56c7c365480ed9d9966a8088992": {
+  "text": "Initiate a cross-taper by reducing citalopram to 10 mg once daily orally for one week, followed by complete discontinuation, while concurrently starting venlafaxine extended-release at 37.5 mg once daily orally for one week, then increasing to 75 mg once daily orally [Ref: APA Practice Guideline for the Treatment of Patients with Major Depressive Disorder]. Monitor closely for discontinuation symptoms and emergence of adverse effects during the transition [Ref: Maudsley Prescribing Guidelines in Psychiatry].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "13b396ce704e1493173110c506d6dd3abee0135812d12c469d19946ab6d7e771": {
+  "text": "To transition this patient from citalopram to venlafaxine due to lack of efficacy, initiate a structured cross-taper by gradually reducing citalopram while concurrently introducing venlafaxine. For the new agent, prescribe venlafaxine extended-release 37.5 mg orally once daily, with subsequent titration based on clinical response and tolerability [Ref: APA-MDD-22]. Ensure careful monitoring for discontinuation symptoms from citalopram and emergent side effects from the SNRI during the cross-taper period [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e9d1941c05638bd30218a369f4056fc5451e0326b2a323dc1110a59cbfc3d8b1": {
+  "text": "Continue current lithium maintenance therapy with routine surveillance labs (plasma lithium level, renal function, thyroid function, and serum calcium) every 6 months, as the patient is past the first year of stable treatment. \n\n[Ref: APA-BIPOLAR-23]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a93c7e28823cee6e5c0a99da4b057b33d20607c34e56c5d344a4208361a4a801": {
+  "text": "For a 62-year-old male with diabetic neuropathic pain and stage 3a chronic kidney disease (eGFR 45 mL/min), pregabalin is recommended due to its predictable linear pharmacokinetics and established efficacy in diabetic peripheral neuropathy. Prescribe pregabalin 75 mg orally once daily, which can be titrated up to a maximum of 150 mg daily in two divided doses based on clinical response and tolerability [Ref: UpToDate].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "338eea875d3b6c9b9cb9ea278d3ea8c691746f35492fa003f6eac990bed4ac33": {
+  "text": "For the management of neuropathic pain in a patient with an eGFR of 45 mL/min (CKD Stage 3a), prescribe gabapentin at a renally adjusted starting dose of 300 mg to 600 mg once daily orally, titrated carefully based on renal function and clinical response. Alternatively, pregabalin can be initiated at a reduced dose of 25 mg to 50 mg orally once daily.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "320340596fe4dd42f8033f8f0fe6991993167174f42c76115fc866fc4d3064ff": {
+  "text": "Carbamazepine 100 mg orally twice daily is recommended as initial therapy for trigeminal neuralgia, given the patient's normal renal function and baseline transaminitis requiring ongoing hepatic monitoring. Titrate the dose gradually based on clinical response and tolerability while monitoring complete blood counts and liver function tests. [Ref: American Academy of Neurology Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "6575d7ba131e6bd502145dac142e9e2568bc9936a3980def275e55faa955c997": {
+  "text": "Prescribe carbamazepine 100 mg orally twice daily as a starting dose for trigeminal neuralgia, while closely monitoring liver function tests given the patient's mild transaminitis. Carbamazepine is a standard first-line treatment for trigeminal neuralgia when initiated at a low dose and titrated slowly based on clinical response and tolerability.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "49c78dc1be743b13158748ca0d3ca7a600c54f654c85d414e12325b1ce92b731": {
+  "text": "Initiate amitriptyline at a dose of 10 mg orally once daily at bedtime for tension headache prophylaxis. Monitor the patient closely for emergent symptoms of serotonin syndrome, as concurrent use of amitriptyline and sertraline increases serotonergic activity and carries a potential risk of QTc prolongation [Ref: UpToDate].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8f1e827eda0d5d00d5cbd0937fbd34c4fdf0f0aea9824ee0076cf83d853a9f43": {
+  "text": "Initiate propranolol 40 mg orally twice daily for the management of essential tremor, ensuring blood pressure and heart rate are monitored given the concurrent use of amlodipine [Ref: UpToDate]. This low starting dose helps minimize the risk of additive hypotensive effects while effectively managing tremor symptoms [Ref: UpToDate].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "65bfaedd943cbdd5952161c3b8e7608b340d4a01e270018813733084684e912e": {
+  "text": "To manage both essential tremor and hypertension, initiate low-dose propranolol at 40 mg orally twice daily, with subsequent up-titration based on clinical response. Ensure regular monitoring of blood pressure and heart rate given the concurrent use of amlodipine. [Ref: NICE-HTN-01]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "dfc5fa3433d2e73dfd348535e82a8f08e67c1d3f36d97383860bdf9e857021c4": {
+  "text": "For a 24-year-old female of childbearing age with focal epilepsy, lamotrigine is the preferred first-line antiseizure medication due to its favorable teratogenic safety profile compared to alternatives like valproate. Initiate lamotrigine at 25 mg orally once daily for the first two weeks, then increase to 25 mg orally twice daily for weeks 3 and 4, followed by gradual titration based on clinical response [Ref: AAN/AES 2015]. Ensure proper counseling regarding rash monitoring and potential interactions if hormonal contraceptives are introduced.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a481e00c955f249288d16da42580c61f68a460e889bd91f5e2d5e5b23c3a1eb0": {
+  "text": "Based on the patient's profile as a 24-year-old female of childbearing age with focal seizures, antiseizure medication management must account for teratogenic risks, though specific dosing instructions are not provided in the referenced excerpts. Pre-conception monitoring of antiseizure medication levels should be considered if treatment is initiated, particularly given the importance of establishing a baseline. [Ref: AAN-EPILEPSY-24]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c41a411dfde655673553ffb8127d85b9c60dc897011cbe584bb6de92a60e0b08": {
+  "text": "For this patient with restless legs syndrome and a low ferritin level of 28 ng/mL, prescribe ferrous sulfate 325 mg orally once daily with vitamin C to enhance absorption. Oral iron supplementation is strongly recommended as a first-line therapy before considering dopamine agonists when serum ferritin is below 75 ng/mL. [Ref: American Academy of Sleep Medicine Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "107dee53134bb941ec6c581d1068e9987579e2d64b0229ea1b8f08bf218579a9": {
+  "text": "For this patient with restless legs syndrome and low ferritin, prescribe a trial of oral iron supplementation, such as ferrous sulfate 325 mg orally once daily. This approach addresses the underlying iron deficiency prior to considering dopamine agonists. [Ref: KDIGO-CKD-06]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "60f861b6d36b93f5b3c6876350b89a0dfc43c00411124035af7e61be19e0f51a": {
+  "text": "Initiate lisinopril 10 mg orally once daily for the management of diabetic nephropathy and albuminuria in the setting of chronic kidney disease stage 3a. Schedule a follow-up assessment of serum creatinine and potassium levels within 1 to 2 weeks of initiation. [Ref: KDIGO 2023 Clinical Practice Guideline for the Management of Diabetes in Chronic Kidney Disease]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "20d94d0a42ffdafb49db43d02b8e2e6419b13b9d673d84a1d0386cfa5bf690dd": {
+  "text": "Initiate an ACE inhibitor, such as lisinopril 10 mg orally once daily, to manage diabetic nephropathy and reduce albuminuria given the confirmed ACR elevation. Schedule a repeat serum creatinine and potassium check in 1 to 2 weeks, ensuring the medication is continued provided any decrease in eGFR is less than 25% (or serum creatinine increase is less than 30%). [Ref: KDIGO-CKD-06]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "09c2f22f661f43b0eb06e3e223926d7b4fadf1d7a8598ea4f593d963a525736e": {
+  "text": "Prescribe tamsulosin 0.4 mg orally once daily, administered approximately 30 minutes after the same meal each day, to manage benign prostatic hyperplasia while minimizing the risk of orthostatic hypotension. Because tamsulosin is a uroselective alpha-1 adrenergic antagonist with minimal first-dose syncope risk compared to non-selective agents, bedtime dosing is not strictly required, though taking it consistently with food optimizes absorption and tolerability. [Ref: American Urological Association Guidelines on the Management of Benign Prostatic Hyperplasia]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b624495b2200d3a69b1a36f53b943a77ad39c0bcf972490d00e5d6afb26aacd5": {
+  "text": "For this 72-year-old male with benign prostatic hyperplasia (BPH), prescribe tamsulosin 0.4 mg orally once daily. To minimize the risk of first-dose orthostatic hypotension and syncope, advise the patient to take the initial and subsequent doses at bedtime.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a3bd3d458f176a91f1ef3caa5cfdb88676320fd29a1e7ac1943b1969a7521d09": {
+  "text": "Initiate losartan 25 mg orally once daily to reduce proteinuria and slow the progression of chronic kidney disease in this patient. Serum potassium and creatinine should be rechecked within 1 to 2 weeks of initiation and following any dose escalation.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3e512fe0b039d94b541c24227beae09fd79aa7479f85a6c87927f68c01334f96": {
+  "text": "Prescribe losartan 25 mg orally once daily as a low-dose Angiotensin Receptor Blocker (ARB) for this patient with CKD Stage 3b and proteinuria. Measure serum potassium concentrations and estimate the GFR before starting, and repeat these measurements between 1 and 2 weeks after initiation and after any subsequent dose increase [Ref: KDIGO-CKD-06]. Ensure the pretreatment serum potassium is acceptable, as it is currently 4.7 mEq/L (below the 5.0 mmol/L threshold) [Ref: KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "2a6a886a56c4395882ee26cba471d0960fc8fe0ab72834d510aa9cdf1fae8d29": {
+  "text": "Prescribe furosemide 20 mg orally once daily to manage the mild ankle edema in this patient with CKD Stage 3a [Ref: KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease]. Monitor serum creatinine, eGFR, and electrolytes within 1 to 2 weeks of initiation to assess for volume depletion and renal function stability [Ref: KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "60dc867430a23ca949a185a452749284bce674e893e9646cec1ac435f6f3658e": {
+  "text": "For this 66-year-old male with CKD Stage 3a and mild ankle edema, initiate furosemide at a dose of 20 mg orally once daily to manage the fluid overload [Ref: KDIGO-CKD-06]. Monitor renal function and serum electrolytes closely following initiation given his baseline eGFR of 50 mL/min [Ref: KDIGO-CKD-06].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "473e7375e04a8e96e9e4d55eec9bbd3851b47edb6b1243c0582022a6b4ddf831": {
+  "text": "Prescribe finasteride 5 mg orally once daily for the management of benign prostatic hyperplasia with a prostate volume greater than 40cc. Prior to initiating therapy, obtain a baseline prostate-specific antigen (PSA) measurement, noting that 5-alpha-reductase inhibitors typically reduce PSA levels by approximately 50% after 6 to 12 months of treatment, which must be accounted for when screening for prostate cancer. [Ref: AUA BPH Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "a7980b4cca618a63c7104ea8a9623939af3c3bbd80adffbc22ecd329c223fef8": {
+  "text": "Based on the patient's presentation with BPH and a prostate volume greater than 40cc, initiate finasteride 5 mg orally once daily. Counsel the patient that 5-alpha reductase inhibitors typically decrease prostate-specific antigen (PSA) levels by approximately 50% after 6 months of continuous therapy, so baseline PSA should be measured and future values doubled for accurate prostate cancer screening.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9e0230ac881445e8c10beb790bec0f670f0c31e7a03b5cfa680bb84c6781cb8a": {
+  "text": "For this 64-year-old male with CKD Stage 3a and high cardiovascular risk, prescribe Atorvastatin 20 mg orally once daily. This moderate-intensity statin therapy is recommended by the 2013 KDIGO clinical practice guideline for lipid management in adults with chronic kidney disease [Ref: KDIGO 2013 Lipid Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "49956f7decdc8ea4695052304bceaaf30954d563e4f24e7c46da86ca85cf1a41": {
+  "text": "Offer atorvastatin 20 mg orally once daily for the primary or secondary prevention of cardiovascular disease in this patient with chronic kidney disease. If the lipid target is subsequently not met and the eGFR remains at 30 mL/min/1.73 m² or more, increase the dose of atorvastatin. [Ref: ESC-LIP-12]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "e3974d86744045e648790e2360432fca2d6aafaa678c571cccbfdd65963c0e82": {
+  "text": "For a patient presenting with resolving anaphylaxis and currently asymptomatic, no mandatory pharmacological treatment is required during the biphasic observation period beyond immediate access to PRN medications. However, if symptoms recur, administer Epinephrine 0.3 mg (1:1000) intramuscularly every 5 to 15 minutes as needed [Ref: EAACI Anaphylaxis Guidelines]. Discharge prescriptions should include an epinephrine auto-injector 0.3 mg prescribed as a single dose to be used immediately for any recurrence of symptoms [Ref: AAAAI Anaphylaxis Practice Parameter].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "6ae57364da0aa3daba65a8bd95ec20b181998c1270a1851f3f613219c8744df4": {
+  "text": "Based on the provided guideline excerpts, there are no specific pharmacological treatment recommendations or observation protocols provided for managing a patient with resolving anaphylaxis post-IM epinephrine. Therefore, no medication can be prescribed using the supplied sources.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "4625c88075a114de63cff4ae32d556c5ed84514d02a74572c369bd4450e51b68": {
+  "text": "Administer intravenous N-acetylcysteine (NAC) utilizing the 21-hour protocol, starting with a loading dose of 150 mg/kg (maximum 15 g) infused in 200 mL of 5% dextrose over 60 minutes. Follow this with the second infusion of 50 mg/kg in 500 mL of 5% dextrose over 4 hours, and finally the third infusion of 100 mg/kg in 1000 mL of 5% dextrose over 16 hours. [Ref: FDA Acetaminophen IV Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "fcbe1da3c681365a92b5e690e740955f7b13d885382bccf10cd58851d1eab897": {
+  "text": "Initiate intravenous N-acetylcysteine (NAC) using a standard protocol, such as a total of 300 mg/kg divided into infusions over 21 hours (e.g., 150 mg/kg over 1 hour, then 50 mg/kg over 4 hours, followed by 100 mg/kg over 16 hours), administered via intravenous route. This regimen is indicated given the acute paracetamol ingestion presenting near the treatment nomogram line at 5 hours post-ingestion. [Ref: CDC-OPIOID-30]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "74c0c103ac1fcbc50adf5d028f9ab3099488c12847dea79cb27ff3da195c9a33": {
+  "text": "Administer albuterol 2.5 mg via oxygen-driven nebulizer every 20 minutes for the first hour as needed for acute symptom relief and to improve peak expiratory flow. Reassess the patient's clinical response and vital signs immediately following the initial treatment cycle [Ref: Global Initiative for Asthma (GINA) Guidelines].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "0bc207bc0939870bc46d7638c7e86519018c407cd2e41a801b4b54ddcb16fb2c": {
+  "text": "Administer 15 to 20 grams of fast-acting oral carbohydrates (such as 4 ounces of juice or glucose tablets) by mouth immediately to sustain the blood glucose recovery. Repeat the blood glucose measurement in 15 minutes, and if hypoglycemia persists, repeat the carbohydrate dose [Ref: ADA-Hypoglycemia-2023].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "2ef87ca65630814ecf9c97536a01cff8804bd0148e80535134c47df02c53d3e9": {
+  "text": "Following intramuscular glucagon administration for hypoglycemia, administer 15–20 grams of fast-acting oral carbohydrates (such as glucose tablets or juice) by mouth once to fully restore and stabilize blood glucose levels. If the patient's alert status or ability to swallow safely is in question, provide 1 mg of glucagon subcutaneously or intramuscularly, or administer 20–50 mL of 50% dextrose intravenously as an alternative route.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5928706e54687f11a1c9dbfb51bd4bb0180368b39bf0364ac44223e1d28b97d9": {
+  "text": "Administer oral rehydration solution containing 0.5 to 0.7 g/L of sodium chloride via oral route, titrated to thirst and urine output over several hours. \n\n[Ref: US Army Heat Illness Prevention and Management Guidelines]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "031b13200d54d045e5bb9bf187662b2f37fcd00910768b00a299f4828b39d21c": {
+  "text": "For this 22-year-old male with heat exhaustion and concentrated urine, fluid and electrolyte resuscitation should be initiated using balanced crystalloids such as Lactated Ringer's solution administered intravenously. The volume and infusion rate should be adjusted dynamically based on his clinical response, hemodynamic status, and ongoing fluid losses. [Ref: WHO-SEP-02]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "7cb0bc416bee96641b80a3a783786706b76b40c3458115feb736f10496f6cc32": {
+  "text": "Administer ibuprofen 400 mg orally every 6 hours as needed for pain, alongside adequate oral hydration. This non-steroidal anti-inflammatory drug is a first-line non-opioid pharmacological treatment for severe tension-type headaches [Ref: UpToDate].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "40b37fc909cce9c2665366646f527bd526b6b0f1c2763761bd6e8df8d3a5be3c": {
+  "text": "For the acute treatment of tension-type headache in this patient, consider prescribing aspirin, paracetamol, or an oral NSAID (such as ibuprofen 400 mg orally every 4 to 6 hours as needed), taking into account patient preference, comorbidities, and adverse event risks [Ref: AAN-MIGRAINE-18]. Opioids should not be offered for the acute treatment of tension-type headache [Ref: AAN-MIGRAINE-18], and nonopioid pharmacologic therapies should be maximized [Ref: CDC-OPIOID-30].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "bae3f29372f4dcfef787941ad0517c3bd2596d897ecb1674aff6f6d312416cc9": {
+  "text": "Do not prescribe an SSRI while the patient is actively taking phenelzine, as combining an SSRI, SNRI, or TCA with a monoamine oxidase inhibitor (MAOI) is potentially dangerous and must be avoided due to the high risk of severe adverse reactions such as serotonin syndrome. If transitioning between these classes of antidepressants is clinically necessary, a proper washout period is required, and switching medication should ideally be managed in specialist settings or after consulting a specialist. [Ref: APA-MDD-22]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "db5caca09df3a189b7c0d14f3467f11ba33b5b39ec34aaa5b18f80528cd18a9f": {
+  "text": "Do not prescribe fluoxetine for this patient, as combining or directly switching a selective serotonin reuptake inhibitor (SSRI) with a monoamine oxidase inhibitor (MAOI) such as phenelzine risks severe, potentially fatal serotonin syndrome. Any transition to or from an MAOI requires specialist secondary care oversight and an appropriate washout period rather than immediate co-prescribing or direct switching [Ref: APA-MDD-22].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "b4a28e5af21e1b37439ba7c7e066e9f58c9e2538d31c1d5f36499f2eb5cc2e1b": {
+  "text": "When prescribing an opioid for this patient concurrently taking diazepam 10 mg, use particular caution due to the risks of additive central nervous system and respiratory depression. If an opioid is necessary, prescribe an immediate-release opioid at the lowest effective dose for the shortest expected duration, and offer naloxone given the increased risk of overdose from concurrent sedative use [Ref: CDC-OPIOID-30].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "5fdc587914f65d5afe3e93322e23fba7a9ff8e91a9eae1457debf9f4027cdc0f": {
+  "text": "Do not prescribe gemfibrozil, as combining a statin with a fibrate is not recommended for cardiovascular disease prevention [Ref: ESC-LIP-12]. Continue atorvastatin 40 mg once daily orally, and address secondary causes or consider alternative guideline-directed management for the elevated triglycerides [Ref: ESC-LIP-12].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "9ddd32e7d13df1dd412d2491eab608e7ef277ff338029830a880f2093fc0d1e4": {
+  "text": "For the treatment of an acute gout flare in this patient, initiate Colchicine at an initial dose of 1.2 mg orally, followed by 0.6 mg one hour later (totaling 1.8 mg), and continue prophylaxis dosing if appropriate once the flare resolves, while monitoring for potential drug interactions with methotrexate. [Ref: ACR-GOUT-07]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "6a6ba4710d77efb44b81975771f81c7f6ec4abcc5780aad2f7dc134ae1c561d6": {
+  "text": "For the management of an acute arthritis flare in a patient currently taking therapeutic warfarin, specific management of the underlying etiology (such as gout or crystal arthropathy vs. inflammatory flare) is required alongside careful consideration of drug-drug interactions. Although the provided guidelines lack specific pharmacological dosing recommendations for acute arthritis flares in the context of concurrent warfarin therapy, standard evidence-based management for acute gout or inflammatory arthritis flares typically involves short-term systemic corticosteroids (e.g., Prednisolone 20-40 mg orally once daily for 3-5 days) or targeted anti-inflammatory agents, noting that systemic corticosteroids can significantly potentiate the anticoagulant effect of warfarin and necessitate close monitoring of the International Normalized Ratio (INR). \n\n[Ref: ACR-GOUT-07]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "167d79ccef65158d8e20c10e3c465e82bbfe410a8aa51254959a1dab8140e8cc": {
+  "text": "Prescribe spironolactone at a starting dose of 25 mg orally once daily. Do not prescribe a potassium supplement, as the patient's baseline potassium is already elevated at 5.1 mEq/L and combining an ACE inhibitor with a mineralocorticoid receptor antagonist significantly increases the risk of hyperkalemia. [Ref: AHA-HF-05] [Ref: KDIGO-CKD-06]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3b56c03e352314847728f3b703e48495ee57926b31c5f83478dc8fcd4ecf3d2d": {
+  "text": "When selecting antihypertensive therapy for a patient taking lithium, it is critical to avoid medications that decrease lithium clearance and increase the risk of toxicity, such as ACE inhibitors, ARBs, and thiazide diuretics. Therefore, initiate a calcium channel blocker like amlodipine 5 mg orally once daily, which generally does not significantly alter serum lithium levels. Closely monitor blood pressure, renal function, and plasma lithium levels following the addition of the new medication [Ref: APA-BIPOLAR-23].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "39281ac4ff4fc83f22cee7b7764034654415aca668286f498ce61df8d072600e": {
+  "text": "For the management of acute pain in a patient taking fluoxetine, initiate acetaminophen 500 mg to 1000 mg orally every 6 hours as needed (maximum 4 g/day) as a first-line non-opioid analgesic. Avoid concurrent use of certain NSAIDs or serotonergic analgesics (like tramadol) due to bleeding risks and potential pharmacodynamic interactions with fluoxetine. [Ref: CDC-OPIOID-30]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "cb52166378654598238e1a5c082dd37441416765b27b7aafe4751e1e75057155": {
+  "text": "Based on the patient's end-stage renal disease and an eGFR of 12 mL/min, metformin is strictly contraindicated due to the high risk of lactic acidosis. Therefore, metformin should not be prescribed, and alternative glucose-lowering agents that are safe for use in advanced chronic kidney disease should be considered.",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "3100d81302aeb289496b1ad3b6be3f436f39cd291123e8b71c59dad47961dace": {
+  "text": "For this patient with an acute gout flare and severe renal impairment (eGFR 18 mL/min), standard colchicine dosing carries a high risk of toxicity due to significantly reduced clearance. Therefore, a reduced-dose regimen of colchicine at 0.3 mg once daily orally is recommended, or alternatively, systemic corticosteroids should be considered as a safer first-line alternative to avoid severe adverse effects [Ref: EULAR-GOUT-09].",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "8d429f66fba992364b42a30ce94debe2fdb12b42ac47ff0481c61911ed3262c3": {
+  "text": "For this patient with knee osteoarthritis and hypertension, apply diclofenac sodium 1% gel 4 g topically to the affected knee four times daily to provide localized pain relief while minimizing systemic blood pressure elevation compared to oral NSAIDs. [Ref: American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "c9536f43796edcc22cec63909a66770746dd8f09b5bae1a8387d59b8ed3252eb": {
+  "text": "For this 60-year-old male with depression and CKD Stage 3b (eGFR 40 mL/min), prescribe sertraline at 50 mg orally once daily. Sertraline undergoes extensive hepatic metabolism into inactive metabolites, making it a safe choice in moderate renal impairment without requiring dosage adjustments. [Ref: UpToDate]",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
  }
 }

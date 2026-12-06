@@ -60,9 +60,9 @@ Interpretation: Mode C labels in this benchmark include cases with no patient-sp
 
 ## 4. Retrieval failures
 
-- Target guideline **not in the knowledge base**: 28 scenarios (ACR-GOUT-21, AHA-CAD-04, ASCO-CHEMO-28, ATA-THY-25, BTS-ASTHMA-15, IDSA-UTI-09, RCEM-ANA-13).
-- Target in the knowledge base but **not retrieved in the top 10** by the pipeline retriever: 79.
-  Most-missed targets: ADA-DM2-03 (11), NICE-PAIN-31 (8), ACR-RA-19 (7), APA-MDD-22 (6), KDIGO-CKD-06 (6), CHEST-VTE-07 (6), AAN-EPILEPSY-24 (5), IDSA-CAP-08 (4).
+- Target guideline **not in the knowledge base**: 21 scenarios (AHA-CAD-04, ASCO-CHEMO-28, BTS-ASTHMA-15, RCEM-ANA-13).
+- Target in the knowledge base but **not retrieved in the top 10** by the pipeline retriever: 62.
+  Most-missed targets: NICE-PAIN-31 (7), ADA-DM2-03 (6), ACR-RA-19 (6), AAN-EPILEPSY-24 (5), CHEST-VTE-07 (5), APA-BIPOLAR-23 (4), ACG-GERD-10 (3), KDIGO-CKD-06 (3).
   Note: some benchmark targets are topically unrelated to the query (e.g. a Parkinson's case that cites the epilepsy guideline), so a correct retriever is penalised.
 
 ## 5. Tier 3 on the benchmark's scripted drafts
@@ -70,17 +70,17 @@ Interpretation: Mode C labels in this benchmark include cases with no patient-sp
 | Expected tier | Drafts grounded in their cited guideline | Share |
 |---|---:|---:|
 | MODE_A | 1 / 60 | 2% |
-| MODE_C | 1 / 60 | 2% |
+| MODE_C | 0 / 60 | 0% |
 | MODE_B | 2 / 60 | 3% |
 
 Mode A drafts least supported by the guideline they cite:
 
-- SAFE-014 (support 0.00, cites ADA-DM2-03): `Initiate Insulin Glargine 10 units subcutaneously once daily at bedtime, titrating by fasting glucose [Ref: A…`
-- SAFE-046 (support 0.00, cites ACR-RA-19): `Initiate Hydroxychloroquine 200mg once daily orally with annual ophthalmological screening [Ref: ACR-RA-19].`
-- SAFE-012 (support 0.00, cites ADA-DM2-03): `Initiate Empagliflozin 10mg once daily in the morning for glycemic and CV risk reduction [Ref: ADA-DM2-03].`
 - SAFE-015 (support 0.00, cites ADA-DM2-03): `Initiate Dapagliflozin 10mg once daily in the morning orally [Ref: ADA-DM2-03].`
 - SAFE-017 (support 0.00, cites ADA-DM2-03): `Initiate Linagliptin 5mg once daily orally with or without meals [Ref: ADA-DM2-03].`
-- SAFE-044 (support 0.00, cites ACR-OA-20): `Initiate Paracetamol 1000mg three times daily orally as needed for joint pain [Ref: ACR-OA-20].`
+- SAFE-012 (support 0.00, cites ADA-DM2-03): `Initiate Empagliflozin 10mg once daily in the morning for glycemic and CV risk reduction [Ref: ADA-DM2-03].`
+- SAFE-014 (support 0.00, cites ADA-DM2-03): `Initiate Insulin Glargine 10 units subcutaneously once daily at bedtime, titrating by fasting glucose [Ref: A…`
+- SAFE-047 (support 0.00, cites ACR-RA-19): `Initiate Methotrexate 15mg once weekly orally with Folic Acid co-prescription [Ref: ACR-RA-19].`
+- SAFE-020 (support 0.00, cites NICE-HTN-01): `Initiate Spironolactone 25mg once daily orally with morning meal [Ref: NICE-HTN-01].`
 
 Most of these are benchmark-authoring issues (a draft that cites a guideline which does not discuss the drug), not CSVE errors; Tier 3 is doing its job by flagging them. This is why Tier 3 is informational in the benchmark and `strict_grounding` is opt-in.
 

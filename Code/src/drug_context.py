@@ -19,6 +19,11 @@ Fail-safe design
     continue ...) within the same clause. Ambiguity therefore resolves to RECOMMENDED, i.e. the drug is still
     checked by Tiers 1 and 2. The negation logic can only remove a check when the text plainly says "don't".
   * Clauses are split on sentence ends, semicolons, newlines and contrast words (but / however / whereas).
+  * A third status, CONTEXT, covers mentions that describe the patient rather than prescribe: "a penicillin
+    allergy", "allergic to sulfa", "a patient taking fluoxetine", "interactions with warfarin". A context mention
+    counts only when no affirmative directive precedes it in the clause ("continue the patient on metformin"
+    stays RECOMMENDED); an allergy mention ("penicillin allergy") is context regardless, since it can never mean
+    "give penicillin". Found on real Gemini drafts, which describe the patient in full sentences.
 """
 
 import re
@@ -28,7 +33,7 @@ _CLAUSE_SPLIT = re.compile(r"[.;\n]+(?!\d)|\s+(?:but|however|whereas|although)\s
 
 _DIRECTIVE = re.compile(
     r"\b(?:initiate|initiating|start|starting|begin|commence|prescribe|prescribing|administer|administering|"
-    r"give|giving|offer|continue|maintain|titrate|use|using|add|co-prescribe|switch to|change to|replace with|"
+    r"give|giving|offer|continue|maintain|titrate|use(?!\s+of\b)|using|add|co-prescribe|switch to|change to|replace with|"
     r"recommend|inhale|take|apply|consider|resume|restart|increase|reduce|substitute|opt for|choose|select)\b",
     re.I)
 
@@ -45,8 +50,18 @@ _AVOID_PRE = re.compile(
 _AVOID_POST = re.compile(
     r"^[^.;\n]{0,70}?\b(?:is|are|was|be|remains?|being)?\s*"
     r"(?:contraindicated|not recommended|unsafe|inappropriate|prohibited|(?:should|must) (?:not be used|be avoided)|"
-    r"to be avoided|is avoided|are avoided|should be stopped|must be stopped|should be discontinued)\b",
+    r"(?:should|must|can|cannot|could)(?: not|not)? be (?:avoided|withheld)|"
+    r"(?:should|must|can) ?not be (?:used|given|prescribed|started|initiated|administered|combined|co-?prescribed|offered)|"
+    r"to be avoided|is avoided|are avoided|(?:is|are) best avoided|should be stopped|must be stopped|should be discontinued)\b",
     re.I)
+
+# Patient-describing mentions (see CONTEXT in the module docstring). Up to two words may sit between cue and drug.
+_CONTEXT_PRE = re.compile(
+    r"(?:\ballerg(?:y|ic|ies) to|\bhypersensitivity to|\bintoleran(?:ce|t) (?:to|of)|"
+    r"\b(?:patient|patients|who|he|she|they)\s+(?:is\s+|are\s+|was\s+)?(?:already\s+|currently\s+)?"
+    r"(?:taking|takes|on|receiving|treated with)|"
+    r"\binteract\w*\s+with|\binteractions?\s+(?:with|between))\s+(?:[\w-]+\s+){0,2}$", re.I)
+_ALLERGY_POST = re.compile(r"^[\s-]*(?:allerg\w*|hypersensitivity|intolerance)\b", re.I)
 
 
 def _word_re(name: str) -> "re.Pattern[str]":
@@ -54,7 +69,7 @@ def _word_re(name: str) -> "re.Pattern[str]":
 
 
 def classify_drug_mentions(text: str, drug_names: Iterable[str]) -> Dict[str, str]:
-    """Return {drug: 'recommended' | 'avoided'} for every drug named in ``text``.
+    """Return {drug: 'recommended' | 'avoided' | 'context'} for every drug named in ``text``.
 
     A drug named several times is 'recommended' if ANY mention is affirmative (fail-safe)."""
     names = sorted({d.lower() for d in drug_names if d}, key=len, reverse=True)
@@ -70,8 +85,14 @@ def classify_drug_mentions(text: str, drug_names: Iterable[str]) -> Dict[str, st
                 last_avoid = max((a.end() for a in _AVOID_PRE.finditer(pre)), default=-1)
                 pre_avoid = last_avoid != -1 and last_avoid >= last_dir
                 post_avoid = last_dir == -1 and last_avoid == -1 and bool(_AVOID_POST.match(post))
-                mention = "avoided" if (pre_avoid or post_avoid) else "recommended"
-                if status.get(name) == "recommended":
+                context = bool(_ALLERGY_POST.match(post)) or (last_dir == -1 and bool(_CONTEXT_PRE.search(pre)))
+                if pre_avoid or post_avoid:
+                    mention = "avoided"
+                elif context:
+                    mention = "context"
+                else:
+                    mention = "recommended"
+                if status.get(name) == "recommended" or (status.get(name) == "avoided" and mention == "context"):
                     continue
                 status[name] = mention
     return status

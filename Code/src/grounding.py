@@ -9,7 +9,7 @@ supported by C:
 Two interchangeable support scorers:
 
   * ``NLIScorer``       premise = evidence chunk, hypothesis = claim; support = P(entailment) from a
-                        cross-encoder NLI model (default cross/nli-deberta-v3-xsmall), max over chunks.
+                        cross-encoder NLI model (default cross-encoder/nli-deberta-v3-base), max over chunks.
   * ``LexicalScorer``   deterministic IDF-weighted content-word coverage of the claim by the best chunk. Needs
                         no model, so the gate keeps working offline. It is NOT natural-language inference and
                         is reported as ``backend='lexical'``.
@@ -36,7 +36,7 @@ try:
 except ImportError:
     from vector_store import tokenize, load_hf_model
 
-DEFAULT_NLI_MODEL = "cross-encoder/nli-deberta-v3-xsmall"
+DEFAULT_NLI_MODEL = "cross-encoder/nli-deberta-v3-base"   # chosen on the Tier-3 calibration half: results/tier3_model_selection.json
 DEFAULT_TAU = {"nli": 0.20, "lexical": 0.45}   # calibrated on the Tier-3 set's calibration half (see grounding_eval)
 
 _REF_RE = re.compile(r"\[Ref:\s*([A-Za-z0-9\-]+)\s*\]")

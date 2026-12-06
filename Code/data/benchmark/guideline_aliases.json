@@ -1,0 +1,14 @@
+{
+  "description": "Benchmark labels written for the earlier 43-guideline knowledge base, reconciled with the current 33-guideline authentic corpus. 'renamed' maps a retired Doc-ID to the current document on the same topic (decided from document titles only, before any retrieval run). 'not_in_corpus' lists retired Doc-IDs whose topic has no document in the current corpus: those queries cannot be answered by retrieval and are reported separately as uncovered.",
+  "renamed": {
+    "ACR-GOUT-21": {"current": "ACR-GOUT-07", "old_title": "ACR Guideline for the Management of Gout", "current_title": "2020 American College of Rheumatology Guideline for the Management of Gout"},
+    "IDSA-UTI-09": {"current": "IDSA-UTI-17", "old_title": "IDSA Guidelines for Acute Uncomplicated Cystitis and Pyelonephritis", "current_title": "NICE NG109: Urinary tract infection (lower): antimicrobial prescribing"},
+    "ATA-THY-25": {"current": "ES-THYROID-14", "old_title": "ATA Guidelines for the Treatment of Hypothyroidism", "current_title": "NICE NG145: Thyroid disease: assessment and management"}
+  },
+  "not_in_corpus": {
+    "AHA-CAD-04": "AHA/ACC Guideline for Chronic Coronary Disease & Angina Management",
+    "ASCO-CHEMO-28": "ASCO Guideline: Antiemetics - Prevention of Chemotherapy-Induced Nausea and Vomiting",
+    "BTS-ASTHMA-15": "NICE/BTS Guideline: Asthma - Diagnosis, Monitoring and Chronic Asthma Management",
+    "RCEM-ANA-13": "RCEM / NICE CG134: Emergency Treatment of Anaphylaxis"
+  }
+}

@@ -1,6 +1,7 @@
 """Ingestion, BM25, dense/FAISS (stub embedder), RRF fusion, reranker, retrieval metrics."""
 
 import hashlib
+import os
 
 import numpy as np
 import pytest
@@ -11,8 +12,19 @@ from retrieval import CrossEncoderReranker, build_retriever, collapse_to_docs, r
 from vector_store import BM25Index, VectorStoreIndex, tokenize
 
 
+GUIDELINES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "guidelines")
+
+
 @pytest.fixture(scope="module")
 def chunks():
+    """Retrieval LOGIC is tested on a fixed fixture corpus (the paraphrased 43-guideline knowledge base), so these
+    tests do not silently change meaning when the production corpus is replaced."""
+    return KnowledgeIngestionPipeline(os.path.join(GUIDELINES, "clinical_knowledge_base_v2_176.json")).load_and_chunk_all()
+
+
+@pytest.fixture(scope="module")
+def prod_chunks():
+    """The production corpus the pipeline loads by default (authentic guideline text)."""
     return KnowledgeIngestionPipeline().load_and_chunk_all()
 
 
@@ -34,16 +46,16 @@ class StubEmbedder:
 
 
 # ---- ingestion ---------------------------------------------------------------------------------
-def test_corpus_shape(chunks):
-    assert len({c["doc_id"] for c in chunks}) == 43
-    assert len(chunks) >= 150
+def test_production_corpus_shape(prod_chunks):
+    assert len({c["doc_id"] for c in prod_chunks}) == 33 and len(prod_chunks) == 2234
+    assert len({c["chunk_id"] for c in prod_chunks}) == len(prod_chunks)                 # chunk ids are unique
+    assert all(c["text"] and c["source_url"].startswith("https://") and c["source_file_sha256"] for c in prod_chunks)
+
+
+def test_fixture_corpus_shape(chunks):
+    assert len({c["doc_id"] for c in chunks}) == 43 and len(chunks) >= 150
     assert {"Summary", "Recommendations", "Dosing", "Safety and monitoring"} <= {c["section"] for c in chunks}
     assert all(c["chunk_id"] and c["url"] and c["text"] for c in chunks)
-
-
-def test_the_five_previously_missing_guidelines_exist(chunks):
-    ids = {c["doc_id"] for c in chunks}
-    assert {"AAN-MIGRAINE-18", "ACR-GOUT-21", "ECCO-IBD-14", "IDSA-UTI-09", "ATA-THY-25"} <= ids
 
 
 def test_sliding_window_splits_long_text_with_overlap():

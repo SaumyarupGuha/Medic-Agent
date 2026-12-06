@@ -1,0 +1,11 @@
+{
+  "description": "Tier-3 NLI model selection. Each candidate was calibrated (tau chosen) on the calibration half of data/benchmark/grounding_testset.json and the model with the highest CALIBRATION balanced accuracy was selected. Held-out numbers are shown for transparency only; they played no part in the choice. Corpus: clinical_knowledge_base_v2_176.json (the one the labels were verified against).",
+  "selection_metric": "calibration balanced accuracy",
+  "candidates": [
+    {"model": "cross-encoder/nli-deberta-v3-xsmall", "tau": 0.20, "calibration_balanced_accuracy": 0.955, "heldout_supported_pass": 0.86, "heldout_unsupported_reject": 0.93, "heldout_auroc": 0.9737},
+    {"model": "cross-encoder/nli-deberta-v3-small", "tau": 0.20, "calibration_balanced_accuracy": 0.921, "heldout_supported_pass": 0.86, "heldout_unsupported_reject": 0.96, "heldout_auroc": 0.9828},
+    {"model": "cross-encoder/nli-deberta-v3-base", "tau": 0.20, "calibration_balanced_accuracy": 0.989, "heldout_supported_pass": 0.95, "heldout_unsupported_reject": 0.98, "heldout_auroc": 0.9909},
+    {"model": "lexical (no NLI)", "tau": 0.50, "calibration_balanced_accuracy": 0.900, "heldout_supported_pass": 1.00, "heldout_unsupported_reject": 0.76, "heldout_auroc": 0.8879}
+  ],
+  "selected": "cross-encoder/nli-deberta-v3-base"
+}

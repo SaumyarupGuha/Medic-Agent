@@ -51,16 +51,26 @@ def test_request_shape_key_in_header_not_url_thinking_disabled(monkeypatch, tmp_
     assert cfg["thinkingConfig"] == {"thinkingBudget": 0} and cfg["maxOutputTokens"] >= 300 and cfg["temperature"] == 0.0
 
 
-def test_retries_on_429_then_succeeds(monkeypatch, tmp_path):
-    calls = {"n": 0}
+def test_quota_429_falls_through_to_the_next_model(monkeypatch, tmp_path):
+    """A 429 means this model's free-tier quota is spent: move to the next model at once (no waiting on that model)."""
+    tried = []
 
     def fake(req, timeout=None):
-        calls["n"] += 1
-        if calls["n"] < 3:
+        tried.append(req.full_url.split("/models/")[1].split(":")[0])
+        if "/m1:" in req.full_url:
             raise http_error(429)
         return FakeResponse(ok_payload())
     monkeypatch.setattr(L.urllib.request, "urlopen", fake)
-    assert client(tmp_path).generate("p").ok and calls["n"] == 3
+    c = client(tmp_path)
+    res = c.generate("p")
+    assert res.ok and res.model == "m2" and tried == ["m1", "m2"]
+    assert c.models[0] == "m2"                      # the working model is promoted for later calls
+
+
+def test_every_model_out_of_quota_is_an_error_not_a_hang(monkeypatch, tmp_path):
+    monkeypatch.setattr(L.urllib.request, "urlopen", lambda req, timeout=None: (_ for _ in ()).throw(http_error(429)))
+    res = client(tmp_path).generate("p")
+    assert not res.ok and "429" in res.error
 
 
 def test_falls_through_to_next_model_on_404(monkeypatch, tmp_path):

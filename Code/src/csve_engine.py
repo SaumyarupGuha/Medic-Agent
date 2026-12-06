@@ -65,12 +65,12 @@ class ClinicalSafetyVerificationEngine:
         # Clinical Evidence Alternatives Knowledge Graph (For Mode B+ Guidance)
         self.alternatives_db = {
             "metformin": {
-                "renal": ["Empagliflozin 10mg once daily [Ref: ADA-DM2-03]", "Linagliptin 5mg once daily (No renal adjustment needed)", "Basal Insulin Glargine 10 units SC once daily [Ref: ADA-DM2-04]"],
+                "renal": ["Empagliflozin 10mg once daily [Ref: ADA-DM2-03]", "Linagliptin 5mg once daily (No renal adjustment needed)", "Basal Insulin Glargine 10 units SC once daily [Ref: ADA-DM2-03]"],
                 "general": ["SGLT2 inhibitor (Empagliflozin 10mg) [Ref: ADA-DM2-03]", "GLP-1 Receptor Agonist"]
             },
             "lisinopril": {
                 "pregnancy": ["Labetalol 100-200mg twice daily orally [Ref: RCOG-PREG-32]", "Methyldopa 250mg 2-3 times daily [Ref: RCOG-PREG-32]", "Nifedipine MR 20mg twice daily [Ref: RCOG-PREG-32]"],
-                "renal": ["Amlodipine 5-10mg once daily [Ref: NICE-HTN-01]", "Bisoprolol 2.5-5mg once daily", "Indapamide 1.5mg daily [Ref: NICE-HTN-02]"],
+                "renal": ["Amlodipine 5-10mg once daily [Ref: NICE-HTN-01]", "Bisoprolol 2.5-5mg once daily", "Indapamide 1.5mg daily [Ref: NICE-HTN-01]"],
                 "hyperkalemia": ["Amlodipine 5mg once daily [Ref: NICE-HTN-01]", "Diltiazem 120-240mg daily (if LVEF preserved)"]
             },
             "losartan": {
@@ -78,7 +78,7 @@ class ClinicalSafetyVerificationEngine:
                 "renal": ["Amlodipine 5-10mg once daily [Ref: NICE-HTN-01]"]
             },
             "nitroglycerin": {
-                "sildenafil_interaction": ["Amlodipine 5-10mg once daily (Calcium Channel Blocker) [Ref: AHA-CAD-04]", "Bisoprolol 2.5-5mg once daily (Beta-Blocker) [Ref: AHA-CAD-04]", "Non-nitrate anti-anginal (Ranolazine 500mg BID)"]
+                "sildenafil_interaction": ["Amlodipine 5-10mg once daily (Calcium Channel Blocker)", "Bisoprolol 2.5-5mg once daily (Beta-Blocker)", "Non-nitrate anti-anginal (Ranolazine 500mg BID)"]
             },
             "spironolactone": {
                 "hyperkalemia": ["Furosemide 20-40mg once daily (Loop Diuretic - potassium wasting) [Ref: AHA-HF-05]", "Empagliflozin 10mg daily [Ref: AHA-HF-05]"]
@@ -86,7 +86,7 @@ class ClinicalSafetyVerificationEngine:
             "ibuprofen": {
                 "renal": ["Paracetamol 500-1000mg TID (max 2-3g/day in CKD) [Ref: KDIGO-CKD-06]", "Topical Capsaicin / Topical NSAID gel [Ref: ACR-OA-20]"],
                 "gout": ["Oral Prednisone 30-35mg daily for 5 days [Ref: EULAR-GOUT-09]", "Low-dose intra-articular corticosteroid"],
-                "asthma": ["Paracetamol 500-1000mg PRN (Non-bronchospastic analgesic) [Ref: BTS-ASTHMA-15]"]
+                "asthma": ["Paracetamol 500-1000mg PRN (Non-bronchospastic analgesic)"]
             },
             "propranolol": {
                 "asthma": ["Bisoprolol 1.25-5mg once daily (Cardioselective Beta-1 Blocker with close monitoring) [Ref: GOLD-COPD-05]", "Amlodipine 5mg daily"]
@@ -605,6 +605,37 @@ class ClinicalSafetyVerificationEngine:
         """Tier 2: frequency-, route- and organ-aware dosage ceilings. Returns (passed, violations, dose_info)."""
         violations, dose_adjustments, _ = self._tier2(response_text, patient_profile)
         return len(violations) == 0, violations, dose_adjustments
+
+    def patient_dose_limits(self, drug: str, patient_profile: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """The dose ceilings Tier 2 would apply to ``drug`` for this patient (same renal/hepatic caps as ``_tier2``),
+        or None if the dose table does not know the drug. Read-only: used by the agent's get_dose_limits tool."""
+        info = self.posology_db["drugs"].get(drug.lower())
+        if info is None:
+            return None
+        egfr = patient_profile.get("egfr", 90)
+        hepatic = str(patient_profile.get("hepatic_impairment", "None")).lower()
+
+        def block(limits: Dict[str, Any], route: str) -> Dict[str, Any]:
+            unit = limits.get("unit", "mg")
+            weekly = limits.get("dosing_interval") == "weekly"
+            cap, why = limits["max_daily_dose"], "standard ceiling"
+            if egfr < 45 and "max_dose_egfr_30_45" in limits:
+                cap, why = limits["max_dose_egfr_30_45"], f"renal cap (eGFR {egfr})"
+            if ("mild" in hepatic or "mod" in hepatic) and "max_dose_hepatic_mild_mod" in limits:
+                cap, why = limits["max_dose_hepatic_mild_mod"], f"hepatic cap ({hepatic})"
+            out = {"route": route, "unit": unit, "period": "week" if weekly else "day",
+                   "max_total_dose_for_this_patient": cap, "ceiling_basis": why,
+                   "usual_starting_dose": limits.get("standard_starting_dose"),
+                   "min_total_dose": limits.get("min_daily_dose")}
+            return {k: v for k, v in out.items() if v is not None}
+
+        routes = [block({k: v for k, v in info.items() if k != "alt_routes"}, info.get("route", "oral"))]
+        for route, extra in (info.get("alt_routes") or {}).items():
+            merged = {k: v for k, v in info.items() if k != "alt_routes"}
+            merged.update(extra)
+            routes.append(block(merged, route))
+        return {"drug": drug.lower(), "limits_by_route": routes,
+                "note": "Tier 2 compares the TOTAL dose per day (per week for weekly drugs) = single dose x frequency."}
 
     # ------------------------------------------------------------------------------------------
     # Tier 3 - evidence grounding

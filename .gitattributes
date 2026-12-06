@@ -1,0 +1,4 @@
+# Provenance files are hashed (SHA-256) and sliced by character offset: they must be checked out byte for byte,
+# never with line-ending conversion (core.autocrlf on Windows would change every hash).
+Code/data/raw_sources/** -text
+Code/data/extracted_text/** -text

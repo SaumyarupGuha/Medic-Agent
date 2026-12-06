@@ -40,7 +40,7 @@ except Exception:  # pragma: no cover - depends on the environment
     _HAS_FAISS = False
 
 _BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
-DEFAULT_EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+DEFAULT_EMBED_MODEL = "BAAI/bge-base-en-v1.5"   # chosen on the dev split: results/retrieval_model_selection.json
 
 # One load attempt per model per process (a failed attempt is remembered, not retried).
 _EMBEDDER_CACHE: Dict[str, Dict[str, Any]] = {}

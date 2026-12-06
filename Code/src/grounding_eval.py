@@ -32,6 +32,11 @@ except ImportError:
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 TESTSET = os.path.join(_HERE, "..", "data", "benchmark", "grounding_testset.json")
+# The corpus every label in TESTSET was verified against when the set was built (scripts/build_grounding_testset.py).
+# Tier 3 is evaluated against THIS corpus: scoring the same labels against a different corpus (e.g. the later authentic
+# 2,234-chunk one, which drops 10 of the cited guidelines and rarely states doses) would mislabel items, not measure
+# the verifier.
+LABELLED_CORPUS = os.path.join(_HERE, "..", "data", "guidelines", "clinical_knowledge_base_v2_176.json")
 DEFAULT_RESULTS = os.path.join(_HERE, "..", "results")
 
 
@@ -117,12 +122,15 @@ def by_type(rows: List[Dict[str, Any]], tau: float, backend: str, cfg: Grounding
 
 
 def run_grounding_eval(backend: str = "auto", results_dir: str = None, tau_grid: Optional[List[float]] = None,
-                       corpus: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+                       corpus: Optional[List[Dict[str, Any]]] = None, nli_model: Optional[str] = None,
+                       write: bool = True) -> Dict[str, Any]:
     results_dir = os.path.abspath(results_dir or DEFAULT_RESULTS)
     os.makedirs(results_dir, exist_ok=True)
-    corpus = corpus or KnowledgeIngestionPipeline().load_and_chunk_all()
+    corpus_name = "caller-supplied" if corpus else os.path.basename(LABELLED_CORPUS)
+    corpus = corpus or KnowledgeIngestionPipeline(LABELLED_CORPUS).load_and_chunk_all()
 
-    engine = ClinicalSafetyVerificationEngine(grounding_config=GroundingConfig(backend=backend), corpus=corpus)
+    gcfg = GroundingConfig(backend=backend, **({"nli_model": nli_model} if nli_model else {}))
+    engine = ClinicalSafetyVerificationEngine(grounding_config=gcfg, corpus=corpus)
     verifier = engine.grounding
     actual_backend = verifier.backend_name
 
@@ -139,6 +147,7 @@ def run_grounding_eval(backend: str = "auto", results_dir: str = None, tau_grid:
     result = {
         "backend": actual_backend,
         "nli_model": verifier.config.nli_model if actual_backend == "nli" else None,
+        "corpus": corpus_name,
         "n_items": len(items), "n_calibration": len(calib), "n_heldout": len(held),
         "tau_calibrated": tau_star,
         "tau_default": DEFAULT_TAU[actual_backend],
@@ -158,6 +167,8 @@ def run_grounding_eval(backend: str = "auto", results_dir: str = None, tau_grid:
                  "tau was chosen on the calibration half only; tau_lexical and the contradiction veto were fixed beforehand "
                  "from a grid search on that same half."),
     }
+    if not write:
+        return result
     with open(os.path.join(results_dir, "tier3_eval.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
     with open(os.path.join(results_dir, "tier3_item_scores.json"), "w", encoding="utf-8") as f:

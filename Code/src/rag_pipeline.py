@@ -56,7 +56,7 @@ class MedicalRAGCSVEPipeline:
     def __init__(self, data_dir: str = None, use_llm: bool = True, retrieval_strategy: str = "auto",
                  llm: Any = "auto", strict_grounding: bool = False, grounding_config=None,
                  cache_dir: str = None, chunk_size: int = None, chunk_overlap: int = None,
-                 min_retrieval_confidence: Optional[float] = 0.58):
+                 min_retrieval_confidence: Optional[float] = 0.51):
         if data_dir is None:
             candidate_1 = os.path.join(os.path.dirname(__file__), "..", "data", "guidelines")
             candidate_2 = os.path.join(os.path.dirname(__file__), "data", "guidelines")

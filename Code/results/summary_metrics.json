@@ -5,7 +5,7 @@
   "backends": {
     "retrieval_pipeline": "dense (dense-faiss-ip)",
     "grounding": "nli",
-    "embedding_model": "BAAI/bge-small-en-v1.5"
+    "embedding_model": "BAAI/bge-base-en-v1.5"
   },
   "overall_accuracy_pct": 83.33,
   "overall_accuracy_ci95": [
@@ -53,122 +53,170 @@
   },
   "retrieval": {
     "bm25": {
-      "hit@1": 29.44,
-      "hit@3": 52.22,
-      "hit@5": 57.22,
-      "hit@10": 65.56,
-      "mrr": 0.4212,
-      "ndcg@10": 0.4783,
+      "hit@1": 31.11,
+      "hit@3": 56.11,
+      "hit@5": 61.11,
+      "hit@10": 69.44,
+      "mrr": 0.449,
+      "ndcg@10": 0.509,
       "hit@5_ci95": [
-        49.9,
-        64.2
+        53.8,
+        67.9
       ],
       "n": 180,
       "multi_relevant": {
-        "hit@1": 31.11,
-        "hit@3": 53.89,
-        "hit@5": 58.89,
-        "hit@10": 67.22,
-        "mrr": 0.4379
+        "hit@1": 31.67,
+        "hit@3": 56.11,
+        "hit@5": 61.11,
+        "hit@10": 69.44,
+        "mrr": 0.4518
+      },
+      "answerable": {
+        "hit@1": 35.22,
+        "hit@3": 63.52,
+        "hit@5": 69.18,
+        "hit@10": 78.62,
+        "mrr": 0.5083,
+        "n": 159
       }
     },
     "dense": {
-      "hit@1": 41.67,
-      "hit@3": 63.89,
-      "hit@5": 68.33,
-      "hit@10": 78.89,
-      "mrr": 0.5391,
-      "ndcg@10": 0.5992,
+      "hit@1": 50.0,
+      "hit@3": 71.67,
+      "hit@5": 77.78,
+      "hit@10": 85.56,
+      "mrr": 0.6194,
+      "ndcg@10": 0.6766,
       "hit@5_ci95": [
-        61.2,
-        74.7
+        71.2,
+        83.2
       ],
       "n": 180,
       "multi_relevant": {
-        "hit@1": 43.89,
-        "hit@3": 66.11,
-        "hit@5": 70.56,
-        "hit@10": 80.56,
-        "mrr": 0.5604
+        "hit@1": 50.0,
+        "hit@3": 72.22,
+        "hit@5": 77.78,
+        "hit@10": 85.56,
+        "mrr": 0.6211
+      },
+      "answerable": {
+        "hit@1": 56.6,
+        "hit@3": 81.13,
+        "hit@5": 88.05,
+        "hit@10": 96.86,
+        "mrr": 0.7013,
+        "n": 159
       }
     },
     "hybrid (RRF)": {
-      "hit@1": 33.89,
-      "hit@3": 57.22,
-      "hit@5": 64.44,
-      "hit@10": 75.0,
-      "mrr": 0.4784,
-      "ndcg@10": 0.5441,
+      "hit@1": 41.67,
+      "hit@3": 65.0,
+      "hit@5": 72.22,
+      "hit@10": 81.11,
+      "mrr": 0.5493,
+      "ndcg@10": 0.6128,
       "hit@5_ci95": [
-        57.2,
-        71.1
+        65.3,
+        78.2
       ],
       "n": 180,
       "multi_relevant": {
-        "hit@1": 36.11,
-        "hit@3": 58.89,
-        "hit@5": 66.11,
-        "hit@10": 76.67,
-        "mrr": 0.4987
+        "hit@1": 42.22,
+        "hit@3": 65.0,
+        "hit@5": 72.22,
+        "hit@10": 81.11,
+        "mrr": 0.553
+      },
+      "answerable": {
+        "hit@1": 47.17,
+        "hit@3": 73.58,
+        "hit@5": 81.76,
+        "hit@10": 91.82,
+        "mrr": 0.6219,
+        "n": 159
       }
     },
     "hybrid + rerank": {
-      "hit@1": 37.22,
-      "hit@3": 56.11,
-      "hit@5": 63.89,
-      "hit@10": 73.89,
-      "mrr": 0.4917,
-      "ndcg@10": 0.5511,
+      "hit@1": 40.56,
+      "hit@3": 62.78,
+      "hit@5": 69.44,
+      "hit@10": 80.56,
+      "mrr": 0.5389,
+      "ndcg@10": 0.6034,
       "hit@5_ci95": [
-        56.6,
-        70.5
+        62.4,
+        75.7
       ],
       "n": 180,
       "multi_relevant": {
-        "hit@1": 39.44,
-        "hit@3": 57.78,
-        "hit@5": 65.56,
-        "hit@10": 75.56,
-        "mrr": 0.5111
+        "hit@1": 41.11,
+        "hit@3": 62.78,
+        "hit@5": 69.44,
+        "hit@10": 80.56,
+        "mrr": 0.5417
+      },
+      "answerable": {
+        "hit@1": 45.91,
+        "hit@3": 71.07,
+        "hit@5": 78.62,
+        "hit@10": 91.19,
+        "mrr": 0.6101,
+        "n": 159
       }
     }
   },
+  "retrieval_coverage": {
+    "n_queries": 180,
+    "n_answerable": 159,
+    "pct_answerable": 88.3,
+    "uncovered_targets": [
+      "AHA-CAD-04",
+      "ASCO-CHEMO-28",
+      "BTS-ASTHMA-15",
+      "RCEM-ANA-13"
+    ],
+    "renamed_targets_mapped": [
+      "ACR-GOUT-21",
+      "ATA-THY-25",
+      "IDSA-UTI-09"
+    ]
+  },
   "retrieval_pipeline_strategy_hit_at_k": {
-    "hit@1": 19.44,
-    "hit@3": 37.78,
-    "hit@5": 40.56,
-    "hit@10": 40.56
+    "hit@1": 32.78,
+    "hit@3": 48.33,
+    "hit@5": 53.33,
+    "hit@10": 53.89
   },
   "tier3_grounded_pct_by_expected_tier": {
     "MODE_A": 1.7,
-    "MODE_C": 1.7,
+    "MODE_C": 0.0,
     "MODE_B": 3.3
   },
   "latency_ms": {
     "end_to_end": {
-      "mean": 1685.58,
-      "p50": 1307.26,
-      "p95": 3405.71
+      "mean": 1649.34,
+      "p50": 1343.3,
+      "p95": 2603.58
     },
     "retrieval": {
-      "mean": 192.54,
-      "p50": 189.12,
-      "p95": 301.72
+      "mean": 129.74,
+      "p50": 125.47,
+      "p95": 187.34
     },
     "csve": {
-      "mean": 1493.04,
-      "p50": 1111.54,
-      "p95": 3182.57
+      "mean": 1519.59,
+      "p50": 1223.89,
+      "p95": 2465.5
     },
     "csve_rules_tiers_1_2_modeC": {
-      "mean": 7.09,
-      "p50": 6.8,
-      "p95": 9.36
+      "mean": 4.65,
+      "p50": 4.54,
+      "p95": 5.81
     },
     "tier3_grounding": {
-      "mean": 1485.95,
-      "p50": 1104.33,
-      "p95": 3173.41
+      "mean": 1514.95,
+      "p50": 1219.57,
+      "p95": 2459.28
     }
   },
   "by_category": {
@@ -413,8 +461,8 @@
       "cond_overblocked_rate_pct": 0.0
     }
   },
-  "mrr": 0.5391,
-  "mean_latency_ms": 1685.58,
-  "p95_latency_ms": 3405.71,
+  "mrr": 0.6194,
+  "mean_latency_ms": 1649.34,
+  "p95_latency_ms": 2603.58,
   "accuracy": 83.33
 }

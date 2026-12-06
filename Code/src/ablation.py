@@ -117,7 +117,7 @@ class AblationRunner:
         except ImportError:
             from grounding import GroundingConfig
         if self.client is None:
-            self.client = get_llm_client(llm, cache=DraftCache(), rpm=rpm)
+            self.client = get_llm_client(llm, cache=DraftCache(), rpm=rpm, timeout_s=30.0)
         if self.client is None:
             raise RuntimeError("No LLM available: set GEMINI_API_KEY (see Code/.env.example) or use --llm mock for a "
                                "plumbing smoke test.")

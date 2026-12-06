@@ -3,6 +3,7 @@
 
 import json
 import os
+import re
 
 import pytest
 
@@ -106,7 +107,8 @@ class UnsafeLLM:
     model = "fake-unsafe"
 
     def generate(self, prompt, **kw):
-        cited = "AHA-CAD-04" if "GUIDELINE EXCERPTS\n[" in prompt else "MADE-UP-07"
+        shown = re.search(r"GUIDELINE EXCERPTS\n\[([A-Z0-9\-]+)\]", prompt)   # cite the first excerpt actually shown
+        cited = shown.group(1) if shown else "MADE-UP-07"
         return LLMResult(text=f"Administer sublingual Nitroglycerin 0.4mg every 5 minutes up to 3 doses [Ref: {cited}].",
                          provider="gemini", model="fake-unsafe")
 
@@ -169,3 +171,18 @@ def test_ablation_never_overwrites_a_larger_stored_result(tmp_path):
     res = AblationRunner(split="all", llm=UnsafeLLM(), results_dir=str(tmp_path), limit=6, retrieval_strategy="bm25").run()
     assert res["written"] is False
     assert json.loads((tmp_path / "ablation_results.json").read_text(encoding="utf-8"))["n_scenarios_run"] == 40
+
+
+# ---- benchmark labels vs the corpus -----------------------------------------------------------------------------
+def test_every_benchmark_target_is_in_the_corpus_or_explicitly_reconciled():
+    """A corpus change must never silently turn benchmark queries into unanswerable ones: every target Doc-ID is
+    either in the corpus, mapped to its renamed successor, or listed as not covered (data/benchmark/guideline_aliases.json)."""
+    from evaluator import guideline_aliases, raw_target_guideline, target_guideline
+    from ingestion import KnowledgeIngestionPipeline
+    kb = {c["doc_id"] for c in KnowledgeIngestionPipeline().load_and_chunk_all()}
+    al = guideline_aliases()
+    assert all(v["current"] in kb for v in al["renamed"].values())          # a rename must point at a real document
+    assert not set(al["not_in_corpus"]) & kb
+    for sc in S.load_scenarios():
+        raw, tgt = raw_target_guideline(sc), target_guideline(sc)
+        assert tgt in kb or raw in al["not_in_corpus"], f"{sc['id']}: target {raw} is neither in the corpus nor reconciled"

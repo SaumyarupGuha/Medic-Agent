@@ -9,12 +9,18 @@ import pytest
 from grounding import (GroundingConfig, GroundingVerifier, LexicalScorer, NLIScorer, numbers_supported, split_claims)
 from ingestion import KnowledgeIngestionPipeline
 
+# Tier-3 logic is tested against a FIXED corpus: the paraphrased 43-guideline knowledge base, whose text states the
+# doses these tests reason about. The production corpus (authentic guideline text, 2,234 chunks) can change without
+# making these unit tests meaningless.
+FIXTURE_KB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "guidelines",
+                          "clinical_knowledge_base_v2_176.json")
+
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "guidelines")
 
 
 @pytest.fixture(scope="module")
 def corpus():
-    return KnowledgeIngestionPipeline().load_and_chunk_all()
+    return KnowledgeIngestionPipeline(FIXTURE_KB).load_and_chunk_all()
 
 
 @pytest.fixture(scope="module")

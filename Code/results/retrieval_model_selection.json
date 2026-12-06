@@ -1,0 +1,18 @@
+{
+  "description": "Retrieval model selection on the DEV split only (120 queries, 108 answerable). Selection metric: MRR (ranking quality). The TEST split was not used for the choice.",
+  "dev_results": {
+    "bge-small-en-v1.5 | dense": {"hit@1": 43.3, "hit@10": 78.3, "mrr": 0.550},
+    "bge-small-en-v1.5 | hybrid (RRF)": {"hit@1": 40.8, "hit@10": 73.3, "mrr": 0.520},
+    "bge-small-en-v1.5 | hybrid + ms-marco-MiniLM rerank": {"hit@1": 36.7, "hit@10": 74.2, "mrr": 0.498},
+    "bge-small-en-v1.5 | hybrid + bge-reranker-base": {"hit@1": 37.5, "hit@10": 74.2, "mrr": 0.504},
+    "bge-base-en-v1.5 | dense": {"hit@1": 51.7, "hit@10": 80.8, "mrr": 0.625},
+    "bge-base-en-v1.5 | hybrid (RRF)": {"hit@1": 40.0, "hit@10": 81.7, "mrr": 0.534},
+    "bge-base-en-v1.5 | hybrid + ms-marco-MiniLM rerank": {"hit@1": 38.3, "hit@10": 81.7, "mrr": 0.522},
+    "bge-base-en-v1.5 | hybrid + bge-reranker-base": {"hit@1": 37.5, "hit@10": 81.7, "mrr": 0.520}
+  },
+  "selected": "bge-base-en-v1.5, dense",
+  "abstention_threshold": {
+    "old": 0.58, "new": 0.51,
+    "method": "bge-base cosine similarities are lower than bge-small's. The old threshold sat 0.094 below the 5th percentile of top-1 similarity over the (all in-scope) dev queries (0.674 with bge-small); the new one keeps the same margin below the bge-base 5th percentile (0.600). Neither threshold abstains on any dev query."
+  }
+}
